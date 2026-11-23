@@ -1,3 +1,5 @@
+// The main window: the start page (open, create, recent archives) and an open archive's folder tree, file list,
+// preview, and the buttons to extract, add, delete and test.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +21,7 @@ namespace Kudupack.Views
 {
     public sealed class RecentItem
     {
+        /// <summary>An archive on the recent list, with its folder and size.</summary>
         public RecentItem(string path)
         {
             Path = path;
@@ -32,19 +35,25 @@ namespace Kudupack.Views
                 : System.IO.Path.GetExtension(lower).TrimStart('.').ToUpperInvariant();
         }
 
+        /// <summary>The archive's path.</summary>
         public string Path { get; }
+        /// <summary>Its file name.</summary>
         public string Name { get; }
+        /// <summary>Its folder and size, for the list.</summary>
         public string Detail { get; }
+        /// <summary>Its kind ("ZIP", "7Z"...), from its name.</summary>
         public string Type { get; }
     }
 
     public partial class MainWindow : Window
     {
+        /// <summary>Kinds of file the preview shows as a picture.</summary>
         private static readonly HashSet<string> ImageExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".ico", ".tif", ".tiff", ".webp"
         };
 
+        /// <summary>Kinds of file the preview shows as text.</summary>
         private static readonly HashSet<string> TextExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             ".txt", ".md", ".log", ".csv", ".json", ".xml", ".yml", ".yaml", ".ini", ".cfg", ".conf", ".toml",
@@ -52,24 +61,43 @@ namespace Kudupack.Views
             ".ps1", ".sql", ".srt", ".nfo", ".gitignore", ".editorconfig", ".properties", ".xaml", ".csproj"
         };
 
+        /// <summary>Bigger files aren't read for the preview.</summary>
         private const long MaxPreviewBytes = 25L * 1024 * 1024;
+        /// <summary>Dragging out more than this asks first (it has to be extracted to a temporary folder).</summary>
         private const double MaxDragBytes = 300.0 * 1024 * 1024;
 
+        /// <summary>The archive open now (null on the start page).</summary>
         private ArchiveSession _session;
+        /// <summary>The folder of the archive being shown.</summary>
         private ArchiveNode _current;
+        /// <summary>True while the list shows search results instead of a folder.</summary>
         private bool _searching;
+        /// <summary>True while the tree is being moved to match the list (so it doesn't move the list back).</summary>
         private bool _syncingTree;
+        /// <summary>True while the search box is cleared by the app (not a new search).</summary>
         private bool _suppressSearch;
+        /// <summary>The column the list is sorted by.</summary>
         private string _sortProperty;
+        /// <summary>Up or down.</summary>
         private ListSortDirection _sortDirection = ListSortDirection.Ascending;
+        /// <summary>Counts preview requests, so an old one that finishes late isn't shown.</summary>
         private int _previewRequest;
+        /// <summary>A newer version found, if any.</summary>
         private UpdateInfo _update;
 
+        /// <summary>Where the mouse was pressed (to tell a drag from a click).</summary>
         private Point _dragStart;
+        /// <summary>True when the press may become a drag out of the window.</summary>
         private bool _dragCandidate;
+        /// <summary>True during a drag out of the window.</summary>
         private bool _dragging;
+        /// <summary>
+        /// A row to choose on its own when the mouse is let go without dragging (so dragging several keeps them
+        /// chosen).
+        /// </summary>
         private ListViewItem _pendingSingleSelect;
 
+        /// <summary>Opens the window, with an archive when one was given.</summary>
         public MainWindow(string startPath)
         {
             InitializeComponent();
@@ -99,6 +127,7 @@ namespace Kudupack.Views
 
         // ================= Home =================
 
+        /// <summary>Fills the start page's list of recent archives.</summary>
         private void LoadRecent()
         {
             var items = Settings.ExistingRecent().Select(p => new RecentItem(p)).ToList();
@@ -107,20 +136,24 @@ namespace Kudupack.Views
             ClearRecentButton.Visibility = items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
 
+        /// <summary>The line under the start page's buttons.</summary>
         private void UpdateHomeStatus()
         {
             HomeStatus.Text = "Right-click menu in File Explorer: " + (ShellIntegration.IsContextMenuEnabled ? "On" : "Off") +
                               "   ·   Version " + AppInfo.VersionText;
         }
 
+        /// <summary>Asks for an archive and opens it.</summary>
         private async void OpenArchive_Click(object sender, RoutedEventArgs e)
         {
             var files = Dialogs.PickArchives(this, multiple: false);
             if (files.Count > 0) await OpenArchiveAsync(files[0]);
         }
 
+        /// <summary>Opens the Create archive window, empty.</summary>
         private void CreateArchive_Click(object sender, RoutedEventArgs e) => ShowCompress(new List<string>());
 
+        /// <summary>Asks for several archives and extracts each into its own folder.</summary>
         private void BatchExtract_Click(object sender, RoutedEventArgs e)
         {
             var files = Dialogs.PickArchives(this, multiple: true);
@@ -129,28 +162,33 @@ namespace Kudupack.Views
             LoadRecent();
         }
 
+        /// <summary>Opens a recent archive.</summary>
         private async void RecentItem_Click(object sender, RoutedEventArgs e)
         {
             if ((sender as FrameworkElement)?.Tag is string path) await OpenArchiveAsync(path);
         }
 
+        /// <summary>Empties the recent list.</summary>
         private void ClearRecent_Click(object sender, RoutedEventArgs e)
         {
             Settings.ClearRecent();
             LoadRecent();
         }
 
+        /// <summary>Opens Settings.</summary>
         private void Settings_Click(object sender, RoutedEventArgs e)
         {
             new SettingsWindow { Owner = this }.ShowDialog();
             UpdateHomeStatus();
         }
 
+        /// <summary>Opens About.</summary>
         private void About_Click(object sender, RoutedEventArgs e)
         {
             new AboutWindow { Owner = this }.ShowDialog();
         }
 
+        /// <summary>Opens the Create archive window with files to put in.</summary>
         private void ShowCompress(List<string> inputs)
         {
             new CompressWindow(inputs) { Owner = this }.ShowDialog();
@@ -158,6 +196,10 @@ namespace Kudupack.Views
 
         // ================= Opening =================
 
+        /// <summary>
+        /// Opens an archive in the window (asking for its password when it needs one), showing a folder of it when
+        /// given.
+        /// </summary>
         private async Task OpenArchiveAsync(string path, string knownPassword = null, string folderToShow = null)
         {
             if (!File.Exists(path))
@@ -200,6 +242,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Reads the open archive again (after adding or deleting), staying in the same folder.</summary>
         private Task ReloadAsync()
         {
             if (_session == null) return Task.CompletedTask;
@@ -207,6 +250,7 @@ namespace Kudupack.Views
             return OpenArchiveAsync(_session.SourcePath, _session.Password, folder);
         }
 
+        /// <summary>Shows the open archive: its tree, its files and what it is.</summary>
         private void ShowArchive(string folderToShow)
         {
             HomeView.Visibility = Visibility.Collapsed;
@@ -232,6 +276,7 @@ namespace Kudupack.Views
             FileList.Focus();
         }
 
+        /// <summary>Closes the archive and goes back to the start page.</summary>
         private void CloseArchive()
         {
             _session?.Dispose();
@@ -246,8 +291,10 @@ namespace Kudupack.Views
             LoadRecent();
         }
 
+        /// <summary>The Close button.</summary>
         private void CloseArchive_Click(object sender, RoutedEventArgs e) => CloseArchive();
 
+        /// <summary>The folder of the archive at a path, or null.</summary>
         private ArchiveNode FindFolder(string path)
         {
             if (_session == null || string.IsNullOrEmpty(path)) return null;
@@ -260,6 +307,7 @@ namespace Kudupack.Views
             return node;
         }
 
+        /// <summary>Covers the window with a "working" note.</summary>
         private void ShowBusy(string text)
         {
             BusyText.Text = text;
@@ -267,10 +315,12 @@ namespace Kudupack.Views
             BusyOverlay.Visibility = Visibility.Visible;
         }
 
+        /// <summary>Takes the "working" note away.</summary>
         private void HideBusy() => BusyOverlay.Visibility = Visibility.Collapsed;
 
         // ================= Browsing =================
 
+        /// <summary>Shows a folder of the archive in the list and the tree.</summary>
         private void Navigate(ArchiveNode node)
         {
             if (node == null || !node.IsFolder) return;
@@ -296,6 +346,7 @@ namespace Kudupack.Views
             UpdateStatus();
         }
 
+        /// <summary>Puts files in the list, sorted as chosen.</summary>
         private void SetItems(IEnumerable<ArchiveNode> items)
         {
             var list = items.ToList();
@@ -306,6 +357,7 @@ namespace Kudupack.Views
             ClearPreview("Select a file to preview it.");
         }
 
+        /// <summary>A folder's path inside the archive, for the path line.</summary>
         private static string BuildPathText(ArchiveNode node)
         {
             var parts = new List<string>();
@@ -313,6 +365,7 @@ namespace Kudupack.Views
             return string.Join("  ›  ", parts);
         }
 
+        /// <summary>The status line: how many files, how many chosen and their size.</summary>
         private void UpdateStatus()
         {
             if (_session == null) return;
@@ -331,14 +384,17 @@ namespace Kudupack.Views
             StatusLeft.Text = text;
         }
 
+        /// <summary>The files chosen in the list.</summary>
         private List<ArchiveNode> SelectedNodes() => FileList.SelectedItems.Cast<ArchiveNode>().ToList();
 
+        /// <summary>A folder chosen in the tree is shown in the list.</summary>
         private void FolderTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
             if (_syncingTree) return;
             if (e.NewValue is ArchiveNode node && node != _current) Navigate(node);
         }
 
+        /// <summary>Goes up to the folder above.</summary>
         private void Up_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null) return;
@@ -346,6 +402,7 @@ namespace Kudupack.Views
             else if (_current?.Parent != null) Navigate(_current.Parent);
         }
 
+        /// <summary>Searches the whole archive for the words typed (a little after typing stops).</summary>
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             SearchHint.Visibility = SearchBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -367,6 +424,7 @@ namespace Kudupack.Views
             UpdateStatus();
         }
 
+        /// <summary>A column heading clicked: sorts by it (again: the other way).</summary>
         private void FileList_HeaderClick(object sender, RoutedEventArgs e)
         {
             if (!(e.OriginalSource is GridViewColumnHeader header) || header.Column == null) return;
@@ -388,6 +446,7 @@ namespace Kudupack.Views
             ApplySort();
         }
 
+        /// <summary>Sorts the list by the column chosen.</summary>
         private void ApplySort()
         {
             if (_sortProperty == null || FileList.ItemsSource == null) return;
@@ -401,12 +460,14 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Another file chosen: the status line and preview follow.</summary>
         private void FileList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateStatus();
             if (PreviewToggle.IsChecked == true) _ = LoadPreviewAsync();
         }
 
+        /// <summary>A double-click opens a folder, or a file with its usual program.</summary>
         private void FileList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (ItemsControl.ContainerFromElement(FileList, e.OriginalSource as DependencyObject) is ListViewItem item &&
@@ -416,6 +477,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Keys in the list: Enter opens, Backspace goes up, Delete deletes.</summary>
         private void FileList_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter && FileList.SelectedItem is ArchiveNode node)
@@ -435,6 +497,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Keys anywhere in the window: Ctrl+O, Ctrl+F, Escape...</summary>
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;
@@ -456,6 +519,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Opens a folder in the list, or a file with its usual program.</summary>
         private void OpenNode(ArchiveNode node)
         {
             if (node.IsFolder) Navigate(node);
@@ -500,6 +564,7 @@ namespace Kudupack.Views
 
         // ================= Actions =================
 
+        /// <summary>Extracts everything (into a folder chosen by Settings: beside the archive or asked).</summary>
         private void ExtractAll_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null) return;
@@ -508,6 +573,7 @@ namespace Kudupack.Views
             RunExtract(destination, null);
         }
 
+        /// <summary>Extracts the chosen files into a folder chosen in a dialog.</summary>
         private void ExtractTo_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null) return;
@@ -520,6 +586,7 @@ namespace Kudupack.Views
             RunExtract(destination, selected.Count > 0 ? selected : null);
         }
 
+        /// <summary>Extracts files into a folder, asking about files already there, then says how it went.</summary>
         private void RunExtract(string destination, List<ArchiveNode> nodes)
         {
             var session = _session;
@@ -639,6 +706,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Asks for files and adds them to the archive.</summary>
         private async void AddFiles_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null || !_session.CanModify) return;
@@ -646,6 +714,7 @@ namespace Kudupack.Views
             if (files.Count > 0) await AddToArchiveAsync(files);
         }
 
+        /// <summary>Adds files to the open archive (into the folder shown), then reads it again.</summary>
         private async Task AddToArchiveAsync(List<string> paths)
         {
             var session = _session;
@@ -657,6 +726,7 @@ namespace Kudupack.Views
             await ReloadAsync();
         }
 
+        /// <summary>Deletes the chosen files from the archive, after asking.</summary>
         private async void Delete_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null || !_session.CanModify) return;
@@ -677,6 +747,7 @@ namespace Kudupack.Views
             await ReloadAsync();
         }
 
+        /// <summary>Tests the archive and says whether every file is whole.</summary>
         private void Test_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null) return;
@@ -693,6 +764,7 @@ namespace Kudupack.Views
                 Dialogs.Error(this, session.DisplayName + " has errors. Some files may be damaged or incomplete.");
         }
 
+        /// <summary>Shows a few lines about the archive.</summary>
         private void Info_Click(object sender, RoutedEventArgs e)
         {
             if (_session != null) Dialogs.Info(this, _session.Describe(), "Archive info");
@@ -700,6 +772,7 @@ namespace Kudupack.Views
 
         // ================= Preview =================
 
+        /// <summary>The preview switched on or off.</summary>
         private void PreviewToggle_Changed(object sender, RoutedEventArgs e)
         {
             Settings.ShowPreview = PreviewToggle.IsChecked == true;
@@ -707,6 +780,7 @@ namespace Kudupack.Views
             if (PreviewToggle.IsChecked == true) _ = LoadPreviewAsync();
         }
 
+        /// <summary>Shows or hides the preview pane.</summary>
         private void ApplyPreviewVisibility()
         {
             var show = PreviewToggle.IsChecked == true;
@@ -716,6 +790,7 @@ namespace Kudupack.Views
             PreviewSplitter.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>Empties the preview, with a note in its place.</summary>
         private void ClearPreview(string message)
         {
             _previewRequest++;
@@ -728,6 +803,7 @@ namespace Kudupack.Views
             PreviewMessage.Visibility = Visibility.Visible;
         }
 
+        /// <summary>Shows the chosen file in the preview: a picture, the start of a text, or what it is.</summary>
         private async Task LoadPreviewAsync()
         {
             var node = FileList.SelectedItems.Count == 1 ? FileList.SelectedItem as ArchiveNode : null;
@@ -813,6 +889,9 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>
+        /// The start of a file as text (UTF-8, else the Windows code page), at most `maxChars` letters.
+        /// </summary>
         private static string DecodeText(byte[] data, int maxChars)
         {
             using (var reader = new StreamReader(new MemoryStream(data), Encoding.UTF8, detectEncodingFromByteOrderMarks: true))
@@ -827,12 +906,16 @@ namespace Kudupack.Views
 
         // ================= Drag and drop =================
 
+        /// <summary>Shows that files can be dropped here.</summary>
         private void Window_DragOver(object sender, DragEventArgs e)
         {
             e.Effects = !_dragging && e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
             e.Handled = true;
         }
 
+        /// <summary>
+        /// Dropped files: an archive is opened; other files are added to the open archive (or a new one).
+        /// </summary>
         private async void Window_Drop(object sender, DragEventArgs e)
         {
             if (_dragging || !(e.Data.GetData(DataFormats.FileDrop) is string[] dropped) || dropped.Length == 0) return;
@@ -858,6 +941,7 @@ namespace Kudupack.Views
             else ShowCompress(paths);
         }
 
+        /// <summary>A press on a row: may start a drag out of the window.</summary>
         private void FileList_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             _dragStart = e.GetPosition(null);
@@ -874,6 +958,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Let go without dragging: the row is chosen on its own.</summary>
         private void FileList_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (_pendingSingleSelect != null)
@@ -886,6 +971,9 @@ namespace Kudupack.Views
             _dragCandidate = false;
         }
 
+        /// <summary>
+        /// Moving with the button down: drags the chosen files out (extracted to a temporary folder first).
+        /// </summary>
         private void FileList_PreviewMouseMove(object sender, MouseEventArgs e)
         {
             if (!_dragCandidate || _dragging || _session == null || e.LeftButton != MouseButtonState.Pressed) return;
@@ -953,6 +1041,7 @@ namespace Kudupack.Views
 
         // ================= Updates =================
 
+        /// <summary>Checks GitHub for a newer version in the background, and shows a note when there is one.</summary>
         private async Task CheckUpdatesAsync()
         {
             if (!Settings.CheckForUpdates) return;
@@ -970,9 +1059,11 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Opens the newer version's page.</summary>
         private void DownloadUpdate_Click(object sender, RoutedEventArgs e) =>
             AppInfo.OpenUrl(_update?.Url ?? AppInfo.ReleasesUrl);
 
+        /// <summary>Hides the note about a newer version.</summary>
         private void DismissUpdate_Click(object sender, RoutedEventArgs e)
         {
             if (_update != null) Settings.SkippedVersion = _update.Latest.ToString();

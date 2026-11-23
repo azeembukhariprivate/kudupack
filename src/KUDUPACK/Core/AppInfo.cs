@@ -1,3 +1,4 @@
+// Facts about the app: its name, version, where it's installed and its GitHub pages; and opening web pages safely.
 using System;
 using System.Diagnostics;
 using System.Reflection;
@@ -6,12 +7,18 @@ namespace Kudupack.Core
 {
     public static class AppInfo
     {
+        /// <summary>The app's name, as shown in windows and the installer.</summary>
         public const string Name = "KUDUPACK";
+        /// <summary>The author's name, shown in About.</summary>
         public const string Author = "Azeem";
+        /// <summary>The GitHub account the app lives in.</summary>
         public const string RepoOwner = "azeembukhariprivate";
+        /// <summary>The app's repository name on GitHub.</summary>
         public const string RepoName = "KUDUPACK";
 
+        /// <summary>The app's page on GitHub.</summary>
         public static string RepoUrl => $"https://github.com/{RepoOwner}/{RepoName}";
+        /// <summary>The app's Releases page on GitHub, where new versions are published.</summary>
         public static string ReleasesUrl => RepoUrl + "/releases";
 
         public static Version Version
@@ -23,6 +30,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>The version as three numbers, such as "1.1.1".</summary>
         public static string VersionText => Version.ToString(3);
 
         public static string ExePath

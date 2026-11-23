@@ -1,3 +1,4 @@
+// Work that several windows do: extracting archives with progress, and showing the results in File Explorer.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -111,6 +112,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Opens a folder in File Explorer.</summary>
         public static void OpenFolder(string folder)
         {
             try
@@ -121,6 +123,7 @@ namespace Kudupack.Views
             catch { }
         }
 
+        /// <summary>Opens File Explorer with a file chosen.</summary>
         public static void ShowInFolder(string file)
         {
             try

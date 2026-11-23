@@ -1,3 +1,4 @@
+// The question when files are already where an archive is being extracted: replace them, keep both, or leave them out.
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -8,8 +9,10 @@ namespace Kudupack.Views
     /// <summary>Asks what to do when extracted files would land on files that are already there.</summary>
     public partial class OverwriteWindow : Window
     {
+        /// <summary>The answer (Cancel if the window is closed).</summary>
         private OverwriteChoice _choice = OverwriteChoice.Cancel;
 
+        /// <summary>Shows the files already there.</summary>
         private OverwriteWindow(OverwriteQuestion question)
         {
             InitializeComponent();
@@ -33,6 +36,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Asks what to do about files already there. Returns the answer.</summary>
         public static OverwriteChoice Ask(Window owner, OverwriteQuestion question)
         {
             var window = new OverwriteWindow(question);
@@ -42,14 +46,18 @@ namespace Kudupack.Views
             return window._choice;
         }
 
+        /// <summary>Keeps the answer and closes the window.</summary>
         private void Choose(OverwriteChoice choice)
         {
             _choice = choice;
             DialogResult = true;
         }
 
+        /// <summary>Leave the files already there as they are.</summary>
         private void Skip_Click(object sender, RoutedEventArgs e) => Choose(OverwriteChoice.Skip);
+        /// <summary>Replace the files already there.</summary>
         private void Replace_Click(object sender, RoutedEventArgs e) => Choose(OverwriteChoice.Replace);
+        /// <summary>Keep both: the new files get a new name.</summary>
         private void Keep_Click(object sender, RoutedEventArgs e) => Choose(OverwriteChoice.KeepBoth);
     }
 }

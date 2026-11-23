@@ -1,3 +1,4 @@
+// The right-click menu in File Explorer and opening archives by double-click, set up for this Windows user only.
 using System;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
@@ -10,24 +11,36 @@ namespace Kudupack.Core
     /// </summary>
     public static class ShellIntegration
     {
+        /// <summary>Where file types and menus are set up for the current user.</summary>
         private const string ClassesPath = @"Software\Classes";
+        /// <summary>KUDUPACK's file type for archives.</summary>
         private const string ProgId = "KUDUPACK.Archive";
+        /// <summary>The menu item "Add to archive".</summary>
         private const string AddVerb = "KUDUPACK.Add";
+        /// <summary>The menu item "Extract here".</summary>
         private const string ExtractHereVerb = "KUDUPACK.ExtractHere";
+        /// <summary>The menu item "Extract to a folder".</summary>
         private const string ExtractFolderVerb = "KUDUPACK.ExtractFolder";
 
+        /// <summary>The archive endings KUDUPACK can open by double-click.</summary>
         private static readonly string[] ArchiveExtensions =
         {
             ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz",
             ".iso", ".cab", ".arj", ".lzh", ".wim", ".cpio", ".001"
         };
 
+        /// <summary>The KUDUPACK program the menu items run.</summary>
         private static string Exe => AppInfo.ExePath;
 
+        /// <summary>True when the right-click menu items are set up.</summary>
         public static bool IsContextMenuEnabled => KeyExists($@"{ClassesPath}\*\shell\{AddVerb}");
 
+        /// <summary>True when KUDUPACK is set up to open archives.</summary>
         public static bool IsAssociated => KeyExists($@"{ClassesPath}\{ProgId}");
 
+        /// <summary>
+        /// Adds or removes the right-click menu items (Add to archive, Extract here, Extract to a folder).
+        /// </summary>
         public static void SetContextMenu(bool enabled)
         {
             using (var classes = Registry.CurrentUser.CreateSubKey(ClassesPath))
@@ -61,6 +74,9 @@ namespace Kudupack.Core
             NotifyShell();
         }
 
+        /// <summary>
+        /// Sets KUDUPACK up to open archives (or stops it); Windows still lets the person choose the usual program.
+        /// </summary>
         public static void SetAssociations(bool enabled)
         {
             using (var classes = Registry.CurrentUser.CreateSubKey(ClassesPath))
@@ -129,18 +145,21 @@ namespace Kudupack.Core
             catch { /* best effort */ }
         }
 
+        /// <summary>Removes everything KUDUPACK set up (when it's uninstalled).</summary>
         public static void RemoveAll()
         {
             try { SetContextMenu(false); } catch { }
             try { SetAssociations(false); } catch { }
         }
 
+        /// <summary>Opens Windows' page for choosing which programs open which files.</summary>
         public static void OpenDefaultAppsSettings()
         {
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:defaultapps") { UseShellExecute = true }); }
             catch { /* Settings isn't available */ }
         }
 
+        /// <summary>Adds one menu item: its text, icon and the command it runs.</summary>
         private static void SetVerb(RegistryKey classes, string keyPath, string text, string args)
         {
             using (var key = classes.CreateSubKey(keyPath))
@@ -153,11 +172,13 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Deletes a registry key and everything under it, if it's there.</summary>
         private static void DeleteTree(RegistryKey parent, string path)
         {
             try { parent.DeleteSubKeyTree(path, false); } catch { }
         }
 
+        /// <summary>True when a registry key is there.</summary>
         private static bool KeyExists(string path)
         {
             try
@@ -170,9 +191,11 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Tells Windows the file types changed, so Explorer shows the new icons and menus.</summary>
         [DllImport("shell32.dll")]
         private static extern void SHChangeNotify(int eventId, uint flags, IntPtr item1, IntPtr item2);
 
+        /// <summary>Tells Explorer to read the file types again.</summary>
         private static void NotifyShell()
         {
             try { SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero); } catch { }

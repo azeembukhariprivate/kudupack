@@ -1,3 +1,5 @@
+// Shared pieces for working with archives: how progress is reported, the question about files already there, and
+// starting 7-Zip.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,6 +15,7 @@ namespace Kudupack.Core
     /// <summary>Files an extraction would replace, for asking the user what to do.</summary>
     public sealed class OverwriteQuestion
     {
+        /// <summary>The folder being extracted into.</summary>
         public string Folder { get; set; }
 
         /// <summary>The existing files' paths relative to <see cref="Folder"/>.</summary>
@@ -22,10 +25,17 @@ namespace Kudupack.Core
     /// <summary>Progress, status text and cancellation passed to background work.</summary>
     public sealed class ProgressReporter
     {
+        /// <summary>Where the percentage done is reported.</summary>
         private readonly IProgress<int> _percent;
+        /// <summary>Where what's happening is reported, in words.</summary>
         private readonly IProgress<string> _status;
+        /// <summary>Asks the person what to do about files already there (null: replace them).</summary>
         private readonly Func<OverwriteQuestion, OverwriteChoice> _askOverwrite;
 
+        /// <summary>
+        /// Progress and status reporting, the Cancel button, and the questions to ask the person during work in the
+        /// background.
+        /// </summary>
         public ProgressReporter(IProgress<int> percent, IProgress<string> status, CancellationToken token, Func<string, string> askPassword,
             Func<OverwriteQuestion, OverwriteChoice> askOverwrite = null)
         {
@@ -36,6 +46,7 @@ namespace Kudupack.Core
             _askOverwrite = askOverwrite;
         }
 
+        /// <summary>Set when the person presses Cancel.</summary>
         public CancellationToken Token { get; }
 
         /// <summary>Asks the user for a password on the UI thread. Returns null if cancelled.</summary>
@@ -45,7 +56,9 @@ namespace Kudupack.Core
         public OverwriteChoice AskOverwrite(OverwriteQuestion question) =>
             _askOverwrite == null ? OverwriteChoice.KeepBoth : _askOverwrite(question);
 
+        /// <summary>Reports how far the work has got, from 0 to 100.</summary>
         public void Percent(int value) => _percent?.Report(Math.Max(0, Math.Min(100, value)));
+        /// <summary>Reports what's happening, in words.</summary>
         public void Status(string text) => _status?.Report(text);
 
         /// <summary>A reporter that maps 0-100 into a slice of this reporter's range.</summary>
@@ -57,12 +70,15 @@ namespace Kudupack.Core
                 _status, Token, AskPassword, _askOverwrite);
         }
 
+        /// <summary>A reporter that reports nothing and asks nothing (for work nobody watches).</summary>
         public static ProgressReporter None => new ProgressReporter(null, null, CancellationToken.None, _ => null);
     }
 
     public static class ArchiveEngine
     {
+        /// <summary>True once 7-Zip's library is set up.</summary>
         private static bool _initialized;
+        /// <summary>Makes sure 7-Zip is set up only once, even from two threads.</summary>
         private static readonly object Gate = new object();
 
         /// <summary>Extensions KUDUPACK can open.</summary>
@@ -73,11 +89,13 @@ namespace Kudupack.Core
             ".deb", ".001", ".jar", ".apk", ".vhd", ".dmg"
         };
 
+        /// <summary>The names of the kinds of archive KUDUPACK opens, for the file dialog.</summary>
         public static readonly string[] OpenFormatLabels =
         {
             "ZIP", "7Z", "RAR", "TAR", "GZ", "TGZ", "BZ2", "XZ", "ISO", "CAB", "ARJ", "LZH", "WIM", "CPIO", "DEB", "RPM"
         };
 
+        /// <summary>The names of the kinds of archive KUDUPACK makes.</summary>
         public static readonly string[] CreateFormatLabels =
         {
             "ZIP", "7Z", "TAR", "TAR.GZ", "TAR.BZ2", "TAR.XZ"
@@ -92,6 +110,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Tells SevenZipSharp where the bundled 7z.dll is (the one for 64-bit or 32-bit Windows).</summary>
         public static void Init()
         {
             lock (Gate)
@@ -107,6 +126,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>True for a file whose name ends like an archive KUDUPACK opens.</summary>
         public static bool LooksLikeArchive(string path)
         {
             if (string.IsNullOrEmpty(path) || !File.Exists(path)) return false;

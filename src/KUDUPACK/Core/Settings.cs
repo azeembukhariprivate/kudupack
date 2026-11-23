@@ -1,3 +1,4 @@
+// KUDUPACK's settings, kept in the registry (HKEY_CURRENT_USER\Software\KUDUPACK): the theme, choices, recent archives.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,6 +7,7 @@ using Microsoft.Win32;
 
 namespace Kudupack.Core
 {
+    /// <summary>Light, dark, or the same as Windows.</summary>
     public enum ThemeMode { System, Light, Dark }
 
     /// <summary>
@@ -13,9 +15,12 @@ namespace Kudupack.Core
     /// </summary>
     public static class Settings
     {
+        /// <summary>Where the settings are kept in the registry.</summary>
         private const string KeyPath = @"Software\KUDUPACK";
+        /// <summary>How many recent archives are remembered.</summary>
         private const int MaxRecent = 8;
 
+        /// <summary>A setting, or `fallback` when it isn't there or can't be read.</summary>
         private static string Get(string name, string fallback)
         {
             try
@@ -31,6 +36,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Keeps a setting (quietly does nothing if the registry can't be written).</summary>
         private static void Set(string name, string value)
         {
             try
@@ -46,7 +52,9 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>A yes/no setting.</summary>
         private static bool GetBool(string name, bool fallback) => Get(name, fallback ? "1" : "0") == "1";
+        /// <summary>Keeps a yes/no setting.</summary>
         private static void SetBool(string name, bool value) => Set(name, value ? "1" : "0");
 
         /// <summary>The language chosen in Settings: a code ("ml"), or empty for the same as Windows.</summary>
@@ -114,6 +122,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Puts an archive at the top of the recent list.</summary>
         public static void AddRecent(string path)
         {
             if (string.IsNullOrEmpty(path)) return;
@@ -123,6 +132,7 @@ namespace Kudupack.Core
             Set("Recent", string.Join("|", list.Take(MaxRecent)));
         }
 
+        /// <summary>Takes an archive off the recent list.</summary>
         public static void RemoveRecent(string path)
         {
             var list = Recent;
@@ -130,8 +140,10 @@ namespace Kudupack.Core
             Set("Recent", string.Join("|", list));
         }
 
+        /// <summary>Empties the recent list.</summary>
         public static void ClearRecent() => Set("Recent", string.Empty);
 
+        /// <summary>The recent archives that are still there.</summary>
         public static List<string> ExistingRecent() => Recent.Where(File.Exists).ToList();
     }
 }

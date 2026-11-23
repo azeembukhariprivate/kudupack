@@ -1,3 +1,5 @@
+// An archive that is open in the window: reading its list of files, extracting safely (never outside the folder chosen,
+// asking before replacing), testing, adding and deleting files.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,10 +13,14 @@ namespace Kudupack.Core
     {
         /// <summary>Entries not extracted because their names would put them outside the folder (see <see cref="Paths.EntryTarget"/>).</summary>
         public List<string> Unsafe { get; } = new List<string>();
+        /// <summary>How many files already there were replaced.</summary>
         public int Replaced { get; set; }
+        /// <summary>How many files were left out because something was already there.</summary>
         public int Skipped { get; set; }
+        /// <summary>How many were extracted under a new name beside a file already there.</summary>
         public int KeptBoth { get; set; }
 
+        /// <summary>Adds another extraction's counts to these.</summary>
         public void Add(ExtractReport other)
         {
             Unsafe.AddRange(other.Unsafe);
@@ -39,9 +45,12 @@ namespace Kudupack.Core
     /// <summary>An opened archive: its file tree plus the operations that act on it.</summary>
     public sealed class ArchiveSession : IDisposable
     {
+        /// <summary>A temporary folder (for the TAR inside a .tar.gz), removed when the archive is closed.</summary>
         private string _tempDir;
+        /// <summary>The archive's entries as 7-Zip lists them.</summary>
         private List<ArchiveFileInfo> _entries = new List<ArchiveFileInfo>();
 
+        /// <summary>An archive not read yet (Open reads it).</summary>
         private ArchiveSession(string path)
         {
             SourcePath = path;
@@ -54,19 +63,32 @@ namespace Kudupack.Core
         /// <summary>The archive actually read. Differs from SourcePath for .tar.gz and similar.</summary>
         public string WorkingPath { get; private set; }
 
+        /// <summary>The archive's file name, for the window's title.</summary>
         public string DisplayName => Path.GetFileName(SourcePath);
+        /// <summary>The password given for the archive, if any.</summary>
         public string Password { get; private set; }
+        /// <summary>The kind of archive, as 7-Zip found it.</summary>
         public InArchiveFormat Format { get; private set; }
+        /// <summary>The kind of archive in words ("ZIP", "7Z", "TAR.GZ"...).</summary>
         public string FormatName { get; private set; } = string.Empty;
+        /// <summary>The top folder of the archive.</summary>
         public ArchiveNode Root { get; private set; }
+        /// <summary>Every file in the archive.</summary>
         public List<ArchiveNode> AllFiles { get; } = new List<ArchiveNode>();
+        /// <summary>How many folders the archive has.</summary>
         public int FolderCount { get; private set; }
+        /// <summary>The size of all the files when unpacked.</summary>
         public ulong UnpackedSize { get; private set; }
+        /// <summary>The size of the archive file itself.</summary>
         public long PackedSize { get; private set; }
+        /// <summary>True when some files are locked with a password.</summary>
         public bool HasEncrypted { get; private set; }
+        /// <summary>True for an archive split into parts (.001, .part1.rar...).</summary>
         public bool IsMultiVolume { get; private set; }
+        /// <summary>The files of a split archive.</summary>
         public List<string> VolumeFiles { get; private set; } = new List<string>();
 
+        /// <summary>True when the archive read is inside the file opened (the TAR inside a .tar.gz).</summary>
         public bool IsNested => !string.Equals(WorkingPath, SourcePath, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>Adding and deleting files works for single-volume ZIP and 7Z archives.</summary>
@@ -74,8 +96,12 @@ namespace Kudupack.Core
             !IsNested && !IsMultiVolume &&
             (Format == InArchiveFormat.Zip || Format == InArchiveFormat.SevenZip);
 
+        /// <summary>True when files are locked and no password has been given yet.</summary>
         public bool NeedsPassword => HasEncrypted && string.IsNullOrEmpty(Password);
 
+        /// <summary>
+        /// Opens and reads an archive (a known password can be given). Throws when it isn't one or can't be read.
+        /// </summary>
         public static ArchiveSession Open(string path, ProgressReporter reporter, string knownPassword = null)
         {
             ArchiveEngine.Init();
@@ -92,6 +118,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Reads the list of files, unpacking the TAR first for a .tar.gz and the like.</summary>
         private void Load(ProgressReporter r)
         {
             r.Status("Reading " + DisplayName + "…");
@@ -132,6 +159,7 @@ namespace Kudupack.Core
             BuildTree(data);
         }
 
+        /// <summary>Reads an archive's list of files, its kind and, when split, its parts.</summary>
         private void ReadIndex(string path, ProgressReporter r, out List<ArchiveFileInfo> data,
             out InArchiveFormat format, out List<string> volumes)
         {
@@ -161,6 +189,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Builds the folder tree from the list of files.</summary>
         private void BuildTree(List<ArchiveFileInfo> data)
         {
             _entries = data;
@@ -207,6 +236,9 @@ namespace Kudupack.Core
             Root.SortChildren();
         }
 
+        /// <summary>
+        /// The folder at a path inside the archive, made (with the folders above it) when it isn't there yet.
+        /// </summary>
         private static ArchiveNode GetFolder(Dictionary<string, ArchiveNode> folders, string path)
         {
             if (folders.TryGetValue(path, out var existing)) return existing;
@@ -220,8 +252,13 @@ namespace Kudupack.Core
 
         // ---------- Operations ----------
 
+        /// <summary>Extracts everything into a folder.</summary>
         public ExtractReport ExtractAll(string destination, ProgressReporter r) => Extract(destination, null, r);
 
+        /// <summary>
+        /// Extracts the entries given into a folder: never outside it, asking before replacing what's there, and
+        /// keeping the "downloaded from the internet" mark.
+        /// </summary>
         public ExtractReport ExtractIndexes(string destination, IEnumerable<int> indexes, ProgressReporter r)
         {
             var list = indexes.Distinct().OrderBy(i => i).ToArray();
@@ -337,6 +374,7 @@ namespace Kudupack.Core
             return name.EndsWith(".tar", StringComparison.OrdinalIgnoreCase) ? name : name + ".tar";
         }
 
+        /// <summary>Checks every file can be unpacked and matches its checksum. True when all are whole.</summary>
         public bool Test(ProgressReporter r)
         {
             var ok = false;
@@ -351,6 +389,7 @@ namespace Kudupack.Core
             return ok;
         }
 
+        /// <summary>A file's contents in memory (for the preview).</summary>
         public byte[] ReadFile(ArchiveNode node, ProgressReporter r)
         {
             byte[] result = null;
@@ -366,6 +405,7 @@ namespace Kudupack.Core
             return result;
         }
 
+        /// <summary>Adds files and folders to the archive (ZIP and 7Z only), inside a folder of it.</summary>
         public void AddFiles(IEnumerable<string> paths, string intoFolder, ProgressReporter r)
         {
             if (!CanModify) throw new InvalidOperationException("Files can only be added to ZIP and 7Z archives.");
@@ -389,6 +429,7 @@ namespace Kudupack.Core
             });
         }
 
+        /// <summary>Deletes entries from the archive (ZIP and 7Z only).</summary>
         public void Delete(IEnumerable<int> indexes, ProgressReporter r)
         {
             if (!CanModify) throw new InvalidOperationException("Files can only be deleted from ZIP and 7Z archives.");
@@ -405,6 +446,10 @@ namespace Kudupack.Core
             });
         }
 
+        /// <summary>
+        /// A few lines about the archive for the Info window: its kind, size, number of files and folders, and whether
+        /// it's locked.
+        /// </summary>
         public string Describe()
         {
             var ratio = UnpackedSize > 0 && PackedSize > 0
@@ -456,9 +501,14 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>7-Zip's reader for a file, with the password when there is one.</summary>
         private SevenZipExtractor NewExtractor(string path) =>
             string.IsNullOrEmpty(Password) ? new SevenZipExtractor(path) : new SevenZipExtractor(path, Password);
 
+        /// <summary>
+        /// Connects the reader's progress to the progress bar, stops it on Cancel, and leaves out the entries in
+        /// `skip`.
+        /// </summary>
         private static void Hook(SevenZipExtractor ex, ProgressReporter r, HashSet<int> skip)
         {
             ex.Extracting += (s, e) => r.Percent(e.PercentDone);
@@ -470,10 +520,12 @@ namespace Kudupack.Core
             };
         }
 
+        /// <summary>True for the kinds that hold just one packed file (GZ, BZ2, XZ...), often a TAR.</summary>
         private static bool IsSingleFileWrapper(InArchiveFormat f) =>
             f == InArchiveFormat.GZip || f == InArchiveFormat.BZip2 || f == InArchiveFormat.XZ ||
             f == InArchiveFormat.Lzma || f == InArchiveFormat.Lzw;
 
+        /// <summary>True when the file inside looks like a TAR (by its name).</summary>
         private bool InnerLooksLikeTar(string innerName)
         {
             if (Normalize(innerName).EndsWith(".tar", StringComparison.OrdinalIgnoreCase)) return true;
@@ -482,12 +534,17 @@ namespace Kudupack.Core
                    src.EndsWith(".txz") || src.EndsWith(".taz") || src.Contains(".tar.");
         }
 
+        /// <summary>
+        /// True for kinds that can hide their files' names behind the password (7Z), so a password may be needed just
+        /// to list them.
+        /// </summary>
         private static bool MayHaveEncryptedNames(string path)
         {
             var p = path.ToLowerInvariant();
             return p.EndsWith(".7z") || p.EndsWith(".rar") || p.EndsWith(".001") || p.EndsWith(".zip");
         }
 
+        /// <summary>The kind of archive in words.</summary>
         private static string Label(InArchiveFormat f)
         {
             switch (f)
@@ -506,20 +563,24 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>A path inside the archive with backslashes, and none at the start or end.</summary>
         private static string Normalize(string s) => (s ?? string.Empty).Replace('/', '\\').Trim('\\');
 
+        /// <summary>The folder part of a path inside the archive.</summary>
         private static string ParentOf(string p)
         {
             var i = p.LastIndexOf('\\');
             return i < 0 ? string.Empty : p.Substring(0, i);
         }
 
+        /// <summary>The last part of a path inside the archive.</summary>
         private static string NameOf(string p)
         {
             var i = p.LastIndexOf('\\');
             return i < 0 ? p : p.Substring(i + 1);
         }
 
+        /// <summary>Removes the temporary folder, if any.</summary>
         public void Dispose()
         {
             if (_tempDir != null) Paths.TryDeleteFolder(_tempDir);

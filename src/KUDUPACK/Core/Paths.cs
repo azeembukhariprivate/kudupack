@@ -1,3 +1,4 @@
+// Files and folders: temporary folders, names not already used, safe places to extract to, sizes in words.
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
@@ -7,8 +8,10 @@ namespace Kudupack.Core
     /// <summary>Thrown when Windows blocks writing to a folder for a normal (non-admin) user.</summary>
     public class NeedsAdminException : Exception
     {
+        /// <summary>The folder that couldn't be written to.</summary>
         public string Folder { get; }
 
+        /// <summary>Windows didn't allow writing to a folder (it needs administrator rights).</summary>
         public NeedsAdminException(string folder, Exception inner = null)
             : base("Windows didn't allow KUDUPACK to write to this folder:\n" + folder +
                    "\n\nPick a folder in your user profile (like Desktop or Documents), " +
@@ -20,13 +23,16 @@ namespace Kudupack.Core
 
     public static class Paths
     {
+        /// <summary>Endings made of two parts, which belong together (".tar.gz").</summary>
         private static readonly string[] DoubleExtensions =
         {
             ".tar.gz", ".tar.bz2", ".tar.xz", ".tar.lzma", ".tar.z"
         };
 
+        /// <summary>KUDUPACK's own folder for temporary files.</summary>
         public static string TempRoot => Path.Combine(Path.GetTempPath(), "KUDUPACK");
 
+        /// <summary>A new, empty temporary folder for one job.</summary>
         public static string NewTempFolder(string purpose)
         {
             var dir = Path.Combine(TempRoot, purpose, Guid.NewGuid().ToString("N").Substring(0, 12));
@@ -56,6 +62,7 @@ namespace Kudupack.Core
             catch { /* best effort */ }
         }
 
+        /// <summary>Deletes a folder and what's in it, ignoring any problem.</summary>
         public static void TryDeleteFolder(string dir)
         {
             try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { }
@@ -79,6 +86,7 @@ namespace Kudupack.Core
             return string.IsNullOrWhiteSpace(name) ? "archive" : name;
         }
 
+        /// <summary>A folder name not already used in `parent` ("Photos", "Photos (2)"...).</summary>
         public static string UniqueFolder(string parent, string name)
         {
             var path = Path.Combine(parent, name);
@@ -88,6 +96,7 @@ namespace Kudupack.Core
             return path;
         }
 
+        /// <summary>A file path not already used in `folder` ("notes.txt", "notes (2).txt"...).</summary>
         public static string UniqueFilePath(string folder, string name)
         {
             var path = Path.Combine(folder, name);
@@ -101,6 +110,7 @@ namespace Kudupack.Core
         // Characters the archive engine replaces with "_" in the names it writes (Windows' invalid file name characters).
         private const string EngineReplaces = "\"<>|:*?";
 
+        /// <summary>Names Windows keeps for devices (CON, NUL, COM1...), which can't be file names.</summary>
         private static readonly Regex DeviceName = new Regex(@"^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\$|CONOUT\$) *(\..*)?$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
@@ -165,14 +175,17 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>True when files can be written in the folder.</summary>
         public static bool IsWritable(string dir)
         {
             try { EnsureWritable(dir); return true; }
             catch { return false; }
         }
 
+        /// <summary>A size in words ("3.4 MB").</summary>
         public static string FormatSize(long bytes) => FormatSize(bytes < 0 ? 0UL : (ulong)bytes);
 
+        /// <summary>A size in words ("3.4 MB").</summary>
         public static string FormatSize(ulong bytes)
         {
             string[] units = { "B", "KB", "MB", "GB", "TB" };
@@ -186,6 +199,7 @@ namespace Kudupack.Core
             return unit == 0 ? $"{bytes} B" : $"{size:0.#} {units[unit]}";
         }
 
+        /// <summary>The desktop folder.</summary>
         public static string Desktop => Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
     }
 }

@@ -1,3 +1,5 @@
+// Puts every window into the chosen language as it's shown, and again when its content changes, so the code can stay in
+// English.
 using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -19,14 +21,18 @@ namespace Kudupack.Views
     /// </summary>
     public static class LangUi
     {
+        /// <summary>True once windows are being watched.</summary>
         private static bool _started;
 
         private sealed class Was
         {
+            /// <summary>The text as it was last put into the language, so it isn't done twice.</summary>
             public string Text;
         }
 
+        /// <summary>What each part of a window was last put into the language as.</summary>
         private static readonly ConditionalWeakTable<object, Was> Done = new ConditionalWeakTable<object, Was>();
+        /// <summary>The windows being watched, each with its watcher.</summary>
         private static readonly ConditionalWeakTable<Window, Watch> Watches = new ConditionalWeakTable<Window, Watch>();
 
         /// <summary>Call once when the app starts, after the settings are loaded and before the first window.</summary>
@@ -44,6 +50,7 @@ namespace Kudupack.Views
             EventManager.RegisterClassHandler(typeof(Popup), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, e) => Apply(s as DependencyObject)));
         }
 
+        /// <summary>When a window is shown: mirrors it for right-to-left languages and starts watching it.</summary>
         private static void WindowLoaded(object sender, RoutedEventArgs e)
         {
             if (!(sender is Window window) || !ReferenceEquals(e.OriginalSource, sender) || Lang.IsEnglish) return;
@@ -57,12 +64,21 @@ namespace Kudupack.Views
         /// <summary>Looks through a window again each time its layout changes, but not more often than is cheap.</summary>
         private sealed class Watch
         {
+            /// <summary>The window being watched.</summary>
             private readonly Window _window;
+            /// <summary>Looks again a little later, when the layout changed during the wait.</summary>
             private readonly DispatcherTimer _later;
+            /// <summary>When the window was last looked through.</summary>
             private DateTime _last = DateTime.MinValue;
+            /// <summary>The least time between two looks; it grows for big windows.</summary>
             private TimeSpan _gap = TimeSpan.FromMilliseconds(120);
+            /// <summary>True during a look, so the changes it makes don't start another one.</summary>
             private bool _looking;
 
+            /// <summary>
+            /// Starts watching a window: each time its layout changes it's looked through again, but not more often
+            /// than is cheap.
+            /// </summary>
             public Watch(Window window)
             {
                 _window = window;
@@ -81,6 +97,7 @@ namespace Kudupack.Views
                 window.Closed += (s, e) => _later.Stop();
             }
 
+            /// <summary>Looks through the window now, putting any new texts into the language.</summary>
             public void Look()
             {
                 if (_looking) return;
@@ -97,6 +114,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>The text in the chosen language, or null when it's already done or doesn't change.</summary>
         private static string Fresh(object owner, string now)
         {
             if (string.IsNullOrEmpty(now)) return null;
@@ -117,6 +135,7 @@ namespace Kudupack.Views
                 if (child is DependencyObject d) Apply(d);
         }
 
+        /// <summary>Puts one part of a window into the language: its text, content, header, tooltip or items.</summary>
         private static void One(DependencyObject o)
         {
             switch (o)
@@ -177,6 +196,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>A button's or label's content when it's plain text.</summary>
         private static void Content(ContentControl c)
         {
             if (!(c.Content is string s) || BindingOperations.IsDataBound(c, ContentControl.ContentProperty)) return;
@@ -184,6 +204,7 @@ namespace Kudupack.Views
             if (other != null) c.Content = other;
         }
 
+        /// <summary>A header (of a tab, a group or a column) when it's plain text.</summary>
         private static void Header(DependencyObject o, DependencyProperty property)
         {
             if (!(o.GetValue(property) is string s) || BindingOperations.IsDataBound(o, property)) return;

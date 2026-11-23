@@ -1,3 +1,4 @@
+// Settings: the theme, the language, extracting choices, the right-click menu and opening archives by double-click.
 using System;
 using System.Windows;
 using Kudupack.Core;
@@ -6,8 +7,10 @@ namespace Kudupack.Views
 {
     public partial class SettingsWindow : Window
     {
+        /// <summary>True while the window fills itself in (so changes aren't saved yet).</summary>
         private bool _loading = true;
 
+        /// <summary>Shows the settings as they are.</summary>
         public SettingsWindow()
         {
             InitializeComponent();
@@ -29,6 +32,7 @@ namespace Kudupack.Views
             _loading = false;
         }
 
+        /// <summary>Another theme chosen: applied at once.</summary>
         private void Theme_Checked(object sender, RoutedEventArgs e)
         {
             if (_loading) return;
@@ -39,6 +43,7 @@ namespace Kudupack.Views
             ThemeManager.Apply(mode);
         }
 
+        /// <summary>An option ticked or unticked: kept.</summary>
         private void Option_Click(object sender, RoutedEventArgs e)
         {
             Settings.OpenFolderAfterExtract = OpenFolder.IsChecked == true;
@@ -46,6 +51,7 @@ namespace Kudupack.Views
             Settings.CheckForUpdates = CheckUpdates.IsChecked == true;
         }
 
+        /// <summary>Adds or removes the right-click menu items.</summary>
         private void ContextMenu_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -59,6 +65,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Sets KUDUPACK up to open archives by double-click, or stops it.</summary>
         private void Associate_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -72,8 +79,10 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Opens Windows' page for choosing which programs open which files.</summary>
         private void DefaultApps_Click(object sender, RoutedEventArgs e) => ShellIntegration.OpenDefaultAppsSettings();
 
+        /// <summary>Closes the window.</summary>
         private void Done_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

@@ -1,3 +1,4 @@
+// The About window: the credit line, the licence, the third-party notices and checking for a newer version.
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -8,8 +9,10 @@ namespace Kudupack.Views
 {
     public partial class AboutWindow : Window
     {
+        /// <summary>A newer version found by the check, if any.</summary>
         private UpdateInfo _update;
 
+        /// <summary>Shows the version and the credit line.</summary>
         public AboutWindow()
         {
             InitializeComponent();
@@ -17,8 +20,10 @@ namespace Kudupack.Views
             VersionText.Text = "Version " + AppInfo.VersionText;
         }
 
+        /// <summary>Opens KUDUPACK's page on GitHub.</summary>
         private void Repo_Click(object sender, RoutedEventArgs e) => AppInfo.OpenUrl(AppInfo.RepoUrl);
 
+        /// <summary>Opens the licences of KUDUPACK and the 7-Zip it includes.</summary>
         private void Licenses_Click(object sender, RoutedEventArgs e)
         {
             var file = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "THIRD-PARTY-NOTICES.txt");
@@ -34,6 +39,7 @@ namespace Kudupack.Views
             AppInfo.OpenUrl(AppInfo.RepoUrl + "/blob/main/THIRD-PARTY-NOTICES.txt");
         }
 
+        /// <summary>Checks GitHub for a newer version and says what it found.</summary>
         private async void Check_Click(object sender, RoutedEventArgs e)
         {
             if (_update?.IsNewer == true)
@@ -71,6 +77,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Closes the window.</summary>
         private void Ok_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

@@ -1,3 +1,4 @@
+// The app's dialogs: messages, questions, and choosing files, folders and archives.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,15 +11,19 @@ namespace Kudupack.Views
 {
     public static class Dialogs
     {
+        /// <summary>A message with an OK button.</summary>
         public static void Info(Window owner, string message, string title = "KUDUPACK") =>
             Show(owner, message, title, MessageBoxButton.OK, MessageBoxImage.Information);
 
+        /// <summary>A warning with an OK button.</summary>
         public static void Error(Window owner, string message, string title = "KUDUPACK") =>
             Show(owner, message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
 
+        /// <summary>A yes / no question. True when the answer is yes.</summary>
         public static bool Confirm(Window owner, string message, string title = "KUDUPACK") =>
             Show(owner, message, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
+        /// <summary>Shows a message box over the window, in the chosen language.</summary>
         private static MessageBoxResult Show(Window owner, string message, string title, MessageBoxButton buttons, MessageBoxImage image)
         {
             // Windows' own message box isn't a WPF window, so its texts are put into the language here.
@@ -47,6 +52,7 @@ namespace Kudupack.Views
             return ex.Message;
         }
 
+        /// <summary>Asks for a folder. Returns its path, or null.</summary>
         public static string PickFolder(Window owner, string description, string startFolder = null)
         {
             using (var dialog = new Forms.FolderBrowserDialog
@@ -60,6 +66,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Asks for one archive (or several, for extracting many at once).</summary>
         public static List<string> PickArchives(Window owner, bool multiple)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog
@@ -79,9 +86,13 @@ namespace Kudupack.Views
             return string.Join("|", parts);
         }
 
+        /// <summary>
+        /// Shows a file dialog over the window when it's open, on its own otherwise. True when something was chosen.
+        /// </summary>
         private static bool Show(Microsoft.Win32.CommonDialog dialog, Window owner) =>
             (owner != null && owner.IsVisible ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == true;
 
+        /// <summary>Asks for files. Returns their paths.</summary>
         public static List<string> PickFiles(Window owner, string title)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog

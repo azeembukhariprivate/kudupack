@@ -1,3 +1,5 @@
+// The "downloaded from the internet" mark Windows puts on downloads: copied from an archive to the files taken out of
+// it, so Windows still warns before running them.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,6 +16,7 @@ namespace Kudupack.Core
     /// </summary>
     public static class ZoneMark
     {
+        /// <summary>The hidden part of a file where Windows keeps the mark.</summary>
         private const string Stream = ":Zone.Identifier";
 
         /// <summary>The mark's text, or null when the file has none (or the drive can't hold one, like FAT).</summary>
@@ -63,10 +66,16 @@ namespace Kudupack.Core
 
         // .NET Framework refuses "file:stream" paths, so the stream is opened directly.
         private const uint GenericRead = 0x80000000;
+        /// <summary>Open for writing.</summary>
         private const uint GenericWrite = 0x40000000;
+        /// <summary>Make it new, replacing what's there.</summary>
         private const uint CreateAlways = 2;
+        /// <summary>Only open what's already there.</summary>
         private const uint OpenExisting = 3;
 
+        /// <summary>
+        /// Opens a file (or its hidden mark) with Windows' own call, which reaches the hidden part .NET can't.
+        /// </summary>
         private static SafeFileHandle Open(string path, uint access, uint disposition)
         {
             var handle = CreateFile(path, access, FileShare.Read, IntPtr.Zero, disposition, 0x80, IntPtr.Zero);
@@ -75,6 +84,7 @@ namespace Kudupack.Core
             return null;
         }
 
+        /// <summary>Windows' call for opening files.</summary>
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern SafeFileHandle CreateFile(string name, uint access, FileShare share, IntPtr security,
             uint disposition, uint flags, IntPtr template);

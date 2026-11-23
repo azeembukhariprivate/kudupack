@@ -1,3 +1,5 @@
+// The light and dark looks: loads the theme's colours and styles, follows Windows' own setting when asked, and makes
+// title bars match.
 using System;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -8,8 +10,10 @@ namespace Kudupack.Core
 {
     public static class ThemeManager
     {
+        /// <summary>True while the dark look is in use.</summary>
         public static bool IsDark { get; private set; }
 
+        /// <summary>Switches to the light or dark look (or the one Windows uses), for every window.</summary>
         public static void Apply(ThemeMode mode)
         {
             IsDark = mode == ThemeMode.Dark || (mode == ThemeMode.System && SystemPrefersDark());
@@ -41,6 +45,7 @@ namespace Kudupack.Core
             window.SourceInitialized += (s, e) => ApplyTitleBar(window);
         }
 
+        /// <summary>True when Windows is set to the dark look for apps.</summary>
         public static bool SystemPrefersDark()
         {
             try
@@ -56,6 +61,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Makes a window's title bar dark or light to match.</summary>
         private static void ApplyTitleBar(Window window)
         {
             try
@@ -73,6 +79,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Windows' call that changes how a window's frame is drawn (used for the dark title bar).</summary>
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
     }

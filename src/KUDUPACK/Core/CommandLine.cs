@@ -1,3 +1,5 @@
+// What KUDUPACK was started with (an archive to open, a right-click job, a set-up job), and gathering several files
+// chosen at once in Explorer into one window.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,15 +18,22 @@ namespace Kudupack.Core
     /// </summary>
     public sealed class CommandLine
     {
+        /// <summary>The switches given, such as "extract-here", without their dashes.</summary>
         public HashSet<string> Flags { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The files and folders given.</summary>
         public List<string> Paths { get; } = new List<string>();
 
+        /// <summary>True when a switch was given.</summary>
         public bool Has(string flag) => Flags.Contains(flag);
 
+        /// <summary>
+        /// True for a set-up job only (the right-click menu or the file types), which needs no window.
+        /// </summary>
         public bool IsSetupOnly =>
             Paths.Count == 0 && Flags.Count > 0 &&
             Flags.All(f => f == "register-shell" || f == "register-assoc" || f == "unregister");
 
+        /// <summary>Reads the command line.</summary>
         public static CommandLine Parse(string[] args)
         {
             var cmd = new CommandLine();
@@ -50,8 +59,11 @@ namespace Kudupack.Core
     /// </summary>
     public static class AddCollector
     {
+        /// <summary>The Windows user's name made safe for a pipe's name, so each person has their own.</summary>
         private static string UserKey => System.Text.RegularExpressions.Regex.Replace(Environment.UserName ?? "user", "[^A-Za-z0-9]", "_");
+        /// <summary>The pipe a second copy of KUDUPACK sends its files to.</summary>
         private static string PipeName => "KUDUPACK.Add." + UserKey;
+        /// <summary>Held by the first copy, so the others know to send their files to it.</summary>
         private static string MutexName => @"Local\KUDUPACK.Add." + UserKey;
 
         /// <summary>Returns all collected paths, or null if they were handed to an already-running copy.</summary>

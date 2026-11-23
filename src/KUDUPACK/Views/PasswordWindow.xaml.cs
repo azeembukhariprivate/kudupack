@@ -1,3 +1,4 @@
+// Asks for an archive's password.
 using System.Windows;
 using Kudupack.Core;
 
@@ -5,6 +6,7 @@ namespace Kudupack.Views
 {
     public partial class PasswordWindow : Window
     {
+        /// <summary>Shows the question (the message says which archive, or that a password was wrong).</summary>
         private PasswordWindow(string message)
         {
             InitializeComponent();
@@ -21,11 +23,13 @@ namespace Kudupack.Views
             return window.ShowDialog() == true ? window.PasswordInput.Password : null;
         }
 
+        /// <summary>Takes the password typed.</summary>
         private void Ok_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = true;
         }
 
+        /// <summary>Shows or hides the password's letters.</summary>
         private void ShowPassword_Changed(object sender, RoutedEventArgs e)
         {
             var show = ShowPassword.IsChecked == true;

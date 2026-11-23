@@ -1,3 +1,5 @@
+// The app's start: reads the command line (open an archive, extract from Explorer's menu, set up the menu), applies the
+// theme and language, and catches errors nobody expected.
 using System;
 using System.Linq;
 using System.Windows;
@@ -9,6 +11,10 @@ namespace Kudupack
 {
     public partial class App : Application
     {
+        /// <summary>
+        /// Starts KUDUPACK: does a set-up or right-click job without a window when asked to, otherwise opens the main
+        /// window.
+        /// </summary>
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -99,6 +105,9 @@ namespace Kudupack
             if (!string.IsNullOrWhiteSpace(text)) System.Windows.Automation.AutomationProperties.SetName(button, text.Trim());
         }
 
+        /// <summary>
+        /// Every piece of text in a window and the parts inside it (for the self-check of languages).
+        /// </summary>
         private static System.Collections.Generic.IEnumerable<string> Texts(DependencyObject root)
         {
             if (root is System.Windows.Controls.TextBlock tb) yield return tb.Text;
@@ -106,6 +115,7 @@ namespace Kudupack
                 foreach (var t in Texts(child)) yield return t;
         }
 
+        /// <summary>An error nobody expected: told in plain words instead of the app just closing.</summary>
         private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             Dialogs.Error(MainWindow?.IsVisible == true ? MainWindow : null,

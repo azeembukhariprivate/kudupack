@@ -1,3 +1,5 @@
+// Tests of KUDUPACK's safety: names inside archives never land outside the folder chosen, harmful archives are
+// extracted safely, the download mark is kept, and files already there follow the person's choice.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,10 +15,14 @@ namespace Kudupack.Tests
 {
     public static class Program
     {
+        /// <summary>How many tests failed.</summary>
         private static int _failed;
+        /// <summary>How many tests passed.</summary>
         private static int _passed;
+        /// <summary>A temporary folder for the tests' files, removed at the end.</summary>
         private static string _root;
 
+        /// <summary>Runs every method named Test..., and ends with 0 when all passed.</summary>
         public static int Main()
         {
             _root = Path.Combine(Path.GetTempPath(), "kudupack-tests-" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -54,6 +60,7 @@ namespace Kudupack.Tests
 
         // ================================================================== other languages
 
+        /// <summary>Every language file has a line for every text, with the same places to fill in.</summary>
         private static void TestEveryLanguageFileIsWholeAndUsed()
         {
             string dir = AppContext.BaseDirectory;
@@ -94,16 +101,19 @@ namespace Kudupack.Tests
 
         // ================================================================== helpers
 
+        /// <summary>Fails the test with `what` when the condition is false.</summary>
         private static void Check(bool condition, string what)
         {
             if (!condition) throw new Exception("Check failed: " + what);
         }
 
+        /// <summary>Fails the test when the two values differ.</summary>
         private static void Equal<T>(T expected, T actual, string what)
         {
             if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"{what}: expected {expected}, got {actual}");
         }
 
+        /// <summary>A new, empty folder for one test.</summary>
         private static string Folder(string name)
         {
             var dir = Path.Combine(_root, name);
@@ -111,6 +121,7 @@ namespace Kudupack.Tests
             return dir;
         }
 
+        /// <summary>A path with the right separators for the system the tests run on.</summary>
         private static string Sep(string path) => path.Replace('\\', Path.DirectorySeparatorChar);
 
         /// <summary>Writes a ZIP whose entries have exactly these names (ZipArchive stores them as given).</summary>
@@ -126,6 +137,9 @@ namespace Kudupack.Tests
             return path;
         }
 
+        /// <summary>
+        /// A reporter that answers every "already there" question the same way, noting the questions asked.
+        /// </summary>
         private static ProgressReporter Answer(OverwriteChoice choice, List<OverwriteQuestion> asked = null) =>
             new ProgressReporter(null, null, CancellationToken.None, _ => null, q =>
             {
@@ -135,6 +149,7 @@ namespace Kudupack.Tests
 
         // ================================================================== path checks (any OS)
 
+        /// <summary>Ordinary names land inside the folder chosen.</summary>
         private static void TestSafeNamesLandInsideTheFolder()
         {
             var dest = Folder("dest");
@@ -150,6 +165,9 @@ namespace Kudupack.Tests
             Equal(Path.Combine(dest, "console.txt"), Paths.EntryTarget(dest, "console.txt"), "name that only starts like a device");
         }
 
+        /// <summary>
+        /// Names that would climb out of the folder (..\..\evil.exe) or use device names are refused.
+        /// </summary>
         private static void TestHarmfulNamesAreRefused()
         {
             var dest = Folder("dest");
@@ -166,6 +184,7 @@ namespace Kudupack.Tests
             }
         }
 
+        /// <summary>The warning lists the names that were refused.</summary>
         private static void TestWarningListsTheRefusedNames()
         {
             var report = new ExtractReport();
@@ -178,6 +197,7 @@ namespace Kudupack.Tests
 
         // ================================================================== real archives (Windows)
 
+        /// <summary>On Windows: a real harmful ZIP is extracted with nothing written outside the folder.</summary>
         private static void TestWindowsHarmfulZipIsExtractedSafely()
         {
             var work = Folder("slip");
@@ -213,6 +233,7 @@ namespace Kudupack.Tests
             Check(!File.Exists(Path.Combine(work, "evil1.txt")), "selection: nothing outside");
         }
 
+        /// <summary>On Windows: files from a downloaded archive keep the "downloaded from the internet" mark.</summary>
         private static void TestWindowsDownloadedMarkIsKept()
         {
             const string mark = "[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=https://example.com/a.zip\r\n";
@@ -236,6 +257,7 @@ namespace Kudupack.Tests
             Check(ZoneMark.Read(Path.Combine(dest, "c.txt")) == null, "c.txt has no mark");
         }
 
+        /// <summary>On Windows: files already there are replaced, kept both or left out, as chosen.</summary>
         private static void TestWindowsExistingFilesFollowTheChoice()
         {
             var work = Folder("clash");

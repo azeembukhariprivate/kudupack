@@ -1,3 +1,5 @@
+// Making new archives (ZIP, 7Z, TAR and the compressed TARs) from files and folders, with a level, a password and parts
+// of a set size.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,18 +8,24 @@ using SevenZip;
 
 namespace Kudupack.Core
 {
+    /// <summary>The kinds of archive KUDUPACK can make.</summary>
     public enum CreateFormat { Zip, SevenZip, Tar, TarGz, TarBz2, TarXz }
 
     public sealed class CreateOptions
     {
+        /// <summary>The files and folders to put in the archive.</summary>
         public List<string> Inputs { get; } = new List<string>();
+        /// <summary>Where the new archive is saved.</summary>
         public string OutputPath { get; set; }
+        /// <summary>The kind of archive to make.</summary>
         public CreateFormat Format { get; set; } = CreateFormat.Zip;
 
         /// <summary>0 = Store, 1 = Fast, 2 = Normal, 3 = Maximum, 4 = Ultra.</summary>
         public int Level { get; set; } = 2;
 
+        /// <summary>A password to lock the archive with (ZIP and 7Z only); empty for none.</summary>
         public string Password { get; set; }
+        /// <summary>7Z only: also hide the files' names until the password is given.</summary>
         public bool EncryptNames { get; set; }
 
         /// <summary>Split size in bytes, or 0 for a single file.</summary>
@@ -26,6 +34,7 @@ namespace Kudupack.Core
 
     public static class ArchiveCreator
     {
+        /// <summary>The usual file ending for a kind of archive (".zip", ".tar.gz"...).</summary>
         public static string Extension(CreateFormat f)
         {
             switch (f)
@@ -39,10 +48,16 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>True for the kinds that can be locked with a password.</summary>
         public static bool SupportsPassword(CreateFormat f) => f == CreateFormat.Zip || f == CreateFormat.SevenZip;
+        /// <summary>True for the kinds that can be split into parts of a set size.</summary>
         public static bool SupportsVolumes(CreateFormat f) => f == CreateFormat.Zip || f == CreateFormat.SevenZip;
+        /// <summary>
+        /// True for the kinds that can be packed more or less tightly (a plain TAR isn't packed at all).
+        /// </summary>
         public static bool SupportsLevel(CreateFormat f) => f != CreateFormat.Tar;
 
+        /// <summary>The packing level chosen (0 to 4) as 7-Zip's own levels.</summary>
         private static CompressionLevel ToLevel(int level)
         {
             switch (level)
@@ -55,6 +70,10 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>
+        /// Makes the archive: lists the files, packs them (first into a TAR for the compressed TARs), and removes a
+        /// half-made archive if it fails or is stopped.
+        /// </summary>
         public static void Create(CreateOptions o, ProgressReporter r)
         {
             ArchiveEngine.Init();
@@ -136,6 +155,7 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>7-Zip's packer for a kind of archive and level, ready to report progress.</summary>
         private static SevenZipCompressor NewCompressor(OutArchiveFormat format, int level) =>
             new SevenZipCompressor
             {
@@ -146,6 +166,7 @@ namespace Kudupack.Core
                 PreserveDirectoryRoot = false
             };
 
+        /// <summary>Connects the packer's progress to the progress bar, and stops it when Cancel is pressed.</summary>
         public static void Hook(SevenZipCompressor c, ProgressReporter r)
         {
             c.Compressing += (s, e) => r.Percent(e.PercentDone);
@@ -187,6 +208,9 @@ namespace Kudupack.Core
             return map;
         }
 
+        /// <summary>
+        /// Adds a folder's files (and those in its folders) to the list, each under its name inside the archive.
+        /// </summary>
         private static void Walk(string baseDir, string dir, string root, Dictionary<string, string> map)
         {
             string[] files;
@@ -213,9 +237,11 @@ namespace Kudupack.Core
             }
         }
 
+        /// <summary>Two parts of a name inside the archive joined with a backslash.</summary>
         private static string Join(string a, string b) =>
             string.IsNullOrEmpty(a) ? b : a + "\\" + b;
 
+        /// <summary>Adds a file under a name not already used (a second "notes.txt" becomes "notes (2).txt").</summary>
         private static void AddUnique(Dictionary<string, string> map, string name, string path)
         {
             var candidate = name;
@@ -229,6 +255,7 @@ namespace Kudupack.Core
             map[candidate] = path;
         }
 
+        /// <summary>Deletes a file, ignoring any problem (used to remove a half-made archive).</summary>
         private static void TryDelete(string path)
         {
             try

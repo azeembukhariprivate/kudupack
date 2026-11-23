@@ -1,3 +1,5 @@
+// The "Create archive" window: what goes in, the kind of archive, how tightly it's packed, a password and where it's
+// saved.
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11,6 +13,7 @@ namespace Kudupack.Views
 {
     public sealed class InputItem
     {
+        /// <summary>A file or folder to put in the archive, with its size or count for the list.</summary>
         public InputItem(string path)
         {
             Path = path;
@@ -29,19 +32,28 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>The file's or folder's path.</summary>
         public string Path { get; }
+        /// <summary>Its name, for the list.</summary>
         public string Name { get; }
+        /// <summary>Its size, or what's in a folder, for the list.</summary>
         public string Detail { get; }
+        /// <summary>Its size in bytes (a folder's files added up).</summary>
         public long Size { get; }
     }
 
     public partial class CompressWindow : Window
     {
+        /// <summary>The names of the packing levels, from none to the tightest.</summary>
         private static readonly string[] LevelNames = { "Store", "Fast", "Normal", "Maximum", "Ultra" };
+        /// <summary>What goes in the archive.</summary>
         private readonly ObservableCollection<InputItem> _inputs = new ObservableCollection<InputItem>();
+        /// <summary>True once the person typed a name, so it isn't suggested again.</summary>
         private bool _nameEdited;
+        /// <summary>True while the app itself sets the name (so it isn't taken as typed).</summary>
         private bool _settingName;
 
+        /// <summary>Opens the window with the files and folders to put in the archive.</summary>
         public CompressWindow(IEnumerable<string> inputs)
         {
             InitializeComponent();
@@ -77,6 +89,7 @@ namespace Kudupack.Views
             }
         }
 
+        /// <summary>Chooses a kind of archive.</summary>
         private void SelectFormat(CreateFormat format)
         {
             switch (format)
@@ -91,8 +104,12 @@ namespace Kudupack.Views
             UpdateFormatOptions();
         }
 
+        /// <summary>Another kind of archive chosen: the options change to suit it.</summary>
         private void Format_Checked(object sender, RoutedEventArgs e) => UpdateFormatOptions();
 
+        /// <summary>
+        /// Shows the options the chosen kind of archive has (level, password, parts) and its file ending.
+        /// </summary>
         private void UpdateFormatOptions()
         {
             if (ExtensionText == null) return; // Still loading.
@@ -105,6 +122,7 @@ namespace Kudupack.Views
             SplitPanel.Visibility = ArchiveCreator.SupportsVolumes(format) ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>Shows the name of the packing level chosen.</summary>
         private void LevelSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             if (LevelName != null) LevelName.Text = LevelNames[(int)Math.Round(LevelSlider.Value)];
@@ -124,6 +142,7 @@ namespace Kudupack.Views
 
         // ---------- Inputs ----------
 
+        /// <summary>Adds a file or folder to put in (once).</summary>
         private void AddInput(string path)
         {
             if (string.IsNullOrWhiteSpace(path)) return;
@@ -133,6 +152,7 @@ namespace Kudupack.Views
             RefreshInputs();
         }
 
+        /// <summary>Shows what goes in, with a count and the total size.</summary>
         private void RefreshInputs()
         {
             NoInputsText.Visibility = _inputs.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -145,6 +165,7 @@ namespace Kudupack.Views
             if (!_nameEdited) SuggestName();
         }
 
+        /// <summary>Suggests a name for the archive: the file's or folder's name, or the folder they're in.</summary>
         private void SuggestName()
         {
             string name;
@@ -169,6 +190,7 @@ namespace Kudupack.Views
             _settingName = false;
         }
 
+        /// <summary>Where the archive goes unless another place is chosen: beside what goes in it.</summary>
         private string DefaultFolder()
         {
             var first = _inputs.FirstOrDefault()?.Path;
@@ -176,6 +198,7 @@ namespace Kudupack.Views
             return !string.IsNullOrEmpty(parent) && Paths.IsWritable(parent) ? parent : Paths.Desktop;
         }
 
+        /// <summary>Adds files chosen in a dialog.</summary>
         private void AddFiles_Click(object sender, RoutedEventArgs e)
         {
             var files = Dialogs.PickFiles(this, "Choose files to add");
@@ -184,6 +207,7 @@ namespace Kudupack.Views
             if (wasEmpty && _inputs.Count > 0) FolderBox.Text = DefaultFolder();
         }
 
+        /// <summary>Adds a folder chosen in a dialog.</summary>
         private void AddFolder_Click(object sender, RoutedEventArgs e)
         {
             var folder = Dialogs.PickFolder(this, "Choose a folder to add");
@@ -193,6 +217,7 @@ namespace Kudupack.Views
             if (wasEmpty && _inputs.Count > 0) FolderBox.Text = DefaultFolder();
         }
 
+        /// <summary>Takes the chosen files and folders off the list.</summary>
         private void RemoveInput_Click(object sender, RoutedEventArgs e)
         {
             if (!((sender as FrameworkElement)?.Tag is string path)) return;
@@ -201,12 +226,14 @@ namespace Kudupack.Views
             RefreshInputs();
         }
 
+        /// <summary>Shows that files can be dropped here.</summary>
         private void Window_DragOver(object sender, DragEventArgs e)
         {
             e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
             e.Handled = true;
         }
 
+        /// <summary>Files and folders dropped here go in the archive.</summary>
         private void Window_Drop(object sender, DragEventArgs e)
         {
             if (!(e.Data.GetData(DataFormats.FileDrop) is string[] dropped)) return;
@@ -215,6 +242,7 @@ namespace Kudupack.Views
             if (wasEmpty && _inputs.Count > 0) FolderBox.Text = DefaultFolder();
         }
 
+        /// <summary>Chooses where to save the archive.</summary>
         private void Browse_Click(object sender, RoutedEventArgs e)
         {
             var folder = Dialogs.PickFolder(this, "Save the archive in:", FolderBox.Text);
@@ -223,6 +251,7 @@ namespace Kudupack.Views
 
         // ---------- Create ----------
 
+        /// <summary>Makes the archive, asking first when a file of that name is already there.</summary>
         private void Create_Click(object sender, RoutedEventArgs e)
         {
             if (_inputs.Count == 0)
