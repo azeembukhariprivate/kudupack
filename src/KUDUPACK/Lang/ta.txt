@@ -1,0 +1,253 @@
+KUDUPACK ran into a problem it couldn't get past, and has to close.\n\n{0}	KUDUPACK கடக்க முடியாத ஒரு சிக்கலைச் சந்தித்தது, மூட வேண்டியுள்ளது.\n\n{0}
+Something went wrong:\n\n{0}	ஏதோ தவறு நடந்துவிட்டது:\n\n{0}
+Azeem	Azeem
+Collecting files…	கோப்புகள் சேகரிக்கப்படுகின்றன…
+There are no files to add.	சேர்க்க எந்தக் கோப்பும் இல்லை.
+Compressing…	சுருக்குகிறது…
+Packing…	கட்டுகிறது…
+Archives	காப்பகங்கள்
+All files	அனைத்துக் கோப்புகளும்
+The archive engine (7z.dll) is missing. Please reinstall KUDUPACK.	காப்பக இயந்திரம் (7z.dll) காணவில்லை. KUDUPACK-ஐ மீண்டும் நிறுவவும்.
+Folder	கோப்புறை
+File	கோப்பு
+{0} file	{0} கோப்பு
+…and {0} more	…மற்றும் இன்னும் {0}
+1 item wasn't extracted because its name would put it outside the folder you chose, or uses a name Windows reserves. Archives made to harm a PC use names like these, so be careful with the rest of this archive.	1 உருப்படி பிரித்தெடுக்கப்படவில்லை, ஏனெனில் அதன் பெயர் அதை நீங்கள் தேர்ந்தெடுத்த கோப்புறைக்கு வெளியே வைக்கும், அல்லது Windows ஒதுக்கிய பெயரைப் பயன்படுத்துகிறது. PC-க்குத் தீங்கு செய்ய உருவாக்கப்பட்ட காப்பகங்கள் இதுபோன்ற பெயர்களைப் பயன்படுத்தும், எனவே இந்தக் காப்பகத்தின் மீதியில் கவனமாக இருங்கள்.
+{0} items weren't extracted because their names would put them outside the folder you chose, or use names Windows reserves. Archives made to harm a PC use names like these, so be careful with the rest of this archive.	{0} உருப்படிகள் பிரித்தெடுக்கப்படவில்லை, ஏனெனில் அவற்றின் பெயர்கள் அவற்றை நீங்கள் தேர்ந்தெடுத்த கோப்புறைக்கு வெளியே வைக்கும், அல்லது Windows ஒதுக்கிய பெயர்களைப் பயன்படுத்துகின்றன. PC-க்குத் தீங்கு செய்ய உருவாக்கப்பட்ட காப்பகங்கள் இதுபோன்ற பெயர்களைப் பயன்படுத்தும், எனவே இந்தக் காப்பகத்தின் மீதியில் கவனமாக இருங்கள்.
+Reading {0}…	{0} படிக்கப்படுகிறது…
+Unpacking the TAR inside {0}…	{0}-க்குள் உள்ள TAR பிரிக்கப்படுகிறது…
+{0}.tar	{0}.tar
+{0} may be password-protected.	{0} கடவுச்சொல்லால் பாதுகாக்கப்பட்டிருக்கலாம்.
+That password didn't work for {0}. Try again.	அந்தக் கடவுச்சொல் {0}-க்கு வேலை செய்யவில்லை. மீண்டும் முயற்சிக்கவும்.
+Files can only be added to ZIP and 7Z archives.	ZIP, 7Z காப்பகங்களில் மட்டுமே கோப்புகளைச் சேர்க்க முடியும்.
+Files can only be deleted from ZIP and 7Z archives.	ZIP, 7Z காப்பகங்களிலிருந்து மட்டுமே கோப்புகளை நீக்க முடியும்.
+ ({0}% smaller)	({0}% சிறியது)
+File: {0}	கோப்பு: {0}
+Format: {0}	வடிவம்: {0}
+Contents: {0} files, {1} folders	உள்ளடக்கம்: {0} கோப்புகள், {1} கோப்புறைகள்
+Original size: {0}	மூல அளவு: {0}
+Archive size: {0}	காப்பக அளவு: {0}
+Password protected: {0}	கடவுச்சொல் பாதுகாப்பு: {0}
+Yes	ஆம்
+No	இல்லை
+Parts: {0}	பகுதிகள்: {0}
+{0} is password-protected.	{0} கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது.
+user	user
+Windows didn't allow KUDUPACK to write to this folder:\n{0}\n\nPick a folder in your user profile (like Desktop or Documents), or close KUDUPACK and start it with "Run as administrator".	இந்தக் கோப்புறையில் எழுத Windows KUDUPACK-ஐ அனுமதிக்கவில்லை:\n{0}\n\nஉங்கள் பயனர் profile-இல் உள்ள ஒரு கோப்புறையைத் தேர்ந்தெடுங்கள் (Desktop அல்லது Documents போல), அல்லது KUDUPACK-ஐ மூடி "Run as administrator" மூலம் தொடங்குங்கள்.
+archive	archive
+^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\\$|CONOUT\\$) *(\\..*)?$	^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\\$|CONOUT\\$) *(\\..*)?$
+{0}.tmp	{0}.tmp
+Theme	தோற்றம்
+System	கணினி அமைப்பு
+Zip	Zip
+Recent	சமீபத்தியவை
+KUDUPACK: Extract here	KUDUPACK: Extract here
+KUDUPACK: Extract to folder	KUDUPACK: Extract to folder
+KUDUPACK: Add to archive…	KUDUPACK: Add to archive…
+KUDUPACK archive	KUDUPACK archive
+Version {0}	பதிப்பு {0}
+Checking…	சரிபார்க்கிறது…
+No releases have been published yet.	இன்னும் வெளியீடுகள் எதுவும் வெளியிடப்படவில்லை.
+Version {0} is available.	பதிப்பு {0} கிடைக்கிறது.
+Download update	புதுப்பிப்பைப் பதிவிறக்கு
+You have the latest version.	உங்களிடம் சமீபத்திய பதிப்பு உள்ளது.
+Couldn't reach GitHub. Check your internet connection.	GitHub-ஐ அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.
+Store	சேமிப்பு மட்டும்
+Fast	வேகம்
+Normal	இயல்பு
+Maximum	அதிகபட்சம்
+Ultra	அதி உயர்
+{0} file(s), {1} folder(s)	{0} கோப்பு(கள்), {1} கோப்புறை(கள்)
+{0} in files	கோப்புகளில் {0}
+Choose files to add	சேர்க்க வேண்டிய கோப்புகளைத் தேர்ந்தெடு
+Choose a folder to add	சேர்க்க வேண்டிய கோப்புறையைத் தேர்ந்தெடு
+Save the archive in:	காப்பகத்தை இங்கே சேமி:
+Add at least one file or folder first.	முதலில் குறைந்தது ஒரு கோப்பையோ கோப்புறையையோ சேர்க்கவும்.
+Please enter a valid archive name. It can't contain \\ / : * ? " < > |	சரியான காப்பகப் பெயரை உள்ளிடவும். அதில் \\ / : * ? " < > | இருக்கக் கூடாது
+Please choose a folder to save the archive in.	காப்பகத்தைச் சேமிக்க ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்.
+The two passwords don't match.	இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை.
+The archive can't have the same name as one of the files being added.	சேர்க்கப்படும் கோப்புகளில் ஒன்றின் பெயரே காப்பகத்துக்கு இருக்கக் கூடாது.
+{0} already exists. Replace it?	{0} ஏற்கனவே உள்ளது. மாற்றவா?
+Creating {0}	{0} உருவாக்கப்படுகிறது
+Windows blocked this action for a normal user.\n\nChoose a folder in your user profile, or close KUDUPACK and start it with "Run as administrator".	சாதாரணப் பயனருக்கு Windows இந்தச் செயலைத் தடுத்தது.\n\nஉங்கள் பயனர் profile-இல் உள்ள ஒரு கோப்புறையைத் தேர்ந்தெடுங்கள், அல்லது KUDUPACK-ஐ மூடி "Run as administrator" மூலம் தொடங்குங்கள்.
+This file couldn't be opened. It may be damaged, incomplete, or not an archive KUDUPACK supports.	இந்தக் கோப்பைத் திறக்க முடியவில்லை. அது சேதமடைந்திருக்கலாம், முழுமையில்லாமல் இருக்கலாம், அல்லது KUDUPACK ஆதரிக்கும் காப்பகமாக இல்லாமல் இருக்கலாம்.
+The archive engine reported a problem:\n\n{0}	காப்பக இயந்திரம் ஒரு சிக்கலைத் தெரிவித்தது:\n\n{0}
+Choose archives to extract	பிரித்தெடுக்க வேண்டிய காப்பகங்களைத் தேர்ந்தெடு
+Open an archive	ஒரு காப்பகத்தைத் திற
+TAR.{0}	TAR.{0}
+Right-click menu in File Explorer: {0}	File Explorer-இல் வலது கிளிக் மெனு: {0}
+On	இயக்கம்
+Off	நிறுத்தம்
+{0}   ·   Version {1}	{0}   ·   பதிப்பு {1}
+This file no longer exists:\n{0}	இந்தக் கோப்பு இனி இல்லை:\n{0}
+Opening {0}…	{0} திறக்கப்படுகிறது…
+{0} - KUDUPACK	{0} - KUDUPACK
+Adding and deleting works for ZIP and 7Z archives that aren't split into parts.	பகுதிகளாகப் பிரிக்கப்படாத ZIP, 7Z காப்பகங்களில் சேர்த்தலும் நீக்குதலும் வேலை செய்யும்.
+Add files to this archive	இந்தக் காப்பகத்தில் கோப்புகளைச் சேர்
+Delete the selected items from this archive	தேர்ந்தெடுத்த உருப்படிகளை இந்தக் காப்பகத்திலிருந்து நீக்கு
+Password protected	கடவுச்சொல் பாதுகாப்பு
+Select a file to preview it.	முன்னோட்டம் பார்க்க ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்.
+KUDUPACK	KUDUPACK
+No files match your search.	உங்கள் தேடலுக்கு எந்தக் கோப்பும் பொருந்தவில்லை.
+This folder is empty.	இந்தக் கோப்புறை காலியாக உள்ளது.
+{0} files, {1} folders  ·  {2} → {3}{4}	{0} கோப்புகள், {1} கோப்புறைகள்  ·  {2} → {3}{4}
+{0} selected ({1})	{0} தேர்ந்தெடுக்கப்பட்டது ({1})
+Search results for "{0}"	"{0}"-க்கான தேடல் முடிவுகள்
+Size	அளவு
+Modified	மாற்றப்பட்டது
+Name	பெயர்
+Opening {0}	{0} திறக்கப்படுகிறது
+Extracting to a temporary folder…	தற்காலிகக் கோப்புறைக்குப் பிரித்தெடுக்கிறது…
+Windows doesn't have an app set up to open this type of file.	இந்த வகைக் கோப்பைத் திறக்க Windows-இல் எந்தப் பயன்பாடும் அமைக்கப்படவில்லை.
+Extract the {0} selected item(s) to:	தேர்ந்தெடுத்த {0} உருப்படி(களை) இங்கே பிரித்தெடு:
+Extract everything to:	அனைத்தையும் இங்கே பிரித்தெடு:
+Extracting {0}	{0} பிரித்தெடுக்கப்படுகிறது
+Extracting to {0}	{0}-க்குப் பிரித்தெடுக்கிறது
+{0} was extracted and moved to the Recycle Bin.	{0} பிரித்தெடுக்கப்பட்டு மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டது.
+Add files to {0}	{0}-இல் கோப்புகளைச் சேர்
+Adding to {0}	{0}-இல் சேர்க்கிறது
+Adding files…	கோப்புகள் சேர்க்கப்படுகின்றன…
+{0} items	{0} உருப்படிகள்
+Delete {0} from {1}?\n\nThis can't be undone.	{1}-இலிருந்து {0}-ஐ நீக்கவா?\n\nஇதைத் திரும்பப் பெற முடியாது.
+Deleting from {0}	{0}-இலிருந்து நீக்குகிறது
+Updating the archive…	காப்பகம் புதுப்பிக்கப்படுகிறது…
+Testing {0}	{0} சோதிக்கப்படுகிறது
+Checking every file…	ஒவ்வொரு கோப்பும் சரிபார்க்கப்படுகிறது…
+No errors found in {0}.	{0}-இல் பிழைகள் எதுவும் கிடைக்கவில்லை.
+{0} has errors. Some files may be damaged or incomplete.	{0}-இல் பிழைகள் உள்ளன. சில கோப்புகள் சேதமடைந்திருக்கலாம் அல்லது முழுமையில்லாமல் இருக்கலாம்.
+Archive info	காப்பகத் தகவல்
+Folders can't be previewed.	கோப்புறைகளுக்கு முன்னோட்டம் இல்லை.
+There's no preview for this type of file. Double-click to open it.	இந்த வகைக் கோப்புக்கு முன்னோட்டம் இல்லை. திறக்க இருமுறை கிளிக் செய்யவும்.
+This file is too large to preview. Double-click to open it.	முன்னோட்டத்துக்கு இந்தக் கோப்பு மிகப் பெரியது. திறக்க இருமுறை கிளிக் செய்யவும்.
+This archive is password-protected. Double-click the file to enter the password.	இந்தக் காப்பகம் கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது. கடவுச்சொல்லை உள்ளிடக் கோப்பை இருமுறை கிளிக் செய்யவும்.
+Loading…	ஏற்றுகிறது…
+A preview couldn't be loaded.	முன்னோட்டத்தை ஏற்ற முடியவில்லை.
+This image couldn't be shown.	இந்தப் படத்தைக் காட்ட முடியவில்லை.
+… (preview shortened)	… (முன்னோட்டம் சுருக்கப்பட்டது)
+Add {0} to {1}?	{0}-ஐ {1}-இல் சேர்க்கவா?
+That's a lot of data to drag. Use "Extract to…" instead so you can see the progress.	இழுக்க இது அதிகத் தரவு. முன்னேற்றத்தைப் பார்க்க அதற்குப் பதிலாக "இங்கே பிரித்தெடு…" பயன்படுத்துங்கள்.
+This archive is password-protected. Use "Extract to…" and enter the password.	இந்தக் காப்பகம் கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது. "இங்கே பிரித்தெடு…" பயன்படுத்திக் கடவுச்சொல்லை உள்ளிடுங்கள்.
+KUDUPACK {0} is available. You have {1}.	KUDUPACK {0} கிடைக்கிறது. உங்களிடம் {1} உள்ளது.
+Extracting {0} archives	{0} காப்பகங்கள் பிரித்தெடுக்கப்படுகின்றன
+Starting…	தொடங்குகிறது…
+Extracting {0} ({1} of {2})	{0} பிரித்தெடுக்கப்படுகிறது ({2}-இல் {1})
+{0} extracted, {1} couldn't be extracted:\n\n{2}	{0} பிரித்தெடுக்கப்பட்டன, {1} பிரித்தெடுக்க முடியவில்லை:\n\n{2}
+A file with this name is already there	இந்தப் பெயருள்ள கோப்பு ஏற்கனவே உள்ளது
+{0} files with these names are already there	இந்தப் பெயர்களுள்ள {0} கோப்புகள் ஏற்கனவே உள்ளன
+It's in "{0}". What should KUDUPACK do?	அது "{0}"-இல் உள்ளது. KUDUPACK என்ன செய்ய வேண்டும்?
+They're in "{0}". What should KUDUPACK do?	அவை "{0}"-இல் உள்ளன. KUDUPACK என்ன செய்ய வேண்டும்?
+Skip them	அவற்றைத் தவிர்
+Replace them	அவற்றை மாற்று
+Skip it	அதைத் தவிர்
+Replace it	அதை மாற்று
+Stopping…	நிறுத்துகிறது…
+About KUDUPACK	KUDUPACK பற்றி
+A lightweight archive tool for Windows. Opens ZIP, 7Z, RAR, TAR, GZ, XZ and more. Runs without administrator rights.	Windows-க்கான இலகுவான காப்பகக் கருவி. ZIP, 7Z, RAR, TAR, GZ, XZ மற்றும் பலவற்றைத் திறக்கும். நிர்வாகி உரிமைகள் இல்லாமல் இயங்கும்.
+GitHub repository	GitHub களஞ்சியம்
+Open-source licenses	திறந்த மூல உரிமங்கள்
+OK	சரி
+Check for updates	புதுப்பிப்புகளைச் சரிபார்
+Create archive - KUDUPACK	காப்பகம் உருவாக்கு - KUDUPACK
+Create archive	காப்பகம் உருவாக்கு
+Archive name	காப்பகப் பெயர்
+Save to	இங்கே சேமி
+Save to folder	கோப்புறையில் சேமி
+Browse…	உலாவு…
+Format	வடிவம்
+ZIP	ZIP
+Opens everywhere	எங்கும் திறக்கும்
+Smallest files	மிகச் சிறிய கோப்புகள்
+TAR	TAR
+No compression	சுருக்கம் இல்லை
+TAR.GZ	TAR.GZ
+Linux standard	Linux வழக்கம்
+TAR.BZ2	TAR.BZ2
+Smaller, slower	சிறியது, மெதுவானது
+TAR.XZ	TAR.XZ
+Smallest for Linux	Linux-க்கு மிகச் சிறியது
+RAR archives can be opened and extracted, but not created.	RAR காப்பகங்களைத் திறக்கவும் பிரித்தெடுக்கவும் முடியும், ஆனால் உருவாக்க முடியாது.
+Compression level	சுருக்க நிலை
+Password (optional)	கடவுச்சொல் (விருப்பத்தேர்வு)
+Password	கடவுச்சொல்
+Repeat password	கடவுச்சொல்லை மீண்டும் உள்ளிடு
+Type the password twice. Leave both empty for no password.	கடவுச்சொல்லை இருமுறை தட்டச்சு செய்யுங்கள். கடவுச்சொல் வேண்டாம் என்றால் இரண்டையும் காலியாக விடுங்கள்.
+Also hide file names (7Z only)	கோப்புப் பெயர்களையும் மறை (7Z மட்டும்)
+TAR formats don't support passwords.	TAR வடிவங்கள் கடவுச்சொற்களை ஆதரிக்காது.
+Split into parts	பகுதிகளாகப் பிரி
+Don't split	பிரிக்க வேண்டாம்
+100 MB	100 MB
+700 MB	700 MB
+4 GB (USB drives)	4 GB (USB இயக்ககங்கள்)
++ Files	+ கோப்புகள்
++ Folder	+ கோப்புறை
+Files to add	சேர்க்க வேண்டிய கோப்புகள்
+Remove	அகற்று
+Remove from list	பட்டியலிலிருந்து அகற்று
+Drop files or folders here, or use + Files / + Folder.	கோப்புகளையோ கோப்புறைகளையோ இங்கே இழுத்து விடுங்கள், அல்லது + கோப்புகள் / + கோப்புறை பயன்படுத்துங்கள்.
+Cancel	ரத்துசெய்
+Create	உருவாக்கு
+Dismiss	மூடு
+Dismiss update notice	புதுப்பிப்பு அறிவிப்பை மூடு
+Download	பதிவிறக்கம்
+Drop files or an archive here	கோப்புகளையோ காப்பகத்தையோ இங்கே இழுத்து விடுங்கள்
+Drop an archive to open it. Drop files or folders to pack them into a new archive.	திறக்க ஒரு காப்பகத்தை இழுத்து விடுங்கள். புதிய காப்பகத்தில் கட்டக் கோப்புகளையோ கோப்புறைகளையோ இழுத்து விடுங்கள்.
+Open archive…	காப்பகத்தைத் திற…
+Create archive…	காப்பகம் உருவாக்கு…
+Extract many…	பலவற்றைப் பிரித்தெடு…
+Supported formats	ஆதரிக்கப்படும் வடிவங்கள்
+OPEN & EXTRACT	திறத்தலும் பிரித்தெடுத்தலும்
+CREATE	உருவாக்குதல்
+Clear	அழி
+Recent archives	சமீபத்திய காப்பகங்கள்
+Archives you open will show up here.	நீங்கள் திறக்கும் காப்பகங்கள் இங்கே தோன்றும்.
+About	பற்றி
+Settings	அமைப்புகள்
+New archive	புதிய காப்பகம்
+Back to start	தொடக்கத்துக்குத் திரும்பு
+Extract everything into a new folder next to the archive	அனைத்தையும் காப்பகத்துக்கு அருகிலுள்ள புதிய கோப்புறைக்குப் பிரித்தெடு
+Extract all	அனைத்தையும் பிரித்தெடு
+Extract the selected items (or everything) to a folder you choose	தேர்ந்தெடுத்த உருப்படிகளை (அல்லது அனைத்தையும்) நீங்கள் தேர்ந்தெடுக்கும் கோப்புறைக்குப் பிரித்தெடு
+Extract to…	இங்கே பிரித்தெடு…
+Add files	கோப்புகளைச் சேர்
+Delete	நீக்கு
+Check the archive for errors	காப்பகத்தில் பிழைகளைச் சரிபார்
+Test	சோதி
+Info	தகவல்
+Show a preview of the selected file	தேர்ந்தெடுத்த கோப்பின் முன்னோட்டத்தைக் காட்டு
+Preview	முன்னோட்டம்
+Up one folder	ஒரு கோப்புறை மேலே
+Search in archive	காப்பகத்தில் தேடு
+Folders	கோப்புறைகள்
+Files in archive	காப்பகத்திலுள்ள கோப்புகள்
+Type	வகை
+Opening…	திறக்கிறது…
+Files already exist - KUDUPACK	கோப்புகள் ஏற்கனவே உள்ளன - KUDUPACK
+Leave the files that are already there and don't extract these	ஏற்கனவே உள்ள கோப்புகளை விட்டுவிட்டு இவற்றைப் பிரித்தெடுக்க வேண்டாம்
+Replace	மாற்று
+Overwrite the files that are already there	ஏற்கனவே உள்ள கோப்புகளை மேலெழுது
+Keep both	இரண்டையும் வைத்திரு
+Extract these with a number added to their names, like report (2).pdf	இவற்றை report (2).pdf போலப் பெயருடன் ஒரு எண் சேர்த்துப் பிரித்தெடு
+Password - KUDUPACK	கடவுச்சொல் - KUDUPACK
+Enter password	கடவுச்சொல்லை உள்ளிடு
+Show password	கடவுச்சொல்லைக் காட்டு
+Settings - KUDUPACK	அமைப்புகள் - KUDUPACK
+Appearance	தோற்றம்
+Same as Windows	Windows போலவே
+Light	வெளிர்
+Dark	இருண்ட
+Language	மொழி
+The language changes the next time you start KUDUPACK.	அடுத்த முறை KUDUPACK தொடங்கும்போது மொழி மாறும்.
+After extracting	பிரித்தெடுத்த பிறகு
+Open the folder with the extracted files	பிரித்தெடுத்த கோப்புகள் உள்ள கோப்புறையைத் திற
+Move the archive to the Recycle Bin	காப்பகத்தை மறுசுழற்சித் தொட்டிக்கு நகர்த்து
+Only after everything was extracted. Split archives are never removed.	அனைத்தும் பிரித்தெடுக்கப்பட்ட பிறகு மட்டும். பிரிக்கப்பட்ட காப்பகங்கள் ஒருபோதும் அகற்றப்படாது.
+File Explorer	File Explorer
+Show KUDUPACK in the right-click menu	வலது கிளிக் மெனுவில் KUDUPACK-ஐக் காட்டு
+Adds Extract here, Extract to folder and Add to archive. On Windows 11 they're under "Show more options".	இங்கே பிரித்தெடு, கோப்புறைக்குப் பிரித்தெடு, காப்பகத்தில் சேர் ஆகியவற்றைச் சேர்க்கும். Windows 11-இல் அவை "மேலும் விருப்பங்களைக் காட்டு" கீழ் இருக்கும்.
+Open archives with KUDUPACK when double-clicked	இருமுறை கிளிக் செய்யும்போது காப்பகங்களை KUDUPACK மூலம் திற
+Windows may ask you to confirm. You can also choose it in	Windows உறுதிப்படுத்தக் கேட்கலாம். இதிலும் தேர்ந்தெடுக்கலாம்:
+Default apps	Default apps
+Updates	புதுப்பிப்புகள்
+Tell me when a new version is on GitHub	GitHub-இல் புதிய பதிப்பு வரும்போது எனக்குச் சொல்
+All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	அனைத்து அமைப்புகளும் உங்கள் Windows கணக்குக்கு மட்டுமே சேமிக்கப்படும், எனவே KUDUPACK-க்கு ஒருபோதும் நிர்வாகி உரிமைகள் தேவையில்லை. Program Files போன்ற பாதுகாக்கப்பட்ட கோப்புறைக்குப் பிரித்தெடுக்க விரும்பினால், KUDUPACK-ஐ மூடி "Run as administrator" மூலம் தொடங்குங்கள்.
+Done	முடிந்தது

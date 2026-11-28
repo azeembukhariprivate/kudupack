@@ -1,0 +1,253 @@
+KUDUPACK ran into a problem it couldn't get past, and has to close.\n\n{0}	KUDUPACK ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.\n\n{0}
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+Azeem	Azeem
+Collecting files…	Dateien werden gesammelt…
+There are no files to add.	Es gibt keine Dateien zum Hinzufügen.
+Compressing…	Wird komprimiert…
+Packing…	Wird gepackt…
+Archives	Archive
+All files	Alle Dateien
+The archive engine (7z.dll) is missing. Please reinstall KUDUPACK.	Die Archiv-Engine (7z.dll) fehlt. Bitte installieren Sie KUDUPACK neu.
+Folder	Ordner
+File	Datei
+{0} file	{0} Datei
+…and {0} more	…und {0} weitere
+1 item wasn't extracted because its name would put it outside the folder you chose, or uses a name Windows reserves. Archives made to harm a PC use names like these, so be careful with the rest of this archive.	1 Element wurde nicht entpackt, weil sein Name es außerhalb des gewählten Ordners ablegen würde oder einen Namen nutzt, den Windows reserviert. Archive, die einem PC schaden sollen, nutzen solche Namen; seien Sie also mit dem Rest dieses Archivs vorsichtig.
+{0} items weren't extracted because their names would put them outside the folder you chose, or use names Windows reserves. Archives made to harm a PC use names like these, so be careful with the rest of this archive.	{0} Elemente wurden nicht entpackt, weil ihre Namen sie außerhalb des gewählten Ordners ablegen würden oder Namen nutzen, die Windows reserviert. Archive, die einem PC schaden sollen, nutzen solche Namen; seien Sie also mit dem Rest dieses Archivs vorsichtig.
+Reading {0}…	{0} wird gelesen…
+Unpacking the TAR inside {0}…	Das TAR in {0} wird entpackt…
+{0}.tar	{0}.tar
+{0} may be password-protected.	{0} ist vielleicht mit einem Passwort geschützt.
+That password didn't work for {0}. Try again.	Dieses Passwort hat für {0} nicht funktioniert. Versuchen Sie es noch einmal.
+Files can only be added to ZIP and 7Z archives.	Dateien lassen sich nur zu ZIP- und 7Z-Archiven hinzufügen.
+Files can only be deleted from ZIP and 7Z archives.	Dateien lassen sich nur aus ZIP- und 7Z-Archiven löschen.
+ ({0}% smaller)	({0} % kleiner)
+File: {0}	Datei: {0}
+Format: {0}	Format: {0}
+Contents: {0} files, {1} folders	Inhalt: {0} Dateien, {1} Ordner
+Original size: {0}	Ursprüngliche Größe: {0}
+Archive size: {0}	Archivgröße: {0}
+Password protected: {0}	Passwortgeschützt: {0}
+Yes	Ja
+No	Nein
+Parts: {0}	Teile: {0}
+{0} is password-protected.	{0} ist mit einem Passwort geschützt.
+user	user
+Windows didn't allow KUDUPACK to write to this folder:\n{0}\n\nPick a folder in your user profile (like Desktop or Documents), or close KUDUPACK and start it with "Run as administrator".	Windows hat KUDUPACK nicht erlaubt, in diesen Ordner zu schreiben:\n{0}\n\nWählen Sie einen Ordner in Ihrem Benutzerprofil (etwa Desktop oder Dokumente), oder schließen Sie KUDUPACK und starten Sie es mit „Als Administrator ausführen“.
+archive	archive
+^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\\$|CONOUT\\$) *(\\..*)?$	^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\\$|CONOUT\\$) *(\\..*)?$
+{0}.tmp	{0}.tmp
+Theme	Design
+System	System
+Zip	Zip
+Recent	Zuletzt verwendet
+KUDUPACK: Extract here	KUDUPACK: Extract here
+KUDUPACK: Extract to folder	KUDUPACK: Extract to folder
+KUDUPACK: Add to archive…	KUDUPACK: Add to archive…
+KUDUPACK archive	KUDUPACK archive
+Version {0}	Version {0}
+Checking…	Wird geprüft…
+No releases have been published yet.	Es wurden noch keine Versionen veröffentlicht.
+Version {0} is available.	Version {0} ist verfügbar.
+Download update	Update herunterladen
+You have the latest version.	Sie haben die neueste Version.
+Couldn't reach GitHub. Check your internet connection.	GitHub war nicht erreichbar. Prüfen Sie Ihre Internetverbindung.
+Store	Nur speichern
+Fast	Schnell
+Normal	Normal
+Maximum	Maximum
+Ultra	Ultra
+{0} file(s), {1} folder(s)	{0} Datei(en), {1} Ordner
+{0} in files	{0} in Dateien
+Choose files to add	Dateien zum Hinzufügen wählen
+Choose a folder to add	Einen Ordner zum Hinzufügen wählen
+Save the archive in:	Das Archiv speichern in:
+Add at least one file or folder first.	Fügen Sie zuerst mindestens eine Datei oder einen Ordner hinzu.
+Please enter a valid archive name. It can't contain \\ / : * ? " < > |	Bitte geben Sie einen gültigen Archivnamen ein. Er darf nicht \\ / : * ? " < > | enthalten
+Please choose a folder to save the archive in.	Bitte wählen Sie einen Ordner, in dem das Archiv gespeichert wird.
+The two passwords don't match.	Die beiden Passwörter stimmen nicht überein.
+The archive can't have the same name as one of the files being added.	Das Archiv darf nicht so heißen wie eine der hinzugefügten Dateien.
+{0} already exists. Replace it?	{0} gibt es schon. Ersetzen?
+Creating {0}	{0} wird erstellt
+Windows blocked this action for a normal user.\n\nChoose a folder in your user profile, or close KUDUPACK and start it with "Run as administrator".	Windows hat diese Aktion für einen normalen Benutzer blockiert.\n\nWählen Sie einen Ordner in Ihrem Benutzerprofil, oder schließen Sie KUDUPACK und starten Sie es mit „Als Administrator ausführen“.
+This file couldn't be opened. It may be damaged, incomplete, or not an archive KUDUPACK supports.	Diese Datei konnte nicht geöffnet werden. Vielleicht ist sie beschädigt, unvollständig oder kein Archiv, das KUDUPACK unterstützt.
+The archive engine reported a problem:\n\n{0}	Die Archiv-Engine hat ein Problem gemeldet:\n\n{0}
+Choose archives to extract	Archive zum Entpacken wählen
+Open an archive	Ein Archiv öffnen
+TAR.{0}	TAR.{0}
+Right-click menu in File Explorer: {0}	Rechtsklickmenü im Datei-Explorer: {0}
+On	An
+Off	Aus
+{0}   ·   Version {1}	{0}   ·   Version {1}
+This file no longer exists:\n{0}	Diese Datei gibt es nicht mehr:\n{0}
+Opening {0}…	{0} wird geöffnet…
+{0} - KUDUPACK	{0} - KUDUPACK
+Adding and deleting works for ZIP and 7Z archives that aren't split into parts.	Hinzufügen und Löschen funktioniert bei ZIP- und 7Z-Archiven, die nicht in Teile aufgeteilt sind.
+Add files to this archive	Dateien zu diesem Archiv hinzufügen
+Delete the selected items from this archive	Die gewählten Elemente aus diesem Archiv löschen
+Password protected	Passwortgeschützt
+Select a file to preview it.	Wählen Sie eine Datei für die Vorschau.
+KUDUPACK	KUDUPACK
+No files match your search.	Keine Datei passt zu Ihrer Suche.
+This folder is empty.	Dieser Ordner ist leer.
+{0} files, {1} folders  ·  {2} → {3}{4}	{0} Dateien, {1} Ordner  ·  {2} → {3}{4}
+{0} selected ({1})	{0} ausgewählt ({1})
+Search results for "{0}"	Suchergebnisse für „{0}“
+Size	Größe
+Modified	Geändert
+Name	Name
+Opening {0}	{0} wird geöffnet
+Extracting to a temporary folder…	Wird in einen temporären Ordner entpackt…
+Windows doesn't have an app set up to open this type of file.	Windows hat keine App eingerichtet, die diese Dateiart öffnet.
+Extract the {0} selected item(s) to:	Die {0} gewählten Elemente entpacken nach:
+Extract everything to:	Alles entpacken nach:
+Extracting {0}	{0} wird entpackt
+Extracting to {0}	Wird nach {0} entpackt
+{0} was extracted and moved to the Recycle Bin.	{0} wurde entpackt und in den Papierkorb verschoben.
+Add files to {0}	Dateien zu {0} hinzufügen
+Adding to {0}	Wird zu {0} hinzugefügt
+Adding files…	Dateien werden hinzugefügt…
+{0} items	{0} Elemente
+Delete {0} from {1}?\n\nThis can't be undone.	{0} aus {1} löschen?\n\nDas lässt sich nicht rückgängig machen.
+Deleting from {0}	Wird aus {0} gelöscht
+Updating the archive…	Das Archiv wird aktualisiert…
+Testing {0}	{0} wird getestet
+Checking every file…	Jede Datei wird geprüft…
+No errors found in {0}.	In {0} wurden keine Fehler gefunden.
+{0} has errors. Some files may be damaged or incomplete.	{0} hat Fehler. Manche Dateien sind vielleicht beschädigt oder unvollständig.
+Archive info	Archivinfo
+Folders can't be previewed.	Ordner haben keine Vorschau.
+There's no preview for this type of file. Double-click to open it.	Für diese Dateiart gibt es keine Vorschau. Doppelklicken Sie zum Öffnen.
+This file is too large to preview. Double-click to open it.	Diese Datei ist zu groß für eine Vorschau. Doppelklicken Sie zum Öffnen.
+This archive is password-protected. Double-click the file to enter the password.	Dieses Archiv ist mit einem Passwort geschützt. Doppelklicken Sie auf die Datei, um das Passwort einzugeben.
+Loading…	Wird geladen…
+A preview couldn't be loaded.	Eine Vorschau konnte nicht geladen werden.
+This image couldn't be shown.	Dieses Bild konnte nicht angezeigt werden.
+… (preview shortened)	… (Vorschau gekürzt)
+Add {0} to {1}?	{0} zu {1} hinzufügen?
+That's a lot of data to drag. Use "Extract to…" instead so you can see the progress.	Das ist sehr viel zum Ziehen. Nutzen Sie stattdessen „Entpacken nach…“, damit Sie den Fortschritt sehen.
+This archive is password-protected. Use "Extract to…" and enter the password.	Dieses Archiv ist mit einem Passwort geschützt. Nutzen Sie „Entpacken nach…“ und geben Sie das Passwort ein.
+KUDUPACK {0} is available. You have {1}.	KUDUPACK {0} ist verfügbar. Sie haben {1}.
+Extracting {0} archives	{0} Archive werden entpackt
+Starting…	Wird gestartet…
+Extracting {0} ({1} of {2})	{0} wird entpackt ({1} von {2})
+{0} extracted, {1} couldn't be extracted:\n\n{2}	{0} entpackt, {1} konnten nicht entpackt werden:\n\n{2}
+A file with this name is already there	Eine Datei mit diesem Namen ist schon da
+{0} files with these names are already there	{0} Dateien mit diesen Namen sind schon da
+It's in "{0}". What should KUDUPACK do?	Sie liegt in „{0}“. Was soll KUDUPACK tun?
+They're in "{0}". What should KUDUPACK do?	Sie liegen in „{0}“. Was soll KUDUPACK tun?
+Skip them	Überspringen
+Replace them	Ersetzen
+Skip it	Überspringen
+Replace it	Ersetzen
+Stopping…	Wird gestoppt…
+About KUDUPACK	Über KUDUPACK
+A lightweight archive tool for Windows. Opens ZIP, 7Z, RAR, TAR, GZ, XZ and more. Runs without administrator rights.	Ein schlankes Archivwerkzeug für Windows. Öffnet ZIP, 7Z, RAR, TAR, GZ, XZ und mehr. Läuft ohne Administratorrechte.
+GitHub repository	GitHub-Repository
+Open-source licenses	Open-Source-Lizenzen
+OK	OK
+Check for updates	Nach Updates suchen
+Create archive - KUDUPACK	Archiv erstellen - KUDUPACK
+Create archive	Archiv erstellen
+Archive name	Archivname
+Save to	Speichern in
+Save to folder	In Ordner speichern
+Browse…	Durchsuchen…
+Format	Format
+ZIP	ZIP
+Opens everywhere	Lässt sich überall öffnen
+Smallest files	Kleinste Dateien
+TAR	TAR
+No compression	Keine Komprimierung
+TAR.GZ	TAR.GZ
+Linux standard	Linux-Standard
+TAR.BZ2	TAR.BZ2
+Smaller, slower	Kleiner, langsamer
+TAR.XZ	TAR.XZ
+Smallest for Linux	Am kleinsten für Linux
+RAR archives can be opened and extracted, but not created.	RAR-Archive lassen sich öffnen und entpacken, aber nicht erstellen.
+Compression level	Komprimierungsstufe
+Password (optional)	Passwort (optional)
+Password	Passwort
+Repeat password	Passwort wiederholen
+Type the password twice. Leave both empty for no password.	Geben Sie das Passwort zweimal ein. Lassen Sie beide Felder leer, wenn Sie kein Passwort wollen.
+Also hide file names (7Z only)	Auch Dateinamen verbergen (nur 7Z)
+TAR formats don't support passwords.	TAR-Formate unterstützen keine Passwörter.
+Split into parts	In Teile aufteilen
+Don't split	Nicht aufteilen
+100 MB	100 MB
+700 MB	700 MB
+4 GB (USB drives)	4 GB (USB-Laufwerke)
++ Files	+ Dateien
++ Folder	+ Ordner
+Files to add	Hinzuzufügende Dateien
+Remove	Entfernen
+Remove from list	Aus der Liste entfernen
+Drop files or folders here, or use + Files / + Folder.	Legen Sie Dateien oder Ordner hier ab, oder nutzen Sie + Dateien / + Ordner.
+Cancel	Abbrechen
+Create	Erstellen
+Dismiss	Schließen
+Dismiss update notice	Update-Hinweis schließen
+Download	Download
+Drop files or an archive here	Dateien oder ein Archiv hier ablegen
+Drop an archive to open it. Drop files or folders to pack them into a new archive.	Legen Sie ein Archiv ab, um es zu öffnen. Legen Sie Dateien oder Ordner ab, um sie in ein neues Archiv zu packen.
+Open archive…	Archiv öffnen…
+Create archive…	Archiv erstellen…
+Extract many…	Mehrere entpacken…
+Supported formats	Unterstützte Formate
+OPEN & EXTRACT	ÖFFNEN UND ENTPACKEN
+CREATE	ERSTELLEN
+Clear	Leeren
+Recent archives	Zuletzt verwendete Archive
+Archives you open will show up here.	Archive, die Sie öffnen, erscheinen hier.
+About	Info
+Settings	Einstellungen
+New archive	Neues Archiv
+Back to start	Zurück zum Start
+Extract everything into a new folder next to the archive	Alles in einen neuen Ordner neben dem Archiv entpacken
+Extract all	Alles entpacken
+Extract the selected items (or everything) to a folder you choose	Die gewählten Elemente (oder alles) in einen Ordner Ihrer Wahl entpacken
+Extract to…	Entpacken nach…
+Add files	Dateien hinzufügen
+Delete	Löschen
+Check the archive for errors	Das Archiv auf Fehler prüfen
+Test	Testen
+Info	Info
+Show a preview of the selected file	Eine Vorschau der gewählten Datei zeigen
+Preview	Vorschau
+Up one folder	Einen Ordner nach oben
+Search in archive	Im Archiv suchen
+Folders	Ordner
+Files in archive	Dateien im Archiv
+Type	Typ
+Opening…	Wird geöffnet…
+Files already exist - KUDUPACK	Dateien sind schon vorhanden - KUDUPACK
+Leave the files that are already there and don't extract these	Die vorhandenen Dateien lassen und diese nicht entpacken
+Replace	Ersetzen
+Overwrite the files that are already there	Die vorhandenen Dateien überschreiben
+Keep both	Beide behalten
+Extract these with a number added to their names, like report (2).pdf	Diese mit einer Nummer im Namen entpacken, etwa report (2).pdf
+Password - KUDUPACK	Passwort - KUDUPACK
+Enter password	Passwort eingeben
+Show password	Passwort zeigen
+Settings - KUDUPACK	Einstellungen - KUDUPACK
+Appearance	Aussehen
+Same as Windows	Wie Windows
+Light	Hell
+Dark	Dunkel
+Language	Sprache
+The language changes the next time you start KUDUPACK.	Die Sprache ändert sich beim nächsten Start von KUDUPACK.
+After extracting	Nach dem Entpacken
+Open the folder with the extracted files	Den Ordner mit den entpackten Dateien öffnen
+Move the archive to the Recycle Bin	Das Archiv in den Papierkorb verschieben
+Only after everything was extracted. Split archives are never removed.	Erst, wenn alles entpackt wurde. Geteilte Archive werden nie entfernt.
+File Explorer	Datei-Explorer
+Show KUDUPACK in the right-click menu	KUDUPACK im Rechtsklickmenü zeigen
+Adds Extract here, Extract to folder and Add to archive. On Windows 11 they're under "Show more options".	Fügt Hier entpacken, In Ordner entpacken und Zum Archiv hinzufügen hinzu. Unter Windows 11 stehen sie unter „Weitere Optionen anzeigen“.
+Open archives with KUDUPACK when double-clicked	Archive beim Doppelklick mit KUDUPACK öffnen
+Windows may ask you to confirm. You can also choose it in	Windows bittet Sie vielleicht um Bestätigung. Sie können es auch hier wählen:
+Default apps	Default apps
+Updates	Updates
+Tell me when a new version is on GitHub	Mir sagen, wenn eine neue Version auf GitHub ist
+All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	Alle Einstellungen werden nur für Ihr Windows-Konto gespeichert, daher braucht KUDUPACK nie Administratorrechte. Wenn Sie in einen geschützten Ordner wie Program Files entpacken möchten, schließen Sie KUDUPACK und starten Sie es mit „Als Administrator ausführen“.
+Done	Fertig
