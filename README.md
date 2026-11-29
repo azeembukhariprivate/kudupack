@@ -23,6 +23,7 @@
 - **Browse before extracting**: folder tree, search, sorting, and quick preview of images and text files.
 - **Drag files out** of an archive straight into any folder, or drop files in to add them (ZIP and 7Z).
 - **Extract many archives at once**, each into its own folder.
+- **Find in archives**: which archive holds a file? Choose a folder, type part of a name or a pattern like `*.pdf`, and KUDUPACK looks inside every archive there (and in its subfolders) without extracting anything. Double-click a file found to open its archive at that spot.
 - **File Explorer integration**: *Extract here*, *Extract to folder* and *Add to archive* in the right-click menu, and double-click to open archives.
 - **Safe extraction**: files never land outside the folder you chose, even from archives with names like `..\..\Startup\evil.exe` made to trick extractors; KUDUPACK leaves those out and tells you.
 - **Keeps Windows' download warning**: files extracted from an archive you downloaded keep the "downloaded from the internet" mark, so Windows SmartScreen and Office's Protected View still warn before opening them, as with File Explorer.

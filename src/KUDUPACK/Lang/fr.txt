@@ -251,3 +251,31 @@ Updates	Mises à jour
 Tell me when a new version is on GitHub	Me prévenir quand une nouvelle version est sur GitHub
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	Tous les paramètres sont enregistrés pour votre compte Windows seulement : KUDUPACK n'a donc jamais besoin des droits d'administrateur. Pour extraire dans un dossier protégé comme Program Files, fermez KUDUPACK et lancez-le avec « Exécuter en tant qu'administrateur ».
 Done	Terminé
+Choose the folder with the archives	Choisissez le dossier avec les archives
+Choose the folder with the archives first.	Choisissez d'abord le dossier avec les archives.
+Type part of the file's name first.	Tapez d'abord une partie du nom du fichier.
+Looking for archives…	Recherche des archives…
+Looking inside archives… {0} of {1}	Examen des archives… {0} sur {1}
+There are no archives in this folder.	Il n'y a aucune archive dans ce dossier.
+Nothing called "{0}" in {1}.	Rien qui s'appelle « {0} » dans {1}.
+Found {0} in {1}. Double-click one to open its archive there.	{0} trouvés dans {1}. Double-cliquez sur l'un d'eux pour ouvrir son archive à cet endroit.
+{0} couldn't be read (their list of files needs a password, or they're damaged).	{0} n'ont pas pu être lues (leur liste de fichiers demande un mot de passe, ou elles sont abîmées).
+Stopped.	Arrêté.
+{0} archive	{0} archive
+{0} archives	{0} archives
+{0} files	{0} fichiers
+Find in archives - KUDUPACK	Chercher dans les archives - KUDUPACK
+Find in archives	Chercher dans les archives
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	Quelle archive contient un fichier ? Regarde dans toutes les archives d'un dossier, sans rien extraire.
+No folder chosen	Aucun dossier choisi
+Choose a folder…	Choisir un dossier…
+Look in archives in its subfolders too	Regarder aussi dans les archives de ses sous-dossiers
+Find	Chercher
+Stop	Arrêter
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	Une partie d'un nom, ou un modèle comme *.pdf ou report-??.docx (plusieurs séparés par ;).
+In the archive	Dans l'archive
+Folder inside	Dossier à l'intérieur
+Double-click a file to open its archive there.	Double-cliquez sur un fichier pour ouvrir son archive à cet endroit.
+Close	Fermer
+Find in archives…	Chercher dans les archives…
+Which archive holds a file? Looks inside every archive in a folder	Quelle archive contient un fichier ? Regarde dans toutes les archives d'un dossier

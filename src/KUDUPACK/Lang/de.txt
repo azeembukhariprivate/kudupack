@@ -251,3 +251,31 @@ Updates	Updates
 Tell me when a new version is on GitHub	Mir sagen, wenn eine neue Version auf GitHub ist
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	Alle Einstellungen werden nur für Ihr Windows-Konto gespeichert, daher braucht KUDUPACK nie Administratorrechte. Wenn Sie in einen geschützten Ordner wie Program Files entpacken möchten, schließen Sie KUDUPACK und starten Sie es mit „Als Administrator ausführen“.
 Done	Fertig
+Choose the folder with the archives	Wählen Sie den Ordner mit den Archiven
+Choose the folder with the archives first.	Wählen Sie zuerst den Ordner mit den Archiven.
+Type part of the file's name first.	Geben Sie zuerst einen Teil des Dateinamens ein.
+Looking for archives…	Archive werden gesucht…
+Looking inside archives… {0} of {1}	In den Archiven wird gesucht… {0} von {1}
+There are no archives in this folder.	In diesem Ordner gibt es keine Archive.
+Nothing called "{0}" in {1}.	Nichts namens "{0}" in {1}.
+Found {0} in {1}. Double-click one to open its archive there.	{0} in {1} gefunden. Doppelklicken Sie auf eine, um ihr Archiv dort zu öffnen.
+{0} couldn't be read (their list of files needs a password, or they're damaged).	{0} konnten nicht gelesen werden (ihre Dateiliste braucht ein Passwort, oder sie sind beschädigt).
+Stopped.	Gestoppt.
+{0} archive	{0} Archiv
+{0} archives	{0} Archive
+{0} files	{0} Dateien
+Find in archives - KUDUPACK	In Archiven suchen - KUDUPACK
+Find in archives	In Archiven suchen
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	Welches Archiv enthält eine Datei? Sucht in jedem Archiv eines Ordners, ohne etwas zu entpacken.
+No folder chosen	Kein Ordner gewählt
+Choose a folder…	Einen Ordner wählen…
+Look in archives in its subfolders too	Auch in Archiven in seinen Unterordnern suchen
+Find	Suchen
+Stop	Stopp
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	Ein Teil eines Namens, oder ein Muster wie *.pdf oder report-??.docx (mehrere mit ; getrennt).
+In the archive	Im Archiv
+Folder inside	Ordner darin
+Double-click a file to open its archive there.	Doppelklicken Sie auf eine Datei, um ihr Archiv dort zu öffnen.
+Close	Schließen
+Find in archives…	In Archiven suchen…
+Which archive holds a file? Looks inside every archive in a folder	Welches Archiv enthält eine Datei? Sucht in jedem Archiv eines Ordners

@@ -251,3 +251,31 @@ Updates	التحديثات
 Tell me when a new version is on GitHub	أخبرني عندما يكون هناك إصدار جديد على GitHub
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	كل الإعدادات تُحفظ لحساب Windows الخاص بك فقط، لذلك لا يحتاج KUDUPACK أبدًا إلى صلاحيات المسؤول. إذا أردت الاستخراج إلى مجلد محمي مثل Program Files، فأغلق KUDUPACK وشغّله بـ "Run as administrator".
 Done	تم
+Choose the folder with the archives	اختر المجلد الذي فيه الأرشيفات
+Choose the folder with the archives first.	اختر أولًا المجلد الذي فيه الأرشيفات.
+Type part of the file's name first.	اكتب أولًا جزءًا من اسم الملف.
+Looking for archives…	جارٍ البحث عن الأرشيفات…
+Looking inside archives… {0} of {1}	جارٍ البحث داخل الأرشيفات… {0} من {1}
+There are no archives in this folder.	لا توجد أرشيفات في هذا المجلد.
+Nothing called "{0}" in {1}.	لا شيء باسم "{0}" في {1}.
+Found {0} in {1}. Double-click one to open its archive there.	عُثر على {0} في {1}. انقر نقرًا مزدوجًا على أحدها لفتح أرشيفه هناك.
+{0} couldn't be read (their list of files needs a password, or they're damaged).	تعذّرت قراءة {0} (قائمة ملفاتها تحتاج كلمة مرور، أو أنها تالفة).
+Stopped.	توقف.
+{0} archive	{0} أرشيف
+{0} archives	{0} أرشيفات
+{0} files	{0} ملفات
+Find in archives - KUDUPACK	البحث في الأرشيفات - KUDUPACK
+Find in archives	البحث في الأرشيفات
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	أي أرشيف يحوي ملفًا؟ يبحث داخل كل أرشيف في مجلد، دون استخراج أي شيء.
+No folder chosen	لم يُختر مجلد
+Choose a folder…	اختر مجلدًا…
+Look in archives in its subfolders too	ابحث أيضًا في أرشيفات المجلدات الفرعية
+Find	بحث
+Stop	إيقاف
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	جزء من اسم، أو نمط مثل *.pdf أو report-??.docx (عدة أنماط تفصلها ;).
+In the archive	في الأرشيف
+Folder inside	المجلد بالداخل
+Double-click a file to open its archive there.	انقر نقرًا مزدوجًا على ملف لفتح أرشيفه هناك.
+Close	إغلاق
+Find in archives…	البحث في الأرشيفات…
+Which archive holds a file? Looks inside every archive in a folder	أي أرشيف يحوي ملفًا؟ يبحث داخل كل أرشيف في مجلد

@@ -162,6 +162,17 @@ namespace Kudupack.Views
             LoadRecent();
         }
 
+        /// <summary>Opens Find in archives (a double-click there opens the archive here, at the file's folder).</summary>
+        private void FindInArchives_Click(object sender, RoutedEventArgs e) => ShowFind();
+
+        /// <summary>Opens Find in archives, looking in a folder when given.</summary>
+        public FindWindow ShowFind(string folder = null, bool modal = true)
+        {
+            var w = new FindWindow((path, inside) => OpenArchiveAsync(path, null, string.IsNullOrEmpty(inside) ? null : inside), folder) { Owner = this };
+            if (modal) w.ShowDialog();
+            return w;
+        }
+
         /// <summary>Opens a recent archive.</summary>
         private async void RecentItem_Click(object sender, RoutedEventArgs e)
         {

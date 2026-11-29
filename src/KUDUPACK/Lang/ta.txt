@@ -251,3 +251,31 @@ Updates	புதுப்பிப்புகள்
 Tell me when a new version is on GitHub	GitHub-இல் புதிய பதிப்பு வரும்போது எனக்குச் சொல்
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	அனைத்து அமைப்புகளும் உங்கள் Windows கணக்குக்கு மட்டுமே சேமிக்கப்படும், எனவே KUDUPACK-க்கு ஒருபோதும் நிர்வாகி உரிமைகள் தேவையில்லை. Program Files போன்ற பாதுகாக்கப்பட்ட கோப்புறைக்குப் பிரித்தெடுக்க விரும்பினால், KUDUPACK-ஐ மூடி "Run as administrator" மூலம் தொடங்குங்கள்.
 Done	முடிந்தது
+Choose the folder with the archives	காப்பகங்கள் உள்ள கோப்புறையைத் தேர்ந்தெடுக்கவும்
+Choose the folder with the archives first.	முதலில் காப்பகங்கள் உள்ள கோப்புறையைத் தேர்ந்தெடுக்கவும்.
+Type part of the file's name first.	முதலில் கோப்பின் பெயரின் ஒரு பகுதியைத் தட்டச்சு செய்யவும்.
+Looking for archives…	காப்பகங்களைத் தேடுகிறது…
+Looking inside archives… {0} of {1}	காப்பகங்களுக்குள் பார்க்கிறது… {0} / {1}
+There are no archives in this folder.	இந்தக் கோப்புறையில் காப்பகங்கள் எதுவும் இல்லை.
+Nothing called "{0}" in {1}.	{1}-இல் "{0}" என்ற பெயரில் எதுவும் இல்லை.
+Found {0} in {1}. Double-click one to open its archive there.	{1}-இல் {0} கிடைத்தன. ஒன்றை இருமுறை கிளிக் செய்தால் அதன் காப்பகம் அங்கே திறக்கும்.
+{0} couldn't be read (their list of files needs a password, or they're damaged).	{0} படிக்க முடியவில்லை (அவற்றின் கோப்புப் பட்டியலுக்குக் கடவுச்சொல் தேவை, அல்லது அவை சேதமடைந்தவை).
+Stopped.	நிறுத்தப்பட்டது.
+{0} archive	{0} காப்பகம்
+{0} archives	{0} காப்பகங்கள்
+{0} files	{0} கோப்புகள்
+Find in archives - KUDUPACK	காப்பகங்களில் தேடு - KUDUPACK
+Find in archives	காப்பகங்களில் தேடு
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	ஒரு கோப்பு எந்தக் காப்பகத்தில் உள்ளது? எதையும் பிரித்தெடுக்காமல், ஒரு கோப்புறையில் உள்ள எல்லாக் காப்பகங்களுக்குள்ளும் பார்க்கிறது.
+No folder chosen	கோப்புறை எதுவும் தேர்ந்தெடுக்கவில்லை
+Choose a folder…	ஒரு கோப்புறையைத் தேர்ந்தெடு…
+Look in archives in its subfolders too	அதன் துணைக் கோப்புறைகளில் உள்ள காப்பகங்களிலும் பார்
+Find	தேடு
+Stop	நிறுத்து
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	பெயரின் ஒரு பகுதி, அல்லது *.pdf அல்லது report-??.docx போன்ற ஒரு வடிவம் (பலவற்றை ; ஆல் பிரிக்கவும்).
+In the archive	காப்பகத்தில்
+Folder inside	உள்ளே உள்ள கோப்புறை
+Double-click a file to open its archive there.	ஒரு கோப்பை இருமுறை கிளிக் செய்தால் அதன் காப்பகம் அங்கே திறக்கும்.
+Close	மூடு
+Find in archives…	காப்பகங்களில் தேடு…
+Which archive holds a file? Looks inside every archive in a folder	ஒரு கோப்பு எந்தக் காப்பகத்தில் உள்ளது? ஒரு கோப்புறையில் உள்ள எல்லாக் காப்பகங்களுக்குள்ளும் பார்க்கிறது

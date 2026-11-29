@@ -32,6 +32,11 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   `tools/lang.py list|check ../kudupack` (texts only in XAML are added by hand); when adding or changing a text, add it
   to every language file.
 
+- Find in archives (1.3): `Core/ArchiveSearch.cs` (`Matches`: a part of the name or a * ? pattern, several with ";";
+  `ArchivesIn`: files that look like archives, the first part only of split ones, subfolders when asked, never through
+  links; `Search`: each one opened with `ArchiveSession.Open`, nobody asked for passwords, unreadable ones skipped and
+  named). `Views/FindWindow.xaml`; a double-click opens the archive at the file's folder (`MainWindow.ShowFind`).
+
 ```
 dotnet run --project tests/KUDUPACK.Tests -c Release
 dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release -o out/KUDUPACK

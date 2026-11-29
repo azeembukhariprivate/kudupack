@@ -251,3 +251,31 @@ Updates	अपडेट
 Tell me when a new version is on GitHub	GitHub पर नया संस्करण आने पर मुझे बताएँ
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	सारी सेटिंग्स सिर्फ़ आपके Windows खाते के लिए सहेजी जाती हैं, इसलिए KUDUPACK को कभी एडमिनिस्ट्रेटर अधिकार नहीं चाहिए। अगर आप Program Files जैसे सुरक्षित फ़ोल्डर में निकालना चाहते हैं, तो KUDUPACK बंद करके "Run as administrator" से चलाएँ।
 Done	हो गया
+Choose the folder with the archives	आर्काइव वाला फ़ोल्डर चुनें
+Choose the folder with the archives first.	पहले आर्काइव वाला फ़ोल्डर चुनें।
+Type part of the file's name first.	पहले फ़ाइल के नाम का कोई हिस्सा लिखें।
+Looking for archives…	आर्काइव ढूँढे जा रहे हैं…
+Looking inside archives… {0} of {1}	आर्काइव के अंदर देखा जा रहा है… {1} में से {0}
+There are no archives in this folder.	इस फ़ोल्डर में कोई आर्काइव नहीं है।
+Nothing called "{0}" in {1}.	{1} में "{0}" नाम का कुछ नहीं।
+Found {0} in {1}. Double-click one to open its archive there.	{1} में {0} मिलीं। किसी पर डबल-क्लिक करें, उसका आर्काइव वहीं खुलेगा।
+{0} couldn't be read (their list of files needs a password, or they're damaged).	{0} पढ़े नहीं जा सके (उनकी फ़ाइल सूची के लिए पासवर्ड चाहिए, या वे ख़राब हैं)।
+Stopped.	रोका गया।
+{0} archive	{0} आर्काइव
+{0} archives	{0} आर्काइव
+{0} files	{0} फ़ाइलें
+Find in archives - KUDUPACK	आर्काइव में ढूँढें - KUDUPACK
+Find in archives	आर्काइव में ढूँढें
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	कोई फ़ाइल किस आर्काइव में है? किसी फ़ोल्डर के हर आर्काइव के अंदर देखता है, कुछ भी निकाले बिना।
+No folder chosen	कोई फ़ोल्डर नहीं चुना
+Choose a folder…	फ़ोल्डर चुनें…
+Look in archives in its subfolders too	इसके सब-फ़ोल्डरों के आर्काइव में भी देखें
+Find	ढूँढें
+Stop	रोकें
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	नाम का कोई हिस्सा, या *.pdf या report-??.docx जैसा पैटर्न (कई हों तो ; से अलग करें)।
+In the archive	आर्काइव में
+Folder inside	अंदर का फ़ोल्डर
+Double-click a file to open its archive there.	किसी फ़ाइल पर डबल-क्लिक करें, उसका आर्काइव वहीं खुलेगा।
+Close	बंद करें
+Find in archives…	आर्काइव में ढूँढें…
+Which archive holds a file? Looks inside every archive in a folder	कोई फ़ाइल किस आर्काइव में है? किसी फ़ोल्डर के हर आर्काइव के अंदर देखता है

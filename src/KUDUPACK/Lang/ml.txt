@@ -251,3 +251,31 @@ Updates	അപ്ഡേറ്റുകൾ
 Tell me when a new version is on GitHub	GitHub-ൽ പുതിയ പതിപ്പ് വരുമ്പോൾ എന്നെ അറിയിക്കുക
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	എല്ലാ ക്രമീകരണങ്ങളും നിങ്ങളുടെ Windows അക്കൗണ്ടിന് മാത്രം സേവ് ചെയ്യുന്നു, അതിനാൽ KUDUPACK-ന് ഒരിക്കലും അഡ്മിനിസ്ട്രേറ്റർ അനുമതി വേണ്ട. Program Files പോലുള്ള സംരക്ഷിത ഫോൾഡറിലേക്ക് എക്സ്ട്രാക്റ്റ് ചെയ്യണമെങ്കിൽ KUDUPACK അടച്ച് "Run as administrator" ഉപയോഗിച്ച് തുടങ്ങുക.
 Done	കഴിഞ്ഞു
+Choose the folder with the archives	ആർക്കൈവുകളുള്ള ഫോൾഡർ തിരഞ്ഞെടുക്കുക
+Choose the folder with the archives first.	ആദ്യം ആർക്കൈവുകളുള്ള ഫോൾഡർ തിരഞ്ഞെടുക്കുക.
+Type part of the file's name first.	ആദ്യം ഫയലിന്റെ പേരിന്റെ ഒരു ഭാഗം ടൈപ്പ് ചെയ്യുക.
+Looking for archives…	ആർക്കൈവുകൾ തിരയുന്നു…
+Looking inside archives… {0} of {1}	ആർക്കൈവുകൾക്കുള്ളിൽ നോക്കുന്നു… {1}-ൽ {0}
+There are no archives in this folder.	ഈ ഫോൾഡറിൽ ആർക്കൈവുകളൊന്നുമില്ല.
+Nothing called "{0}" in {1}.	{1}-ൽ "{0}" എന്ന പേരിൽ ഒന്നുമില്ല.
+Found {0} in {1}. Double-click one to open its archive there.	{1}-ൽ {0} കണ്ടെത്തി. ഒന്നിൽ ഡബിൾ-ക്ലിക്ക് ചെയ്താൽ അതിന്റെ ആർക്കൈവ് അവിടെ തുറക്കും.
+{0} couldn't be read (their list of files needs a password, or they're damaged).	{0} വായിക്കാനായില്ല (അവയുടെ ഫയൽ ലിസ്റ്റിന് പാസ്‌വേഡ് വേണം, അല്ലെങ്കിൽ കേടായവയാണ്).
+Stopped.	നിർത്തി.
+{0} archive	{0} ആർക്കൈവ്
+{0} archives	{0} ആർക്കൈവുകൾ
+{0} files	{0} ഫയലുകൾ
+Find in archives - KUDUPACK	ആർക്കൈവുകളിൽ തിരയുക - KUDUPACK
+Find in archives	ആർക്കൈവുകളിൽ തിരയുക
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	ഏത് ആർക്കൈവിലാണ് ഒരു ഫയൽ? ഒന്നും എക്സ്ട്രാക്ട് ചെയ്യാതെ, ഒരു ഫോൾഡറിലെ എല്ലാ ആർക്കൈവുകളിലും നോക്കുന്നു.
+No folder chosen	ഫോൾഡർ തിരഞ്ഞെടുത്തിട്ടില്ല
+Choose a folder…	ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക…
+Look in archives in its subfolders too	അതിന്റെ ഉപഫോൾഡറുകളിലെ ആർക്കൈവുകളിലും നോക്കുക
+Find	തിരയുക
+Stop	നിർത്തുക
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	പേരിന്റെ ഒരു ഭാഗം, അല്ലെങ്കിൽ *.pdf അല്ലെങ്കിൽ report-??.docx പോലുള്ള ഒരു പാറ്റേൺ (പലതും ; കൊണ്ട് വേർതിരിച്ച്).
+In the archive	ആർക്കൈവിൽ
+Folder inside	ഉള്ളിലെ ഫോൾഡർ
+Double-click a file to open its archive there.	ഒരു ഫയലിൽ ഡബിൾ-ക്ലിക്ക് ചെയ്താൽ അതിന്റെ ആർക്കൈവ് അവിടെ തുറക്കും.
+Close	അടയ്ക്കുക
+Find in archives…	ആർക്കൈവുകളിൽ തിരയുക…
+Which archive holds a file? Looks inside every archive in a folder	ഏത് ആർക്കൈവിലാണ് ഒരു ഫയൽ? ഒരു ഫോൾഡറിലെ എല്ലാ ആർക്കൈവുകളിലും നോക്കുന്നു

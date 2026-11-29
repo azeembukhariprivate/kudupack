@@ -195,6 +195,61 @@ namespace Kudupack.Tests
             Check(report.UnsafeWarning().StartsWith("11 items weren't") && report.UnsafeWarning().Contains("…and 3 more"), "many names");
         }
 
+        // ================================================================== finding which archive holds a file
+
+        /// <summary>Names match a part or a pattern; only archives are looked in, and of split ones only the first part.</summary>
+        private static void TestFindInArchivesMatchesNamesAndPicksArchives()
+        {
+            Check(ArchiveSearch.Matches("report", "Annual Report 2024.pdf"), "a part of the name, any case");
+            Check(ArchiveSearch.Matches("*.pdf", "summary.PDF") && !ArchiveSearch.Matches("*.pdf", "summary.pdf.txt"), "a pattern");
+            Check(ArchiveSearch.Matches("report-??.docx", "report-07.docx") && !ArchiveSearch.Matches("report-??.docx", "report-7.docx"), "? is one letter");
+            Check(ArchiveSearch.Matches("*.jpg; invoice", "invoice-may.xlsx") && ArchiveSearch.Matches("*.jpg; invoice", "beach.jpg"), "several things apart with ;");
+            Check(!ArchiveSearch.Matches("", "a.txt") && !ArchiveSearch.Matches("  ", "a.txt") && !ArchiveSearch.Matches("a", null), "nothing typed finds nothing");
+            Check(ArchiveSearch.Matches("a+b (1)", "a+b (1).txt"), "signs in a name are just letters");
+
+            Check(ArchiveSearch.IsFirstPart("big.7z.001") && !ArchiveSearch.IsFirstPart("big.7z.002"), "numbered parts");
+            Check(ArchiveSearch.IsFirstPart("x.part1.rar") && ArchiveSearch.IsFirstPart("x.part01.rar") && !ArchiveSearch.IsFirstPart("x.part2.rar"), "RAR parts");
+            Check(ArchiveSearch.IsFirstPart("old.rar") && !ArchiveSearch.IsFirstPart("old.r00") && !ArchiveSearch.IsFirstPart("old.z01"), "old-style parts");
+
+            var dir = Folder("find");
+            foreach (var f in new[] { "a.zip", "b.7z", "notes.txt", "big.7z.001", "big.7z.002", "x.part1.rar", "x.part2.rar", Path.Combine("sub", "c.tar.gz"), Path.Combine("sub", "deep", "d.zip") })
+            {
+                var path = Path.Combine(dir, f);
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllText(path, "x");
+            }
+            string Names(IEnumerable<string> paths) => string.Join(", ", paths.Select(p => p.Substring(dir.Length + 1).Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal));
+            Equal("a.zip, b.7z, big.7z.001, x.part1.rar", Names(ArchiveSearch.ArchivesIn(dir, false)), "the folder's archives, first parts only");
+            Equal("a.zip, b.7z, big.7z.001, sub/c.tar.gz, sub/deep/d.zip, x.part1.rar", Names(ArchiveSearch.ArchivesIn(dir, true)), "and in its subfolders");
+            Equal(0, ArchiveSearch.ArchivesIn(Path.Combine(dir, "not there"), true).Count, "a folder that isn't there");
+        }
+
+        /// <summary>On Windows: real archives are looked inside; a damaged one is skipped and named.</summary>
+        private static void TestWindowsFindInsideArchives()
+        {
+            var dir = Folder("find-real");
+            MakeZip(Path.Combine(dir, "work.zip"), ("Reports/2024/summary.pdf", "pdf"), ("Reports/notes.txt", "notes"), ("photo.jpg", "jpg"));
+            Directory.CreateDirectory(Path.Combine(dir, "old"));
+            MakeZip(Path.Combine(dir, "old", "archive.zip"), ("summary-2019.pdf", "old pdf"));
+            File.WriteAllBytes(Path.Combine(dir, "broken.zip"), new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 });
+
+            var archives = ArchiveSearch.ArchivesIn(dir, true);
+            Equal(3, archives.Count, "three archives");
+            var steps = new List<int>();
+            var pdfs = ArchiveSearch.Search(archives, "*.pdf", (d, t) => steps.Add(d), CancellationToken.None);
+            Equal(2, pdfs.Hits.Count, "two PDFs, in two archives: " + string.Join(", ", pdfs.Hits.Select(h => h.ArchiveName + ":" + h.Inside)));
+            var summary = pdfs.Hits.Single(h => h.ArchiveName == "work.zip");
+            Equal("summary.pdf", summary.Name, "its name");
+            Equal("Reports\\2024", summary.FolderInside, "the folder it's in, inside the archive");
+            Equal(3UL, summary.Size, "its size");
+            Equal(2, pdfs.Archives, "two archives read");
+            Check(pdfs.Skipped.Count == 1 && pdfs.Skipped[0].StartsWith("broken.zip"), "the damaged one is skipped and named: " + string.Join(" | ", pdfs.Skipped));
+            Check(steps.SequenceEqual(new[] { 1, 2, 3 }), "progress for each archive");
+            Equal("photo.jpg", ArchiveSearch.Search(archives, "photo", null, CancellationToken.None).Hits.Single().Name, "a part of a name");
+            Equal("", ArchiveSearch.Search(archives, "photo", null, CancellationToken.None).Hits.Single().FolderInside, "at the top of the archive");
+            Equal(0, ArchiveSearch.Search(archives, "*.mp4", null, CancellationToken.None).Hits.Count, "nothing found");
+        }
+
         // ================================================================== real archives (Windows)
 
         /// <summary>On Windows: a real harmful ZIP is extracted with nothing written outside the folder.</summary>

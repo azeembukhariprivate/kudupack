@@ -69,6 +69,13 @@
                                         <TextBlock Text="Extract many…"/>
                                     </StackPanel>
                                 </Button>
+                                <Button Style="{StaticResource SecondaryButton}" Margin="6" MinHeight="44" Click="FindInArchives_Click"
+                                        ToolTip="Which archive holds a file? Looks inside every archive in a folder">
+                                    <StackPanel Orientation="Horizontal">
+                                        <c:Glyph Data="{StaticResource IconSearch}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Find in archives…"/>
+                                    </StackPanel>
+                                </Button>
                             </WrapPanel>
                         </StackPanel>
                     </Grid>

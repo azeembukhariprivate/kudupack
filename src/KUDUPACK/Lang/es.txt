@@ -251,3 +251,31 @@ Updates	Actualizaciones
 Tell me when a new version is on GitHub	Avisarme cuando haya una versión nueva en GitHub
 All settings are saved for your Windows account only, so KUDUPACK never needs administrator rights. If you want to extract into a protected folder such as Program Files, close KUDUPACK and start it with "Run as administrator".	Toda la configuración se guarda solo para tu cuenta de Windows, así que KUDUPACK nunca necesita permisos de administrador. Si quieres extraer en una carpeta protegida como Archivos de programa, cierra KUDUPACK y ábrelo con "Ejecutar como administrador".
 Done	Hecho
+Choose the folder with the archives	Elige la carpeta con los archivos comprimidos
+Choose the folder with the archives first.	Primero elige la carpeta con los archivos comprimidos.
+Type part of the file's name first.	Primero escribe parte del nombre del archivo.
+Looking for archives…	Buscando archivos comprimidos…
+Looking inside archives… {0} of {1}	Mirando dentro de los archivos comprimidos… {0} de {1}
+There are no archives in this folder.	No hay archivos comprimidos en esta carpeta.
+Nothing called "{0}" in {1}.	Nada llamado "{0}" en {1}.
+Found {0} in {1}. Double-click one to open its archive there.	Se encontraron {0} en {1}. Haz doble clic en uno para abrir su archivo comprimido ahí.
+{0} couldn't be read (their list of files needs a password, or they're damaged).	No se pudieron leer {0} (su lista de archivos necesita contraseña, o están dañados).
+Stopped.	Detenido.
+{0} archive	{0} archivo comprimido
+{0} archives	{0} archivos comprimidos
+{0} files	{0} archivos
+Find in archives - KUDUPACK	Buscar en archivos comprimidos - KUDUPACK
+Find in archives	Buscar en archivos comprimidos
+Which archive holds a file? Looks inside every archive in a folder, without extracting anything.	¿Qué archivo comprimido tiene un archivo? Mira dentro de todos los de una carpeta, sin extraer nada.
+No folder chosen	Ninguna carpeta elegida
+Choose a folder…	Elegir una carpeta…
+Look in archives in its subfolders too	Mirar también en los de sus subcarpetas
+Find	Buscar
+Stop	Detener
+Part of a name, or a pattern like *.pdf or report-??.docx (several apart with ;).	Parte de un nombre, o un patrón como *.pdf o report-??.docx (varios separados con ;).
+In the archive	En el archivo comprimido
+Folder inside	Carpeta dentro
+Double-click a file to open its archive there.	Haz doble clic en un archivo para abrir su archivo comprimido ahí.
+Close	Cerrar
+Find in archives…	Buscar en archivos comprimidos…
+Which archive holds a file? Looks inside every archive in a folder	¿Qué archivo comprimido tiene un archivo? Mira dentro de todos los de una carpeta
