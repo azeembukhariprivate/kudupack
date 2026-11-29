@@ -129,7 +129,13 @@ namespace Kudupack.Core
                                 result.Hits.Add(new ArchiveHit { Archive = path, Inside = f.FullPath, Size = f.Size, Modified = f.Modified });
                     }
                 }
-                catch (OperationCanceledException) { throw; }
+                catch (OperationCanceledException) when (cancel.IsCancellationRequested) { throw; }
+                catch (OperationCanceledException)
+                {
+                    // 7-Zip wanted a password for the list of files (or the archive is damaged and looked locked); with
+                    // nobody asked, that answer is "no", so the archive is skipped. Only Stop ends the search.
+                    result.Skipped.Add(Path.GetFileName(path));
+                }
                 catch (Exception ex)
                 {
                     result.Skipped.Add(Path.GetFileName(path) + ": " + ex.Message);
