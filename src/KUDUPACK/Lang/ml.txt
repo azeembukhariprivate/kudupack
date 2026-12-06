@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	ഒരു ഫയലിൽ ഡബ�
 Close	അടയ്ക്കുക
 Find in archives…	ആർക്കൈവുകളിൽ തിരയുക…
 Which archive holds a file? Looks inside every archive in a folder	ഏത് ആർക്കൈവിലാണ് ഒരു ഫയൽ? ഒരു ഫോൾഡറിലെ എല്ലാ ആർക്കൈവുകളിലും നോക്കുന്നു
+Repair a ZIP…	ZIP ശരിയാക്കുക…
+Saves every file that's still whole from a damaged ZIP into a new one	കേടായ ZIP-ൽ ഇപ്പോഴും മുഴുവനായുള്ള ഫയലുകളെല്ലാം പുതിയ ഒരു ZIP-ലേക്ക് സേവ് ചെയ്യുന്നു
+its end couldn't be found	അതിന്റെ അവസാനം കണ്ടെത്താനായില്ല
+the ZIP ends before it does	അത് തീരുന്നതിനു മുൻപ് ZIP തീരുന്നു
+Nothing in this file could be saved: no file in it is whole.	ഈ ഫയലിൽ നിന്ന് ഒന്നും രക്ഷിക്കാനായില്ല: ഇതിലെ ഒരു ഫയലും മുഴുവനായില്ല.
+its start is damaged	അതിന്റെ തുടക്കം കേടായി
+its contents are damaged	അതിന്റെ ഉള്ളടക്കം കേടായി
+its contents couldn't be read	അതിന്റെ ഉള്ളടക്കം വായിക്കാനായില്ല
+The damaged ZIP couldn't be read to the end of {0}.	കേടായ ZIP {0}-ന്റെ അവസാനം വരെ വായിക്കാനായില്ല.
+Choose a damaged ZIP file	കേടായ ഒരു ZIP ഫയൽ തിരഞ്ഞെടുക്കുക
+ZIP files	ZIP ഫയലുകൾ
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	ഇത് ശരിയാക്കാൻ ശ്രമിക്കണോ? ഇപ്പോഴും മുഴുവനായുള്ള ഫയലുകളെല്ലാം അതിനടുത്ത് പുതിയ ഒരു ZIP-ലേക്ക് സേവ് ചെയ്യും. കേടായ ഫയൽ മാറ്റില്ല.
+Repairing {0}	{0} ശരിയാക്കുന്നു
+Looking for every file that's still whole…	ഇപ്പോഴും മുഴുവനായുള്ള ഫയലുകൾ തിരയുന്നു…
+{0} file(s) saved into {1}.	{0} ഫയൽ(കൾ) {1}-ലേക്ക് സേവ് ചെയ്തു.
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	അവയിൽ {0} എണ്ണം പരിശോധിക്കാനായില്ല (പാസ്‌വേഡ് കൊണ്ട് പൂട്ടിയത്, അല്ലെങ്കിൽ 7-Zip-ന് മാത്രം വായിക്കാവുന്ന രീതിയിൽ പാക്ക് ചെയ്തത്), അവ ഉള്ളതുപോലെ സൂക്ഷിച്ചു.
+Nothing was lost.	ഒന്നും നഷ്ടപ്പെട്ടില്ല.
+{0} file(s) couldn't be saved:	{0} ഫയൽ(കൾ) രക്ഷിക്കാനായില്ല:
+…and {0} more.	…കൂടാതെ {0} എണ്ണം കൂടി.
+Open the repaired ZIP?	ശരിയാക്കിയ ZIP തുറക്കണോ?
+Repair finished	ശരിയാക്കൽ കഴിഞ്ഞു

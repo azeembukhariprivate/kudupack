@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	Doppelklicken Sie auf eine Datei,
 Close	Schließen
 Find in archives…	In Archiven suchen…
 Which archive holds a file? Looks inside every archive in a folder	Welches Archiv enthält eine Datei? Sucht in jedem Archiv eines Ordners
+Repair a ZIP…	ZIP reparieren…
+Saves every file that's still whole from a damaged ZIP into a new one	Speichert alle noch ganzen Dateien aus einem beschädigten ZIP in ein neues
+its end couldn't be found	sein Ende wurde nicht gefunden
+the ZIP ends before it does	das ZIP endet vor ihr
+Nothing in this file could be saved: no file in it is whole.	In dieser Datei konnte nichts gerettet werden: keine Datei darin ist ganz.
+its start is damaged	ihr Anfang ist beschädigt
+its contents are damaged	ihr Inhalt ist beschädigt
+its contents couldn't be read	ihr Inhalt konnte nicht gelesen werden
+The damaged ZIP couldn't be read to the end of {0}.	Das beschädigte ZIP konnte nicht bis zum Ende von {0} gelesen werden.
+Choose a damaged ZIP file	Beschädigte ZIP-Datei wählen
+ZIP files	ZIP-Dateien
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	Reparieren versuchen? Alle noch ganzen Dateien werden in ein neues ZIP daneben gespeichert. Die beschädigte Datei bleibt unverändert.
+Repairing {0}	{0} wird repariert
+Looking for every file that's still whole…	Alle noch ganzen Dateien werden gesucht…
+{0} file(s) saved into {1}.	{0} Datei(en) in {1} gespeichert.
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	{0} davon konnten nicht geprüft werden (mit Kennwort geschützt oder so gepackt, dass nur 7-Zip sie liest) und wurden unverändert übernommen.
+Nothing was lost.	Nichts ging verloren.
+{0} file(s) couldn't be saved:	{0} Datei(en) konnten nicht gerettet werden:
+…and {0} more.	…und {0} weitere.
+Open the repaired ZIP?	Repariertes ZIP öffnen?
+Repair finished	Reparatur fertig

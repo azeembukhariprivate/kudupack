@@ -37,6 +37,13 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   links; `Search`: each one opened with `ArchiveSession.Open`, nobody asked for passwords, unreadable ones skipped and
   named). `Views/FindWindow.xaml`; a double-click opens the archive at the file's folder (`MainWindow.ShowFind`).
 
+- Repair damaged ZIPs (1.4): `Core/ZipRepair.cs` (`Repair`: the ZIP's own list of files when it's there (ZIP64 too, and
+  data put before the ZIP), else each file's own header found by its mark; sizes after the data (`FindDescriptor`);
+  stored and Deflate files unpacked and checked by CRC-32 and size, password-locked and other packings kept unchecked;
+  the later copy of a name wins; packed data copied as it is into "name (repaired).zip" (`OutputPath`), written as
+  ".unfinished" first; the damaged file is only read). `MainWindow.RepairZip`: the start page's "Repair a ZIP…", and
+  offered when a ZIP won't open (`OpenArchiveAsync`) or its test finds errors (`Test_Click`).
+
 ```
 dotnet run --project tests/KUDUPACK.Tests -c Release
 dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release -o out/KUDUPACK

@@ -18,6 +18,7 @@
     <Geometry x:Key="IconClose">M6,6 L18,18 M18,6 L6,18</Geometry>
     <Geometry x:Key="IconSearch">M11,4 A7,7 0 1 1 10.99,4 Z M21,21 L16,16</Geometry>
     <Geometry x:Key="IconLayers">M12,3 L22,8 L12,13 L2,8 Z M2,13 L12,18 L22,13 M2,17 L12,22 L22,17</Geometry>
+    <Geometry x:Key="IconRepair">M4,20 L11.5,12.5 M15,3 A5,5 0 1 0 21,9 L17,9 L15,7 Z</Geometry>
 
     <!-- Buttons -->
     <ControlTemplate x:Key="SoftButtonTemplate" TargetType="Button">

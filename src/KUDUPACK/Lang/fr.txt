@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	Double-cliquez sur un fichier pou
 Close	Fermer
 Find in archives…	Chercher dans les archives…
 Which archive holds a file? Looks inside every archive in a folder	Quelle archive contient un fichier ? Regarde dans toutes les archives d'un dossier
+Repair a ZIP…	Réparer un ZIP…
+Saves every file that's still whole from a damaged ZIP into a new one	Enregistre dans un nouveau ZIP tous les fichiers encore intacts d'un ZIP endommagé
+its end couldn't be found	sa fin est introuvable
+the ZIP ends before it does	le ZIP s'arrête avant lui
+Nothing in this file could be saved: no file in it is whole.	Rien n'a pu être sauvé dans ce fichier : aucun de ses fichiers n'est intact.
+its start is damaged	son début est endommagé
+its contents are damaged	son contenu est endommagé
+its contents couldn't be read	son contenu n'a pas pu être lu
+The damaged ZIP couldn't be read to the end of {0}.	Le ZIP endommagé n'a pas pu être lu jusqu'à la fin de {0}.
+Choose a damaged ZIP file	Choisissez un fichier ZIP endommagé
+ZIP files	Fichiers ZIP
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	Essayer de le réparer ? Tous les fichiers encore intacts sont enregistrés dans un nouveau ZIP à côté. Le fichier endommagé n'est pas modifié.
+Repairing {0}	Réparation de {0}
+Looking for every file that's still whole…	Recherche de tous les fichiers encore intacts…
+{0} file(s) saved into {1}.	{0} fichier(s) enregistré(s) dans {1}.
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	{0} d'entre eux n'ont pas pu être vérifiés (protégés par un mot de passe, ou compressés d'une façon que seul 7-Zip lit) et ont été gardés tels quels.
+Nothing was lost.	Rien n'a été perdu.
+{0} file(s) couldn't be saved:	{0} fichier(s) n'ont pas pu être sauvés :
+…and {0} more.	…et {0} de plus.
+Open the repaired ZIP?	Ouvrir le ZIP réparé ?
+Repair finished	Réparation terminée

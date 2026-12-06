@@ -13,7 +13,7 @@ using Kudupack.Core;
 
 namespace Kudupack.Tests
 {
-    public static class Program
+    public static partial class Program
     {
         /// <summary>How many tests failed.</summary>
         private static int _failed;

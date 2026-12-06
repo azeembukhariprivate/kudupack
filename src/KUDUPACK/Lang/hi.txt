@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	किसी फ़ाइल प�
 Close	बंद करें
 Find in archives…	आर्काइव में ढूँढें…
 Which archive holds a file? Looks inside every archive in a folder	कोई फ़ाइल किस आर्काइव में है? किसी फ़ोल्डर के हर आर्काइव के अंदर देखता है
+Repair a ZIP…	ZIP ठीक करें…
+Saves every file that's still whole from a damaged ZIP into a new one	खराब ZIP में से जो फ़ाइलें अब भी पूरी हैं, उन्हें एक नए ZIP में सहेजता है
+its end couldn't be found	इसका अंत नहीं मिला
+the ZIP ends before it does	ZIP इससे पहले ही खत्म हो जाता है
+Nothing in this file could be saved: no file in it is whole.	इस फ़ाइल में से कुछ भी नहीं बचाया जा सका: इसमें कोई भी फ़ाइल पूरी नहीं है।
+its start is damaged	इसकी शुरुआत खराब है
+its contents are damaged	इसकी सामग्री खराब है
+its contents couldn't be read	इसकी सामग्री पढ़ी नहीं जा सकी
+The damaged ZIP couldn't be read to the end of {0}.	खराब ZIP को {0} के अंत तक नहीं पढ़ा जा सका।
+Choose a damaged ZIP file	खराब ZIP फ़ाइल चुनें
+ZIP files	ZIP फ़ाइलें
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	इसे ठीक करने की कोशिश करें? जो फ़ाइलें अब भी पूरी हैं, वे इसके पास एक नए ZIP में सहेजी जाती हैं। खराब फ़ाइल नहीं बदली जाती।
+Repairing {0}	{0} ठीक की जा रही है
+Looking for every file that's still whole…	अब भी पूरी फ़ाइलें ढूँढी जा रही हैं…
+{0} file(s) saved into {1}.	{0} फ़ाइल(ें) {1} में सहेजी गईं।
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	इनमें से {0} जाँची नहीं जा सकीं (पासवर्ड से बंद, या ऐसे पैक की गईं जिन्हें केवल 7-Zip पढ़ता है) और जैसी थीं वैसी रखी गईं।
+Nothing was lost.	कुछ भी नहीं खोया।
+{0} file(s) couldn't be saved:	{0} फ़ाइल(ें) बचाई नहीं जा सकीं:
+…and {0} more.	…और {0} और।
+Open the repaired ZIP?	ठीक किया गया ZIP खोलें?
+Repair finished	ठीक करना पूरा हुआ

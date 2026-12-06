@@ -173,6 +173,57 @@ namespace Kudupack.Views
             return w;
         }
 
+        /// <summary>Asks for a damaged ZIP and repairs it.</summary>
+        private void RepairZip_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = Lang.T("Choose a damaged ZIP file"),
+                Filter = Dialogs.LangFilter("ZIP files|*.zip;*.zipx;*.jar;*.apk;*.docx;*.xlsx;*.pptx;*.odt;*.ods;*.odp;*.epub|All files|*.*")
+            };
+            if (dialog.ShowDialog(this) == true) RepairZip(dialog.FileName);
+        }
+
+        /// <summary>Asks whether to repair a ZIP that couldn't be opened or tested whole, and repairs it if so.</summary>
+        private void OfferRepair(string path, string problem)
+        {
+            if (Dialogs.Confirm(this, problem + "\n\n" + Lang.T("Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.")))
+                RepairZip(path);
+        }
+
+        /// <summary>
+        /// Saves what's still whole in a damaged ZIP into "name (repaired).zip" beside it, says what was saved and lost,
+        /// and offers to open the repaired copy.
+        /// </summary>
+        private void RepairZip(string path)
+        {
+            var target = ZipRepair.OutputPath(path);
+            ZipRepairReport report = null;
+            var result = ProgressWindow.Run(this, Lang.T("Repairing {0}", Path.GetFileName(path)), "Looking for every file that's still whole…",
+                r => report = ZipRepair.Repair(path, target, r));
+            if (result.Outcome == OperationOutcome.Failed)
+            {
+                Dialogs.Error(this, Dialogs.Describe(result.Error));
+                return;
+            }
+            if (!result.Ok || report == null) return;
+
+            var text = Lang.T("{0} file(s) saved into {1}.", report.Saved.Count + report.Unchecked.Count, Path.GetFileName(target));
+            if (report.Unchecked.Count > 0)
+                text += "\n\n" + Lang.T("{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.",
+                    report.Unchecked.Count);
+            if (report.Lost.Count == 0)
+                text += "\n\n" + Lang.T("Nothing was lost.");
+            else
+            {
+                text += "\n\n" + Lang.T("{0} file(s) couldn't be saved:", report.Lost.Count);
+                foreach (var lost in report.Lost.Take(8)) text += "\n•  " + lost.Name + ": " + Lang.T(lost.Why);
+                if (report.Lost.Count > 8) text += "\n" + Lang.T("…and {0} more.", report.Lost.Count - 8);
+            }
+            if (Dialogs.Confirm(this, text + "\n\n" + Lang.T("Open the repaired ZIP?"), Lang.T("Repair finished")))
+                _ = OpenArchiveAsync(target);
+        }
+
         /// <summary>Opens a recent archive.</summary>
         private async void RecentItem_Click(object sender, RoutedEventArgs e)
         {
@@ -231,6 +282,7 @@ namespace Kudupack.Views
             var reporter = new ProgressReporter(percent, status, CancellationToken.None,
                 message => Dispatcher.Invoke(() => PasswordWindow.Ask(this, message)));
 
+            Exception failed = null;
             try
             {
                 var session = await Task.Run(() => ArchiveSession.Open(path, reporter, knownPassword));
@@ -245,12 +297,17 @@ namespace Kudupack.Views
             }
             catch (Exception ex)
             {
-                Dialogs.Error(this, Dialogs.Describe(ex));
+                failed = ex;
             }
             finally
             {
                 HideBusy();
             }
+
+            if (failed == null) return;
+            // A damaged ZIP: offer to save what's still whole in it.
+            if (failed is SevenZip.SevenZipArchiveException && ZipRepair.LooksLikeZip(path)) OfferRepair(path, Dialogs.Describe(failed));
+            else Dialogs.Error(this, Dialogs.Describe(failed));
         }
 
         /// <summary>Reads the open archive again (after adding or deleting), staying in the same folder.</summary>
@@ -771,6 +828,8 @@ namespace Kudupack.Views
                 Dialogs.Error(this, Dialogs.Describe(result.Error));
             else if (result.Ok && ok)
                 Dialogs.Info(this, "No errors found in " + session.DisplayName + ".");
+            else if (result.Ok && ZipRepair.LooksLikeZip(session.SourcePath) && File.Exists(session.SourcePath))
+                OfferRepair(session.SourcePath, Lang.T("{0} has errors. Some files may be damaged or incomplete.", session.DisplayName));
             else if (result.Ok)
                 Dialogs.Error(this, session.DisplayName + " has errors. Some files may be damaged or incomplete.");
         }

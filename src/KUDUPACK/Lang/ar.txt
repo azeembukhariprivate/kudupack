@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	انقر نقرًا مزدوجً�
 Close	إغلاق
 Find in archives…	البحث في الأرشيفات…
 Which archive holds a file? Looks inside every archive in a folder	أي أرشيف يحوي ملفًا؟ يبحث داخل كل أرشيف في مجلد
+Repair a ZIP…	إصلاح ملف ZIP…
+Saves every file that's still whole from a damaged ZIP into a new one	يحفظ كل ملف ما زال سليمًا من ملف ZIP تالف في ملف ZIP جديد
+its end couldn't be found	تعذّر العثور على نهايته
+the ZIP ends before it does	ينتهي ملف ZIP قبل نهايته
+Nothing in this file could be saved: no file in it is whole.	تعذّر إنقاذ أي شيء من هذا الملف: لا يوجد فيه ملف سليم.
+its start is damaged	بدايته تالفة
+its contents are damaged	محتواه تالف
+its contents couldn't be read	تعذّرت قراءة محتواه
+The damaged ZIP couldn't be read to the end of {0}.	تعذّرت قراءة ملف ZIP التالف حتى نهاية {0}.
+Choose a damaged ZIP file	اختر ملف ZIP تالفًا
+ZIP files	ملفات ZIP
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	هل تريد محاولة إصلاحه؟ يُحفظ كل ملف ما زال سليمًا في ملف ZIP جديد بجانبه. لا يتغيّر الملف التالف.
+Repairing {0}	جارٍ إصلاح {0}
+Looking for every file that's still whole…	جارٍ البحث عن كل ملف ما زال سليمًا…
+{0} file(s) saved into {1}.	حُفظ {0} ملف في {1}.
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	تعذّر فحص {0} منها (محمية بكلمة مرور، أو مضغوطة بطريقة لا يقرؤها إلا 7-Zip) فاحتُفظ بها كما هي.
+Nothing was lost.	لم يُفقد شيء.
+{0} file(s) couldn't be saved:	تعذّر إنقاذ {0} ملف:
+…and {0} more.	…و{0} أخرى.
+Open the repaired ZIP?	هل تريد فتح ملف ZIP بعد إصلاحه؟
+Repair finished	انتهى الإصلاح

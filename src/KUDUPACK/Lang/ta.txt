@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	ஒரு கோப்பை இ�
 Close	மூடு
 Find in archives…	காப்பகங்களில் தேடு…
 Which archive holds a file? Looks inside every archive in a folder	ஒரு கோப்பு எந்தக் காப்பகத்தில் உள்ளது? ஒரு கோப்புறையில் உள்ள எல்லாக் காப்பகங்களுக்குள்ளும் பார்க்கிறது
+Repair a ZIP…	ZIP-ஐச் சரிசெய்…
+Saves every file that's still whole from a damaged ZIP into a new one	சேதமான ZIP-இல் இன்னும் முழுமையாக உள்ள எல்லாக் கோப்புகளையும் புதிய ZIP-இல் சேமிக்கிறது
+its end couldn't be found	அதன் முடிவைக் கண்டுபிடிக்க முடியவில்லை
+the ZIP ends before it does	அது முடிவதற்கு முன்பே ZIP முடிகிறது
+Nothing in this file could be saved: no file in it is whole.	இந்தக் கோப்பிலிருந்து எதையும் காப்பாற்ற முடியவில்லை: இதில் எந்தக் கோப்பும் முழுமையாக இல்லை.
+its start is damaged	அதன் தொடக்கம் சேதமாகியுள்ளது
+its contents are damaged	அதன் உள்ளடக்கம் சேதமாகியுள்ளது
+its contents couldn't be read	அதன் உள்ளடக்கத்தைப் படிக்க முடியவில்லை
+The damaged ZIP couldn't be read to the end of {0}.	சேதமான ZIP-ஐ {0}-இன் முடிவு வரை படிக்க முடியவில்லை.
+Choose a damaged ZIP file	சேதமான ZIP கோப்பைத் தேர்ந்தெடு
+ZIP files	ZIP கோப்புகள்
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	இதைச் சரிசெய்ய முயலவா? இன்னும் முழுமையாக உள்ள எல்லாக் கோப்புகளும் அதன் அருகில் புதிய ZIP-இல் சேமிக்கப்படும். சேதமான கோப்பு மாற்றப்படாது.
+Repairing {0}	{0} சரிசெய்யப்படுகிறது
+Looking for every file that's still whole…	இன்னும் முழுமையாக உள்ள கோப்புகள் தேடப்படுகின்றன…
+{0} file(s) saved into {1}.	{0} கோப்பு(கள்) {1}-இல் சேமிக்கப்பட்டன.
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	அவற்றில் {0} சரிபார்க்க முடியவில்லை (கடவுச்சொல்லால் பூட்டப்பட்டவை, அல்லது 7-Zip மட்டும் படிக்கும் வகையில் சுருக்கப்பட்டவை), அவை இருந்தபடியே வைக்கப்பட்டன.
+Nothing was lost.	எதுவும் இழக்கப்படவில்லை.
+{0} file(s) couldn't be saved:	{0} கோப்பு(கள்) காப்பாற்ற முடியவில்லை:
+…and {0} more.	…மேலும் {0}.
+Open the repaired ZIP?	சரிசெய்த ZIP-ஐத் திறக்கவா?
+Repair finished	சரிசெய்தல் முடிந்தது

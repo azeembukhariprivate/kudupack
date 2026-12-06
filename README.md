@@ -24,6 +24,7 @@
 - **Drag files out** of an archive straight into any folder, or drop files in to add them (ZIP and 7Z).
 - **Extract many archives at once**, each into its own folder.
 - **Find in archives**: which archive holds a file? Choose a folder, type part of a name or a pattern like `*.pdf`, and KUDUPACK looks inside every archive there (and in its subfolders) without extracting anything. Double-click a file found to open its archive at that spot.
+- **Repair damaged ZIP files**: a ZIP that won't open, or a download that stopped part-way, can still hold whole files. *Repair a ZIP…* checks every file in it and saves each one that's still whole into a new ZIP beside it, `name (repaired).zip`, and tells you which files couldn't be saved and why. The damaged file is never changed. KUDUPACK also offers this when a ZIP won't open or its test finds errors.
 - **File Explorer integration**: *Extract here*, *Extract to folder* and *Add to archive* in the right-click menu, and double-click to open archives.
 - **Safe extraction**: files never land outside the folder you chose, even from archives with names like `..\..\Startup\evil.exe` made to trick extractors; KUDUPACK leaves those out and tells you.
 - **Keeps Windows' download warning**: files extracted from an archive you downloaded keep the "downloaded from the internet" mark, so Windows SmartScreen and Office's Protected View still warn before opening them, as with File Explorer.

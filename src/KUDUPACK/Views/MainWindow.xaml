@@ -76,6 +76,13 @@
                                         <TextBlock Text="Find in archives…"/>
                                     </StackPanel>
                                 </Button>
+                                <Button Style="{StaticResource SecondaryButton}" Margin="6" MinHeight="44" Click="RepairZip_Click"
+                                        ToolTip="Saves every file that's still whole from a damaged ZIP into a new one">
+                                    <StackPanel Orientation="Horizontal">
+                                        <c:Glyph Data="{StaticResource IconRepair}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Repair a ZIP…"/>
+                                    </StackPanel>
+                                </Button>
                             </WrapPanel>
                         </StackPanel>
                     </Grid>

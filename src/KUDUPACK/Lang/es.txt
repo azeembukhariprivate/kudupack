@@ -279,3 +279,24 @@ Double-click a file to open its archive there.	Haz doble clic en un archivo para
 Close	Cerrar
 Find in archives…	Buscar en archivos comprimidos…
 Which archive holds a file? Looks inside every archive in a folder	¿Qué archivo comprimido tiene un archivo? Mira dentro de todos los de una carpeta
+Repair a ZIP…	Reparar un ZIP…
+Saves every file that's still whole from a damaged ZIP into a new one	Guarda en un ZIP nuevo todos los archivos que siguen completos de un ZIP dañado
+its end couldn't be found	no se encontró su final
+the ZIP ends before it does	el ZIP termina antes que él
+Nothing in this file could be saved: no file in it is whole.	No se pudo salvar nada de este archivo: ninguno de sus archivos está completo.
+its start is damaged	su comienzo está dañado
+its contents are damaged	su contenido está dañado
+its contents couldn't be read	no se pudo leer su contenido
+The damaged ZIP couldn't be read to the end of {0}.	No se pudo leer el ZIP dañado hasta el final de {0}.
+Choose a damaged ZIP file	Elige un archivo ZIP dañado
+ZIP files	Archivos ZIP
+Try to repair it? Every file that's still whole is saved into a new ZIP next to it. The damaged file isn't changed.	¿Intentar repararlo? Todos los archivos que siguen completos se guardan en un ZIP nuevo a su lado. El archivo dañado no se cambia.
+Repairing {0}	Reparando {0}
+Looking for every file that's still whole…	Buscando todos los archivos que siguen completos…
+{0} file(s) saved into {1}.	{0} archivo(s) guardado(s) en {1}.
+{0} of them couldn't be checked (locked with a password, or packed in a way only 7-Zip reads) and were kept as they were.	{0} de ellos no se pudieron comprobar (protegidos con contraseña o comprimidos de una forma que solo lee 7-Zip) y se guardaron tal como estaban.
+Nothing was lost.	No se perdió nada.
+{0} file(s) couldn't be saved:	{0} archivo(s) no se pudieron salvar:
+…and {0} more.	…y {0} más.
+Open the repaired ZIP?	¿Abrir el ZIP reparado?
+Repair finished	Reparación terminada
