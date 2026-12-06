@@ -21,6 +21,7 @@
 - **Passwords**: AES-256 for ZIP and 7Z, with the option to hide file names in 7Z.
 - **Split archives** into 100 MB, 700 MB or 4 GB parts.
 - **Browse before extracting**: folder tree, search, sorting, and quick preview of images and text files.
+- **Archives inside archives**: double-click a ZIP, 7Z, RAR or other archive that's inside the one you're looking at and it opens right there, in one step. *Back to …* (or Backspace) goes back out; extracting from it puts the files next to the archive you first opened.
 - **Drag files out** of an archive straight into any folder, or drop files in to add them (ZIP and 7Z).
 - **Extract many archives at once**, each into its own folder.
 - **Find in archives**: which archive holds a file? Choose a folder, type part of a name or a pattern like `*.pdf`, and KUDUPACK looks inside every archive there (and in its subfolders) without extracting anything. Double-click a file found to open its archive at that spot.

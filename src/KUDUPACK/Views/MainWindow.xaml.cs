@@ -122,7 +122,7 @@ namespace Kudupack.Views
                 await CheckUpdatesAsync();
             };
 
-            Closed += (s, e) => _session?.Dispose();
+            Closed += (s, e) => CloseAllSessions();
         }
 
         // ================= Home =================
@@ -286,7 +286,7 @@ namespace Kudupack.Views
             try
             {
                 var session = await Task.Run(() => ArchiveSession.Open(path, reporter, knownPassword));
-                _session?.Dispose();
+                CloseAllSessions();
                 _session = session;
                 Settings.AddRecent(session.SourcePath);
                 ShowArchive(folderToShow);
@@ -323,7 +323,13 @@ namespace Kudupack.Views
         {
             HomeView.Visibility = Visibility.Collapsed;
             ArchiveView.Visibility = Visibility.Visible;
-            Title = _session.DisplayName + " - KUDUPACK";
+            Title = _session.ShownName + " - KUDUPACK";
+            BackOutButton.Visibility = _outer.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (_outer.Count > 0)
+            {
+                BackOutText.Text = Lang.T("Back to {0}", _outer.Peek().Session.DisplayName);
+                BackOutButton.ToolTip = Lang.T("{0} is inside {1}. Go back to {1}.", _session.DisplayName, _outer.Peek().Session.DisplayName);
+            }
 
             FolderTree.ItemsSource = new[] { _session.Root };
             AddButton.IsEnabled = _session.CanModify;
@@ -347,8 +353,7 @@ namespace Kudupack.Views
         /// <summary>Closes the archive and goes back to the start page.</summary>
         private void CloseArchive()
         {
-            _session?.Dispose();
-            _session = null;
+            CloseAllSessions();
             _current = null;
             FileList.ItemsSource = null;
             FolderTree.ItemsSource = null;
@@ -358,6 +363,84 @@ namespace Kudupack.Views
             Title = "KUDUPACK";
             LoadRecent();
         }
+
+        /// <summary>
+        /// The archives opened from inside others, outermost last, each with the folder that was shown, to go back to.
+        /// </summary>
+        private readonly Stack<(ArchiveSession Session, string Folder)> _outer = new Stack<(ArchiveSession, string)>();
+
+        /// <summary>
+        /// The folder of the archive opened (for one inside others, the outermost one's): where extracting goes by itself,
+        /// never the temporary folder an inner archive was taken out to.
+        /// </summary>
+        private string OutsideFolder => Path.GetDirectoryName(_outer.Count > 0 ? _outer.Last().Session.SourcePath : _session.SourcePath);
+
+        /// <summary>Closes the archive shown and every archive it was opened from.</summary>
+        private void CloseAllSessions()
+        {
+            _session?.Dispose();
+            _session = null;
+            while (_outer.Count > 0) _outer.Pop().Session.Dispose();
+        }
+
+        /// <summary>
+        /// Opens an archive kept inside the one shown, in this window. "Back to ..." (or Backspace at the top) returns to
+        /// the one it's inside.
+        /// </summary>
+        private async Task OpenInsideAsync(ArchiveNode node)
+        {
+            var outer = _session;
+            ShowBusy(Lang.T("Opening {0}…", node.Name));
+            var percent = new Progress<int>(p =>
+            {
+                BusyBar.IsIndeterminate = false;
+                BusyBar.Value = p;
+            });
+            var status = new Progress<string>(t => BusyText.Text = t);
+            var reporter = new ProgressReporter(percent, status, CancellationToken.None,
+                message => Dispatcher.Invoke(() => PasswordWindow.Ask(this, message)));
+            Exception failed = null;
+            try
+            {
+                var inner = await Task.Run(() => outer.OpenInside(node, reporter));
+                if (_session != outer)
+                {
+                    inner.Dispose(); // another archive was opened meanwhile
+                    return;
+                }
+                _outer.Push((outer, _searching ? string.Empty : _current?.FullPath ?? string.Empty));
+                _session = inner;
+                ShowArchive(null);
+            }
+            catch (OperationCanceledException)
+            {
+                // The user cancelled the password prompt.
+            }
+            catch (Exception ex)
+            {
+                failed = ex;
+            }
+            finally
+            {
+                HideBusy();
+            }
+            if (failed != null)
+                Dialogs.Error(this, Lang.T("{0} couldn't be opened as an archive.", node.Name) + "\n\n" + Lang.T(Dialogs.Describe(failed)));
+        }
+
+        /// <summary>Goes back to the archive the one shown is inside, at the folder that was shown.</summary>
+        private void BackOut()
+        {
+            if (_outer.Count == 0) return;
+            _session?.Dispose();
+            var (session, folder) = _outer.Pop();
+            _session = session;
+            ClearPreview("Select a file to preview it.");
+            ShowArchive(folder);
+        }
+
+        /// <summary>The "Back to ..." button.</summary>
+        private void BackOut_Click(object sender, RoutedEventArgs e) => BackOut();
 
         /// <summary>The Close button.</summary>
         private void CloseArchive_Click(object sender, RoutedEventArgs e) => CloseArchive();
@@ -468,6 +551,7 @@ namespace Kudupack.Views
             if (_session == null) return;
             if (_searching) Navigate(_current ?? _session.Root);
             else if (_current?.Parent != null) Navigate(_current.Parent);
+            else if (_outer.Count > 0) BackOut();
         }
 
         /// <summary>Searches the whole archive for the words typed (a little after typing stops).</summary>
@@ -591,6 +675,7 @@ namespace Kudupack.Views
         private void OpenNode(ArchiveNode node)
         {
             if (node.IsFolder) Navigate(node);
+            else if (ArchiveEngine.LooksLikeArchiveName(node.Name)) _ = OpenInsideAsync(node);
             else OpenFileWithWindows(node);
         }
 
@@ -636,7 +721,7 @@ namespace Kudupack.Views
         private void ExtractAll_Click(object sender, RoutedEventArgs e)
         {
             if (_session == null) return;
-            var parent = Path.GetDirectoryName(_session.SourcePath) ?? Paths.Desktop;
+            var parent = OutsideFolder ?? Paths.Desktop;
             var destination = Paths.UniqueFolder(parent, Paths.ArchiveBaseName(_session.SourcePath));
             RunExtract(destination, null);
         }
@@ -649,7 +734,7 @@ namespace Kudupack.Views
             var prompt = selected.Count > 0
                 ? Lang.T("Extract the {0} selected item(s) to:", selected.Count)
                 : "Extract everything to:";
-            var destination = Dialogs.PickFolder(this, prompt, Path.GetDirectoryName(_session.SourcePath));
+            var destination = Dialogs.PickFolder(this, prompt, OutsideFolder);
             if (destination == null) return;
             RunExtract(destination, selected.Count > 0 ? selected : null);
         }
@@ -721,7 +806,7 @@ namespace Kudupack.Views
 
             if (Settings.OpenFolderAfterExtract) Operations.OpenFolder(destination);
 
-            if (nodes == null && Settings.DeleteAfterExtract && !session.IsMultiVolume && report?.Unsafe.Count == 0)
+            if (nodes == null && Settings.DeleteAfterExtract && !session.IsMultiVolume && session.InsideOf == null && report?.Unsafe.Count == 0)
             {
                 var source = session.SourcePath;
                 CloseArchive();
@@ -828,7 +913,7 @@ namespace Kudupack.Views
                 Dialogs.Error(this, Dialogs.Describe(result.Error));
             else if (result.Ok && ok)
                 Dialogs.Info(this, "No errors found in " + session.DisplayName + ".");
-            else if (result.Ok && ZipRepair.LooksLikeZip(session.SourcePath) && File.Exists(session.SourcePath))
+            else if (result.Ok && session.InsideOf == null && ZipRepair.LooksLikeZip(session.SourcePath) && File.Exists(session.SourcePath))
                 OfferRepair(session.SourcePath, Lang.T("{0} has errors. Some files may be damaged or incomplete.", session.DisplayName));
             else if (result.Ok)
                 Dialogs.Error(this, session.DisplayName + " has errors. Some files may be damaged or incomplete.");

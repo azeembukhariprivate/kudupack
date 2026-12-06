@@ -300,3 +300,9 @@ Nothing was lost.	Nichts ging verloren.
 …and {0} more.	…und {0} weitere.
 Open the repaired ZIP?	Repariertes ZIP öffnen?
 Repair finished	Reparatur fertig
+Only a file can be opened as an archive.	Nur eine Datei kann als Archiv geöffnet werden.
+Taking {0} out of {1}…	{0} wird aus {1} geholt…
+{0} couldn't be taken out of {1}.	{0} konnte nicht aus {1} geholt werden.
+Back to {0}	Zurück zu {0}
+{0} is inside {1}. Go back to {1}.	{0} liegt in {1}. Zurück zu {1}.
+{0} couldn't be opened as an archive.	{0} konnte nicht als Archiv geöffnet werden.

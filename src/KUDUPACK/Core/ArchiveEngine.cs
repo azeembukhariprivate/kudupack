@@ -127,9 +127,13 @@ namespace Kudupack.Core
         }
 
         /// <summary>True for a file whose name ends like an archive KUDUPACK opens.</summary>
-        public static bool LooksLikeArchive(string path)
+        public static bool LooksLikeArchive(string path) =>
+            !string.IsNullOrEmpty(path) && File.Exists(path) && LooksLikeArchiveName(path);
+
+        /// <summary>True when a name ends like an archive's (the file need not exist, as for one inside an archive).</summary>
+        public static bool LooksLikeArchiveName(string path)
         {
-            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return false;
+            if (string.IsNullOrEmpty(path)) return false;
             var name = path.ToLowerInvariant();
             return OpenExtensions.Any(ext => name.EndsWith(ext, StringComparison.Ordinal)) || System.Text.RegularExpressions.Regex.IsMatch(name, @"\.(part\d+\.rar|r\d\d|z\d\d)$");
         }

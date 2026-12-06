@@ -44,6 +44,12 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   ".unfinished" first; the damaged file is only read). `MainWindow.RepairZip`: the start page's "Repair a ZIP…", and
   offered when a ZIP won't open (`OpenArchiveAsync`) or its test finds errors (`Test_Click`).
 
+- Archives inside archives (1.5): `ArchiveSession.OpenInside` takes the file out into a temporary folder (removed in
+  `Dispose`) and opens it with `InsideOf` set (`ShownName` "a.zip › b.zip"; `CanModify` false). `MainWindow`: a
+  double-click on a name that looks like an archive (`ArchiveEngine.LooksLikeArchiveName`) calls `OpenInsideAsync`; the
+  archives it came from wait in `_outer` with their folder; "Back to …" / Backspace at the top (`BackOut`); extracting
+  goes beside the outermost one (`OutsideFolder`); not put in Recent, not repaired or moved to the Recycle Bin.
+
 ```
 dotnet run --project tests/KUDUPACK.Tests -c Release
 dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release -o out/KUDUPACK

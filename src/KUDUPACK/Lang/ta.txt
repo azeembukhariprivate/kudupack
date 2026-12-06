@@ -300,3 +300,9 @@ Nothing was lost.	எதுவும் இழக்கப்படவில்�
 …and {0} more.	…மேலும் {0}.
 Open the repaired ZIP?	சரிசெய்த ZIP-ஐத் திறக்கவா?
 Repair finished	சரிசெய்தல் முடிந்தது
+Only a file can be opened as an archive.	ஒரு கோப்பை மட்டுமே காப்பகமாகத் திறக்க முடியும்.
+Taking {0} out of {1}…	{1}-இலிருந்து {0} வெளியே எடுக்கப்படுகிறது…
+{0} couldn't be taken out of {1}.	{1}-இலிருந்து {0}-ஐ வெளியே எடுக்க முடியவில்லை.
+Back to {0}	{0}-க்குத் திரும்பு
+{0} is inside {1}. Go back to {1}.	{0}, {1}-இன் உள்ளே உள்ளது. {1}-க்குத் திரும்பு.
+{0} couldn't be opened as an archive.	{0}-ஐக் காப்பகமாகத் திறக்க முடியவில்லை.

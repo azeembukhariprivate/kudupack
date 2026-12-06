@@ -300,3 +300,9 @@ Nothing was lost.	कुछ भी नहीं खोया।
 …and {0} more.	…और {0} और।
 Open the repaired ZIP?	ठीक किया गया ZIP खोलें?
 Repair finished	ठीक करना पूरा हुआ
+Only a file can be opened as an archive.	केवल फ़ाइल को आर्काइव की तरह खोला जा सकता है।
+Taking {0} out of {1}…	{0} को {1} से निकाला जा रहा है…
+{0} couldn't be taken out of {1}.	{0} को {1} से निकाला नहीं जा सका।
+Back to {0}	{0} पर वापस जाएँ
+{0} is inside {1}. Go back to {1}.	{0}, {1} के अंदर है। {1} पर वापस जाएँ।
+{0} couldn't be opened as an archive.	{0} को आर्काइव की तरह खोला नहीं जा सका।

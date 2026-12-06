@@ -300,3 +300,9 @@ Nothing was lost.	لم يُفقد شيء.
 …and {0} more.	…و{0} أخرى.
 Open the repaired ZIP?	هل تريد فتح ملف ZIP بعد إصلاحه؟
 Repair finished	انتهى الإصلاح
+Only a file can be opened as an archive.	لا يمكن فتح إلا ملف كأرشيف.
+Taking {0} out of {1}…	جارٍ إخراج {0} من {1}…
+{0} couldn't be taken out of {1}.	تعذّر إخراج {0} من {1}.
+Back to {0}	العودة إلى {0}
+{0} is inside {1}. Go back to {1}.	{0} موجود داخل {1}. العودة إلى {1}.
+{0} couldn't be opened as an archive.	تعذّر فتح {0} كأرشيف.

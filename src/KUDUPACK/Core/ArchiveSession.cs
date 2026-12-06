@@ -91,9 +91,24 @@ namespace Kudupack.Core
         /// <summary>True when the archive read is inside the file opened (the TAR inside a .tar.gz).</summary>
         public bool IsNested => !string.Equals(WorkingPath, SourcePath, StringComparison.OrdinalIgnoreCase);
 
-        /// <summary>Adding and deleting files works for single-volume ZIP and 7Z archives.</summary>
+        /// <summary>
+        /// For an archive opened from inside another one: that archive's name (with the ones it's inside, "a.zip › b.zip"),
+        /// otherwise null.
+        /// </summary>
+        public string InsideOf { get; private set; }
+
+        /// <summary>Its name as shown: "a.zip › b.zip" for one inside another.</summary>
+        public string ShownName => InsideOf == null ? DisplayName : InsideOf + " › " + DisplayName;
+
+        /// <summary>The temporary folder holding an archive taken out of another one (removed when it's closed).</summary>
+        private string _takenOutTo;
+
+        /// <summary>
+        /// Adding and deleting files works for single-volume ZIP and 7Z archives (not for one inside another: the change
+        /// would only go into a temporary copy).
+        /// </summary>
         public bool CanModify =>
-            !IsNested && !IsMultiVolume &&
+            !IsNested && !IsMultiVolume && InsideOf == null &&
             (Format == InArchiveFormat.Zip || Format == InArchiveFormat.SevenZip);
 
         /// <summary>True when files are locked and no password has been given yet.</summary>
@@ -114,6 +129,35 @@ namespace Kudupack.Core
             catch
             {
                 session.Dispose();
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Opens an archive kept inside this one (a ZIP in a ZIP) in one step: it's taken out into a temporary folder,
+        /// removed again when the archive is closed. Its own password is asked for when it has one.
+        /// </summary>
+        public ArchiveSession OpenInside(ArchiveNode node, ProgressReporter r)
+        {
+            if (node == null || node.IsFolder) throw new ArgumentException("Only a file can be opened as an archive.");
+            var temp = Paths.NewTempFolder("inside");
+            try
+            {
+                r.Status(Lang.T("Taking {0} out of {1}…", node.Name, DisplayName));
+                var report = ExtractIndexes(temp, new[] { node.Index }, r);
+                r.Token.ThrowIfCancellationRequested();
+                var path = Paths.EntryTarget(temp, node.FullPath);
+                if (path == null || !File.Exists(path)) path = Directory.GetFiles(temp, "*", SearchOption.AllDirectories).FirstOrDefault();
+                if (report.Unsafe.Count > 0 || path == null || !File.Exists(path))
+                    throw new IOException(Lang.T("{0} couldn't be taken out of {1}.", node.Name, DisplayName));
+                var inner = Open(path, r);
+                inner.InsideOf = ShownName;
+                inner._takenOutTo = temp;
+                return inner;
+            }
+            catch
+            {
+                Paths.TryDeleteFolder(temp);
                 throw;
             }
         }
@@ -585,6 +629,8 @@ namespace Kudupack.Core
         {
             if (_tempDir != null) Paths.TryDeleteFolder(_tempDir);
             _tempDir = null;
+            if (_takenOutTo != null) Paths.TryDeleteFolder(_takenOutTo);
+            _takenOutTo = null;
         }
     }
 }

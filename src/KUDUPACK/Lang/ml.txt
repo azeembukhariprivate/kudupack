@@ -300,3 +300,9 @@ Nothing was lost.	ഒന്നും നഷ്ടപ്പെട്ടില്�
 …and {0} more.	…കൂടാതെ {0} എണ്ണം കൂടി.
 Open the repaired ZIP?	ശരിയാക്കിയ ZIP തുറക്കണോ?
 Repair finished	ശരിയാക്കൽ കഴിഞ്ഞു
+Only a file can be opened as an archive.	ഒരു ഫയൽ മാത്രമേ ആർക്കൈവ് ആയി തുറക്കാനാകൂ.
+Taking {0} out of {1}…	{1}-ൽ നിന്ന് {0} പുറത്തെടുക്കുന്നു…
+{0} couldn't be taken out of {1}.	{1}-ൽ നിന്ന് {0} പുറത്തെടുക്കാനായില്ല.
+Back to {0}	{0}-ലേക്ക് തിരികെ
+{0} is inside {1}. Go back to {1}.	{0}, {1}-ന്റെ ഉള്ളിലാണ്. {1}-ലേക്ക് തിരികെ പോകുക.
+{0} couldn't be opened as an archive.	{0} ആർക്കൈവ് ആയി തുറക്കാനായില്ല.

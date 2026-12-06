@@ -214,6 +214,12 @@
                         <Button Style="{StaticResource GhostButton}" Click="CloseArchive_Click" ToolTip="Back to start" AutomationProperties.Name="Back to start" Margin="0,0,4,0">
                             <c:Glyph Data="{StaticResource IconHome}"/>
                         </Button>
+                        <Button x:Name="BackOutButton" Style="{StaticResource GhostButton}" Margin="2,0" Click="BackOut_Click" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
+                                <c:Glyph Data="{StaticResource IconUp}" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="BackOutText"/>
+                            </StackPanel>
+                        </Button>
                         <Button Style="{StaticResource PrimaryButton}" Margin="2,0" Click="ExtractAll_Click"
                                 ToolTip="Extract everything into a new folder next to the archive">
                             <StackPanel Orientation="Horizontal">
