@@ -18,7 +18,8 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
 
 ## How the app is built
 
-- .NET Framework 4.8 WPF app (XAML views in `src/KUDUPACK/Views`, themes in `Themes/`). It builds on Windows.
+- .NET Framework 4.8 WPF app (XAML views in `src/KUDUPACK/Views`, themes in `Themes/`). It builds on Windows (elsewhere
+  with `-p:EnableWindowsTargeting=true`).
 - Archive work is done by the bundled 7-Zip; its licences are in `licenses/` and THIRD-PARTY-NOTICES.txt. Keep those
   up to date when changing the 7-Zip version.
 - It doesn't use kudu-common (it came first), and has no `--self-test`.
@@ -26,7 +27,7 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   before replacing files already there. `tests/KUDUPACK.Tests` checks this with real harmful archives on Windows.
 - Other languages (1.1): `Core/Lang.cs` and `LangCommon.cs` are copies of kudu-common's (change both when one changes);
   `Views/LangUi.cs` is KUDUPACK's own version of kudu-common's LangUi (the choice is kept as `AppLanguage` in the
-  registry; Settings shows it as chips like the theme). Each window is put into the chosen language as it's shown;
+  registry, or next to a portable copy; Settings shows it as chips like the theme). Each window is put into the chosen language as it's shown;
   messages, file-dialog titles and texts built in code call `Lang.T` on whole sentences. The Explorer menu words stay in
   English. Texts are in `src/KUDUPACK/Lang/<code>.txt`, listed and checked with kudu-common's
   `tools/lang.py list|check ../kudupack` (texts only in XAML are added by hand); when adding or changing a text, add it
@@ -49,6 +50,13 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   double-click on a name that looks like an archive (`ArchiveEngine.LooksLikeArchiveName`) calls `OpenInsideAsync`; the
   archives it came from wait in `_outer` with their folder; "Back to …" / Backspace at the top (`BackOut`); extracting
   goes beside the outermost one (`OutsideFolder`); not put in Recent, not repaired or moved to the Recycle Bin.
+
+- Portable mode (1.6): `Core/Portable.cs` is a copy of kudu-common's (change both when one changes). The portable zip
+  carries `KUDUPACK.portable` (put in by the workflow); with it next to the exe, `Settings` keep everything in
+  `Data\settings.txt` (`SettingsStore`) instead of `HKEY_CURRENT_USER\Software\KUDUPACK`. `Portable.Start()` (first
+  in `App.OnStartup`) brings this PC's settings the first time; KUDUPACK keeps no other files (`AppInfo.PortableLeaveOut`
+  is empty). The Explorer menu and file types still go into the registry. `TestPortable`, and on Windows
+  `TestWindowsPortableBringsSettings` (a test key of its own, removed afterwards).
 
 ```
 dotnet run --project tests/KUDUPACK.Tests -c Release

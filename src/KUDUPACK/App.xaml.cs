@@ -18,6 +18,7 @@ namespace Kudupack
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            Portable.Start(); // a portable copy keeps its settings next to itself
             DispatcherUnhandledException += OnUnhandledException;
             // An error behind the window can't be recovered from: say so, instead of just vanishing.
             AppDomain.CurrentDomain.UnhandledException += (s, x) =>

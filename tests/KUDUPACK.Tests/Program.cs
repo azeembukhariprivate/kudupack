@@ -101,6 +101,12 @@ namespace Kudupack.Tests
 
         // ================================================================== helpers
 
+        /// <summary>Portable mode: settings and files next to the app.</summary>
+        private static void TestPortable() => PortableTests.Run();
+
+        /// <summary>Portable mode: a new portable copy brings this PC's settings from the registry.</summary>
+        private static void TestWindowsPortableBringsSettings() => PortableTests.RunWindows();
+
         /// <summary>Fails the test with `what` when the condition is false.</summary>
         private static void Check(bool condition, string what)
         {

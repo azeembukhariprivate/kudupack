@@ -42,7 +42,7 @@ RAR archives can be opened and extracted, but not created.
 **[Download the installer](https://github.com/azeembukhariprivate/kudupack/releases/latest/download/KUDUPACK-setup.exe)** (`KUDUPACK-setup.exe`, always the latest version), or get any of these from the [Releases page](https://github.com/azeembukhariprivate/kudupack/releases/latest):
 
 - `KUDUPACK-x.y.z-setup.exe`: installs for your user account, adds a Start menu entry, and can add the right-click menu.
-- `KUDUPACK-x.y.z-portable.zip`: unzip anywhere and run `KUDUPACK.exe`. Nothing is installed.
+- `KUDUPACK-x.y.z-portable.zip`: unzip anywhere (a USB stick, say) and run `KUDUPACK.exe`. Nothing is installed: it keeps its settings in a `Data` folder next to it, and the first time it brings along the settings KUDUPACK already has on that PC. (Delete `KUDUPACK.portable` to have it use Windows' usual place instead. The right-click menu and opening archives with a double-click, when switched on, still go into Windows.)
 
 Requires Windows 10 or 11. The .NET Framework 4.8 it uses is already part of Windows.
 

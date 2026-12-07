@@ -15,6 +15,11 @@ namespace Kudupack.Core
         public const string RepoOwner = "azeembukhariprivate";
         /// <summary>The app's repository name on GitHub.</summary>
         public const string RepoName = "KUDUPACK";
+        /// <summary>
+        /// What a new portable copy doesn't bring from this PC (Core/Portable.cs). KUDUPACK keeps no files of its own,
+        /// only settings, so there is nothing to leave out.
+        /// </summary>
+        public static readonly string[] PortableLeaveOut = { };
 
         /// <summary>The app's page on GitHub.</summary>
         public static string RepoUrl => $"https://github.com/{RepoOwner}/{RepoName}";

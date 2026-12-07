@@ -1,9 +1,9 @@
-// KUDUPACK's settings, kept in the registry (HKEY_CURRENT_USER\Software\KUDUPACK): the theme, choices, recent archives.
+// KUDUPACK's settings, kept in the registry (HKEY_CURRENT_USER\Software\KUDUPACK), or in Data\settings.txt next to a
+// portable copy (Core/Portable.cs): the theme, choices, recent archives.
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Microsoft.Win32;
 
 namespace Kudupack.Core
 {
@@ -11,7 +11,7 @@ namespace Kudupack.Core
     public enum ThemeMode { System, Light, Dark }
 
     /// <summary>
-    /// Settings are stored under HKEY_CURRENT_USER, so no administrator rights are needed.
+    /// Settings are stored under HKEY_CURRENT_USER (or next to a portable copy), so no administrator rights are needed.
     /// </summary>
     public static class Settings
     {
@@ -23,34 +23,11 @@ namespace Kudupack.Core
         /// <summary>A setting, or `fallback` when it isn't there or can't be read.</summary>
         private static string Get(string name, string fallback)
         {
-            try
-            {
-                using (var key = Registry.CurrentUser.OpenSubKey(KeyPath))
-                {
-                    return key?.GetValue(name) as string ?? fallback;
-                }
-            }
-            catch
-            {
-                return fallback;
-            }
+            return SettingsStore.Get(KeyPath, name) ?? fallback;
         }
 
-        /// <summary>Keeps a setting (quietly does nothing if the registry can't be written).</summary>
-        private static void Set(string name, string value)
-        {
-            try
-            {
-                using (var key = Registry.CurrentUser.CreateSubKey(KeyPath))
-                {
-                    key?.SetValue(name, value ?? string.Empty);
-                }
-            }
-            catch
-            {
-                // Settings are best-effort.
-            }
-        }
+        /// <summary>Keeps a setting (quietly does nothing if it can't be written).</summary>
+        private static void Set(string name, string value) => SettingsStore.Set(KeyPath, name, value);
 
         /// <summary>A yes/no setting.</summary>
         private static bool GetBool(string name, bool fallback) => Get(name, fallback ? "1" : "0") == "1";
