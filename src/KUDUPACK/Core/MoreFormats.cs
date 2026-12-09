@@ -2,7 +2,8 @@
 // .tar.zst), Hyper-V and VMware disks (.vhdx, .vmdk), QEMU disks (.qcow2) and Linux disk images (ext2/3/4). Each is told
 // to the library by 7-Zip's own number for it, and recognised here by the first bytes of the file, as the library's own
 // check doesn't know them either. Some kinds it does know (SquashFS, NTFS, FAT, disk images with partitions, Windows
-// Installer files) are recognised here too, as its check misses them.
+// Installer files, and disc images that hold both ISO 9660 and UDF, which its check takes for TAR) are recognised here
+// too, as its check misses them.
 // lang.py: only Lang.T texts
 using System;
 using System.Collections.Generic;
@@ -71,8 +72,8 @@ namespace Kudupack.Core
                 using (var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 {
                     length = f.Length;
-                    // Disk images are read further: an ISO's own mark is 32 KB in.
-                    head = new byte[(int)Math.Min(length, IsDiskImage(Path.GetExtension(path).ToLowerInvariant()) ? 40960 : 4096)];
+                    // Disk and disc images are read further: an ISO's own marks start 32 KB in.
+                    head = new byte[(int)Math.Min(length, IsDiskImage(Path.GetExtension(path).ToLowerInvariant()) ? DiscMarksEnd : 4096)];
                     var read = 0;
                     while (read < head.Length)
                     {
@@ -91,11 +92,14 @@ namespace Kudupack.Core
             return Detect(head, ext);
         }
 
-        /// <summary>Endings of disk images, whose marks are only trusted with them.</summary>
+        /// <summary>Endings of disk and disc images, whose marks are only trusted with them.</summary>
         private static bool IsDiskImage(string ext) =>
-            ext == ".img" || ext == ".ima" || ext == ".ext2" || ext == ".ext3" || ext == ".ext4";
+            ext == ".img" || ext == ".ima" || ext == ".ext2" || ext == ".ext3" || ext == ".ext4" || ext == ".iso" || ext == ".udf";
 
-        /// <summary>The kind from the first bytes (4 KB, 40 KB for disk images) and the file's ending (".img"), or null.</summary>
+        /// <summary>How far in a disc's marks are looked for: its first 32 sectors of 2 KB.</summary>
+        private const int DiscMarksEnd = 32 * 2048;
+
+        /// <summary>The kind from the first bytes (4 KB, 64 KB for disk images) and the file's ending (".img"), or null.</summary>
         public static InArchiveFormat? Detect(byte[] head, string ext)
         {
             bool At(int offset, params byte[] mark) =>
@@ -115,7 +119,11 @@ namespace Kudupack.Core
 
             // Disk images: only with an ending that says so, as their marks are short.
             if (!IsDiskImage(ext)) return null;
-            if (Text(0x8001, "CD001") || Text(0x8801, "CD001") || Text(0x9001, "CD001")) return null; // an ISO: the library knows
+            // A disc image: UDF when it has it (the newer disc format: long names and files of 4 GB or more, as 7-Zip itself
+            // prefers), else ISO 9660 (with Joliet's names).
+            for (var sector = 16; sector < 32; sector++)
+                if (Text(sector * 2048 + 1, "NSR02") || Text(sector * 2048 + 1, "NSR03")) return InArchiveFormat.Udf;
+            if (Text(0x8001, "CD001") || Text(0x8801, "CD001") || Text(0x9001, "CD001")) return InArchiveFormat.Iso;
             if (At(1080, 0x53, 0xEF)) return Ext;
             if (Text(3, "NTFS    ")) return InArchiveFormat.Ntfs;
             var bootMark = At(510, 0x55, 0xAA);

@@ -114,7 +114,7 @@ namespace Kudupack.Tests
             Equal((SevenZip.InArchiveFormat?)SevenZip.InArchiveFormat.Ntfs, MoreFormats.Detect(Head(4096, (3, A("NTFS    ")), (510, new byte[] { 0x55, 0xAA })), ".img"), "NTFS");
             Equal((SevenZip.InArchiveFormat?)SevenZip.InArchiveFormat.Fat, MoreFormats.Detect(Head(4096, (54, A("FAT16   ")), (510, new byte[] { 0x55, 0xAA })), ".img"), "FAT");
             Equal((SevenZip.InArchiveFormat?)SevenZip.InArchiveFormat.Mbr, MoreFormats.Detect(Head(4096, (510, new byte[] { 0x55, 0xAA })), ".img"), "a whole disk");
-            Check(MoreFormats.Detect(Head(40960, (510, new byte[] { 0x55, 0xAA }), (0x8001, A("CD001"))), ".img") == null, "an ISO named .img is left to the library");
+            Check(MoreFormats.Detect(Head(40960, (510, new byte[] { 0x55, 0xAA }), (0x8001, A("CD001"))), ".img") == SevenZip.InArchiveFormat.Iso, "an ISO named .img is an ISO");
             Check(MoreFormats.Detect(Head(64, (0, A("PK\x03\x04"))), ".zip") == null, "a ZIP is the library's");
             Check(MoreFormats.Detect(new byte[0], ".img") == null, "an empty file");
 

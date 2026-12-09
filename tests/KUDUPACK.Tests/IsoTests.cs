@@ -29,6 +29,18 @@ namespace Kudupack.Tests
             Check(IsoMaker.NeedsUdfOnly(new Dictionary<string, string> { ["1\\2\\3\\4\\5\\6\\7\\8\\x.txt"] = "small" }, Size), "8 folders deep");
             Check(IsoMaker.NeedsUdfOnly(new Dictionary<string, string> { [new string('n', 65) + ".txt"] = "small" }, Size), "a very long name");
             Equal<CreateFormat?>(CreateFormat.Iso, Commands.FormatOf("C:\\x\\Backup.ISO"), "the .iso ending");
+
+            // Disc images are recognised by their own marks: UDF first when there's one, else ISO 9660.
+            byte[] Disc(params (int Sector, string Mark)[] marks)
+            {
+                var head = new byte[32 * 2048];
+                foreach (var (sector, mark) in marks) Encoding.ASCII.GetBytes(mark).CopyTo(head, sector * 2048 + 1);
+                return head;
+            }
+            Equal<SevenZip.InArchiveFormat?>(SevenZip.InArchiveFormat.Iso, MoreFormats.Detect(Disc((16, "CD001"), (17, "CD001")), ".iso"), "ISO 9660 and Joliet");
+            Equal<SevenZip.InArchiveFormat?>(SevenZip.InArchiveFormat.Udf, MoreFormats.Detect(Disc((16, "CD001"), (19, "BEA01"), (20, "NSR02"), (21, "TEA01")), ".iso"), "all three: UDF");
+            Equal<SevenZip.InArchiveFormat?>(SevenZip.InArchiveFormat.Udf, MoreFormats.Detect(Disc((16, "BEA01"), (17, "NSR03"), (18, "TEA01")), ".iso"), "UDF only");
+            Equal<SevenZip.InArchiveFormat?>(null, MoreFormats.Detect(Disc((16, "CD001")), ".zip"), "only trusted with a disc's ending");
             Equal(".iso", ArchiveCreator.Extension(CreateFormat.Iso), "its ending");
             Check(!ArchiveCreator.SupportsLevel(CreateFormat.Iso) && !ArchiveCreator.SupportsPassword(CreateFormat.Iso) &&
                   !ArchiveCreator.SupportsVolumes(CreateFormat.Iso), "no level, password or parts");

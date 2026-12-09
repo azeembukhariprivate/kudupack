@@ -79,7 +79,8 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   `OutsidePath` is the locked file) or offers to save a single file. `CompressWindow`: "Lock it for sharing" makes the
   archive in a temporary folder, then locks it into place. Explorer: "Open with" for the locked kinds, the default only
   when no other program has the kind (never .asc). `Core/MoreFormats.cs`: kinds 7-Zip reads that SevenZipSharp doesn't name
-  (zstd, VHDX, VMDK, QCOW, ext), added by 7-Zip's own numbers and found by their first bytes. `tools/get-helpers.ps1`
+  (zstd, VHDX, VMDK, QCOW, ext), added by 7-Zip's own numbers and found by their first bytes; disc images (.iso, .img,
+  .udf) are named UDF when they have it, else ISO, as the library takes images with both for TAR. `tools/get-helpers.ps1`
   fetches GnuPG and age (pinned SHA-256) into `helpers\` (not in git), and with `-SourceTo` GnuPG's source, which the
   workflow publishes beside each release (GPL). `LockedTests.cs` runs real gpg and age.
 

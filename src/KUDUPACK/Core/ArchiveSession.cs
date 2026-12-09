@@ -639,6 +639,7 @@ namespace Kudupack.Core
                 case InArchiveFormat.BZip2: return "BZ2";
                 case InArchiveFormat.XZ: return "XZ";
                 case InArchiveFormat.Iso: return "ISO";
+                case InArchiveFormat.Udf: return "UDF";
                 case InArchiveFormat.Cab: return "CAB";
                 default: return MoreFormats.Label(f) ?? f.ToString().ToUpperInvariant();
             }
