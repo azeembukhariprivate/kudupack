@@ -95,6 +95,34 @@ jobs:
           Write-Host "The command line works: $out"
           exit 0
 
+      - name: Take a picture of the window (kept as a download, for the README and the KUDU home page)
+        shell: pwsh
+        run: |
+          # A made-up trip's photos and papers, packed by KUDUPACK itself, then opened in its window.
+          Add-Type -AssemblyName System.Drawing
+          $d = "$env:RUNNER_TEMP/sample"
+          New-Item -ItemType Directory -Force "$d/Photos", "$d/Tickets" | Out-Null
+          $colours = 'SeaGreen', 'SteelBlue', 'Goldenrod', 'IndianRed', 'MediumPurple', 'Teal'
+          for ($i = 1; $i -le 6; $i++) {
+            $bmp = New-Object System.Drawing.Bitmap (1200 + 40 * $i), 900
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.Clear([System.Drawing.Color]::FromName($colours[$i - 1])); $g.Dispose()
+            $bmp.Save("$d/Photos/Backwaters $i.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg); $bmp.Dispose()
+          }
+          Set-Content "$d/Tickets/Train to Kochi.txt" ("Coach B2, seat 34`r`n" * 40)
+          Set-Content "$d/Tickets/Houseboat booking.txt" ("Two nights on the backwaters`r`n" * 60)
+          Set-Content "$d/Plan.txt" ("Day 1: Kochi. Day 2: Alleppey. Day 3: Munnar.`r`n" * 30)
+          Set-Content "$d/Packing list.txt" ("Sun cream, umbrella, charger`r`n" * 20)
+          $zip = "$env:RUNNER_TEMP\Trip to Kerala.zip"
+          & out/KUDUPACK/KUDUPACK.com --create $zip "$d/Photos" "$d/Tickets" "$d/Plan.txt" "$d/Packing list.txt"
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::the sample archive wasn't made (exit code $LASTEXITCODE)"; exit 1 }
+          ./tools/screenshot.ps1 -Exe out/KUDUPACK/KUDUPACK.exe -Arguments "`"$zip`"" -Title 'KUDUPACK' -Out screenshots/kudupack.png -Width 1008 -Height 681
+
+      - name: Keep the picture as a download
+        uses: actions/upload-artifact@v6
+        with:
+          name: KUDUPACK-screenshots-${{ steps.ver.outputs.version }}
+          path: screenshots/*
+
       - name: Show build output
         shell: pwsh
         run: Get-ChildItem -Recurse out/KUDUPACK | Select-Object FullName, Length | Format-Table -AutoSize
