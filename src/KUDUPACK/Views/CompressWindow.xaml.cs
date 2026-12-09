@@ -1,5 +1,5 @@
-// The "Create archive" window: what goes in, the kind of archive, how tightly it's packed, a password, locking it for
-// sharing (OpenPGP or age) and where it's saved.
+// The "Create archive" window: what goes in, the kind of archive (or an ISO disc image and its name), how tightly it's
+// packed, a password, locking it for sharing (OpenPGP or age) and where it's saved.
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -76,6 +76,10 @@ namespace Kudupack.Views
         private bool _nameEdited;
         /// <summary>True while the app itself sets the name (so it isn't taken as typed).</summary>
         private bool _settingName;
+        /// <summary>True once the person typed a disc name, so it no longer follows the archive name.</summary>
+        private bool _discNameEdited;
+        /// <summary>True while the app itself sets the disc name.</summary>
+        private bool _settingDiscName;
 
         /// <summary>Opens the window with the files and folders to put in the archive.</summary>
         public CompressWindow(IEnumerable<string> inputs)
@@ -102,7 +106,12 @@ namespace Kudupack.Views
 
             FolderBox.Text = DefaultFolder();
             SuggestName();
-            NameBox.TextChanged += (s, e) => { if (!_settingName) _nameEdited = true; };
+            NameBox.TextChanged += (s, e) =>
+            {
+                if (!_settingName) _nameEdited = true;
+                SuggestDiscName();
+            };
+            SuggestDiscName();
 
             Loaded += (s, e) =>
             {
@@ -120,6 +129,7 @@ namespace Kudupack.Views
                 if (FormatTgz.IsChecked == true) return CreateFormat.TarGz;
                 if (FormatTbz.IsChecked == true) return CreateFormat.TarBz2;
                 if (FormatTxz.IsChecked == true) return CreateFormat.TarXz;
+                if (FormatIso.IsChecked == true) return CreateFormat.Iso;
                 return CreateFormat.Zip;
             }
         }
@@ -134,6 +144,7 @@ namespace Kudupack.Views
                 case CreateFormat.TarGz: FormatTgz.IsChecked = true; break;
                 case CreateFormat.TarBz2: FormatTbz.IsChecked = true; break;
                 case CreateFormat.TarXz: FormatTxz.IsChecked = true; break;
+                case CreateFormat.Iso: FormatIso.IsChecked = true; break;
                 default: FormatZip.IsChecked = true; break;
             }
             UpdateFormatOptions();
@@ -166,6 +177,10 @@ namespace Kudupack.Views
             // A locked archive is locked as a whole, so it needs no password of its own, and isn't split into parts.
             PasswordPanel.Visibility = !locked && ArchiveCreator.SupportsPassword(format) ? Visibility.Visible : Visibility.Collapsed;
             NoPasswordText.Visibility = !locked && !ArchiveCreator.SupportsPassword(format) ? Visibility.Visible : Visibility.Collapsed;
+            NoPasswordText.Text = format == CreateFormat.Iso
+                ? Lang.T("Disc images don't have passwords. To keep one private, lock it for sharing.")
+                : Lang.T("TAR formats don't support passwords.");
+            DiscNamePanel.Visibility = format == CreateFormat.Iso ? Visibility.Visible : Visibility.Collapsed;
             EncryptNames.Visibility = format == CreateFormat.SevenZip ? Visibility.Visible : Visibility.Collapsed;
             SplitPanel.Visibility = !locked && ArchiveCreator.SupportsVolumes(format) ? Visibility.Visible : Visibility.Collapsed;
 
@@ -274,6 +289,37 @@ namespace Kudupack.Views
             if (!IsLoaded) return;
             if (AgeAlsoMe.IsChecked == true && !File.Exists(Settings.AgeKeyFile) && !ChooseAgeKey()) AgeAlsoMe.IsChecked = false;
             UpdateFormatOptions();
+        }
+
+        /// <summary>Fills the disc name from the archive name, until the person types one.</summary>
+        private void SuggestDiscName()
+        {
+            if (_discNameEdited || DiscNameBox == null) return;
+            _settingDiscName = true;
+            DiscNameBox.Text = IsoMaker.DiscName(NameBox.Text);
+            _settingDiscName = false;
+        }
+
+        /// <summary>A disc name typed: it stays (emptied, it follows the archive name again).</summary>
+        private void DiscNameBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (_settingDiscName) return;
+            _discNameEdited = DiscNameBox.Text.Trim().Length > 0;
+        }
+
+        /// <summary>Shows the disc name as it will be on the disc (characters discs don't allow become "_").</summary>
+        private void DiscNameBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (!_discNameEdited)
+            {
+                SuggestDiscName();
+                return;
+            }
+            var fitted = IsoMaker.DiscName(DiscNameBox.Text);
+            if (fitted == DiscNameBox.Text) return;
+            _settingDiscName = true;
+            DiscNameBox.Text = fitted;
+            _settingDiscName = false;
         }
 
         /// <summary>Shows the name of the packing level chosen.</summary>
@@ -554,7 +600,8 @@ namespace Kudupack.Views
                 Level = (int)Math.Round(LevelSlider.Value),
                 Password = temp == null ? password : string.Empty,
                 EncryptNames = format == CreateFormat.SevenZip && EncryptNames.IsChecked == true,
-                VolumeSize = volumeSize
+                VolumeSize = volumeSize,
+                DiscName = IsoMaker.DiscName(_discNameEdited ? DiscNameBox.Text : name)
             };
             options.Inputs.AddRange(_inputs.Select(i => i.Path));
 
@@ -575,7 +622,7 @@ namespace Kudupack.Views
                         ? Lang.T("Locking… Type the password in GnuPG's window.")
                         : Lang.T("Locking…"));
                     if (lockKind == LockKind.OpenPgp)
-                        Gpg.Encrypt(options.OutputPath, output, fingerprints, alreadyPacked: format != CreateFormat.Tar, r.Token);
+                        Gpg.Encrypt(options.OutputPath, output, fingerprints, alreadyPacked: format != CreateFormat.Tar && format != CreateFormat.Iso, r.Token);
                     else
                         AgeTool.Encrypt(options.OutputPath, output, agePassword, ageRecipients, ageMyKey, r.Token);
                 });
@@ -591,6 +638,9 @@ namespace Kudupack.Views
                 return;
             }
             if (!result.Ok) return;
+
+            if (options.UdfOnly)
+                Dialogs.Info(this, Lang.T("A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not."));
 
             var created = File.Exists(output) ? output : output + ".001";
             Operations.ShowInFolder(created);

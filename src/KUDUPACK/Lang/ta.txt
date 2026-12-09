@@ -382,3 +382,16 @@ People's public keys, one on each line (age1… or ssh-ed25519 …)	நபர்
 Also for my own key, so I can open it too	என் சொந்தச் சாவிக்கும், நானும் திறக்க முடியும்படி
 Choose…	தேர்ந்தெடு…
 Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	கடவுச்சொல்லை இரண்டு முறை தட்டச்சு செய்யுங்கள். இதைத் திறப்பவருக்கு அது தேவை, கூடவே KUDUPACK அல்லது age-உம்.
+ISO	ISO
+Disc image	வட்டுப் படம்
+Disc name	வட்டின் பெயர்
+Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _.	வட்டுப் படத்தைத் திறக்கும்போது காட்டப்படும். A முதல் Z வரையிலான எழுத்துகளும் எண்களும் சேர்ந்து 15 வரை; மற்ற குறிகள் _ ஆகும்.
+A data disc image, opened by Windows, Mac and Linux. It can't start a PC.	Windows, Mac, Linux திறக்கும் தரவு வட்டுப் படம். இதைக் கொண்டு கணினியைத் தொடங்க முடியாது.
+Windows couldn't make the disc image: {0}	Windows-ஆல் வட்டுப் படத்தை உருவாக்க முடியவில்லை: {0}
+Windows' disc image maker isn't on this PC, so ISO files can't be made here.	Windows-இன் வட்டுப் படம் உருவாக்கும் பகுதி இந்தக் கணினியில் இல்லை, அதனால் இங்கு ISO கோப்புகளை உருவாக்க முடியாது.
+Making the disc image…	வட்டுப் படம் உருவாக்கப்படுகிறது…
+it's too big.	அது மிகப் பெரியது.
+there are too many folders.	கோப்புறைகள் மிக அதிகம்.
+a name inside can't go on a disc.	உள்ளே உள்ள ஒரு பெயர் வட்டில் இருக்க முடியாது.
+Disc images don't have passwords. To keep one private, lock it for sharing.	வட்டுப் படங்களுக்குக் கடவுச்சொல் இல்லை. அதைத் தனிப்பட்டதாக வைக்க, பகிர்வதற்காகப் பூட்டுங்கள்.
+A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not.	இதில் ஒரு கோப்பு 4 GB அல்லது அதைவிடப் பெரியது, அல்லது பெயர்களோ கோப்புறைகளோ பழைய வட்டுகள் அனுமதிப்பதைவிட ஆழமாகச் செல்கின்றன, அதனால் வட்டுப் படம் புதிய வட்டு முறையில் (UDF) மட்டும் உருவாக்கப்பட்டது. Windows 10, 11, Mac, Linux, மெய்நிகர் இயந்திரங்கள் இதைத் திறக்கும்; மிகப் பழைய கணினிகள், சில தொலைக்காட்சிகள், கார் ஸ்டீரியோக்கள் திறக்காமல் போகலாம்.

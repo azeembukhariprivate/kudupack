@@ -382,3 +382,16 @@ People's public keys, one on each line (age1… or ssh-ed25519 …)	Clés publiq
 Also for my own key, so I can open it too	Aussi pour ma propre clé, pour que je puisse l'ouvrir aussi
 Choose…	Choisir…
 Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	Tapez le mot de passe deux fois. Celui qui l'ouvre en aura besoin, ainsi que de KUDUPACK ou age.
+ISO	ISO
+Disc image	Image disque
+Disc name	Nom du disque
+Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _.	Affiché à l'ouverture de l'image disque. Jusqu'à 15 lettres (de A à Z) et chiffres ; les autres caractères deviennent _.
+A data disc image, opened by Windows, Mac and Linux. It can't start a PC.	Une image disque de données, ouverte par Windows, Mac et Linux. Elle ne peut pas démarrer un PC.
+Windows couldn't make the disc image: {0}	Windows n'a pas pu créer l'image disque : {0}
+Windows' disc image maker isn't on this PC, so ISO files can't be made here.	L'outil de Windows qui crée les images disque n'est pas sur ce PC : impossible de créer des fichiers ISO ici.
+Making the disc image…	Création de l'image disque…
+it's too big.	elle est trop grande.
+there are too many folders.	il y a trop de dossiers.
+a name inside can't go on a disc.	un nom à l'intérieur ne peut pas aller sur un disque.
+Disc images don't have passwords. To keep one private, lock it for sharing.	Les images disque n'ont pas de mot de passe. Pour en garder une privée, verrouillez-la pour la partager.
+A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not.	Un fichier fait 4 Go ou plus, ou des noms ou dossiers vont plus loin que ne le permettent les anciens disques : l'image disque a donc été créée uniquement dans le format de disque plus récent (UDF). Windows 10 et 11, Mac, Linux et les machines virtuelles l'ouvrent ; les systèmes très anciens, certains téléviseurs et autoradios peut-être pas.

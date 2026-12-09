@@ -382,3 +382,16 @@ People's public keys, one on each line (age1… or ssh-ed25519 …)	المفات
 Also for my own key, so I can open it too	لمفتاحي أيضًا، حتى أستطيع فتحه أنا أيضًا
 Choose…	اختيار…
 Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	اكتب كلمة المرور مرتين. يحتاجها من يفتحه، ويحتاج أيضًا KUDUPACK أو age.
+ISO	ISO
+Disc image	صورة قرص
+Disc name	اسم القرص
+Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _.	يظهر عند فتح صورة القرص. حتى 15 حرفًا (من A إلى Z) ورقمًا؛ وتصبح الرموز الأخرى _.
+A data disc image, opened by Windows, Mac and Linux. It can't start a PC.	صورة قرص بيانات تفتحها أنظمة Windows وMac وLinux. لا يمكنها تشغيل كمبيوتر.
+Windows couldn't make the disc image: {0}	تعذّر على Windows إنشاء صورة القرص: {0}
+Windows' disc image maker isn't on this PC, so ISO files can't be made here.	أداة Windows لإنشاء صور الأقراص غير موجودة على هذا الكمبيوتر، لذا لا يمكن إنشاء ملفات ISO هنا.
+Making the disc image…	جارٍ إنشاء صورة القرص…
+it's too big.	إنها كبيرة جدًا.
+there are too many folders.	عدد المجلدات كبير جدًا.
+a name inside can't go on a disc.	أحد الأسماء بداخلها لا يمكن وضعه على قرص.
+Disc images don't have passwords. To keep one private, lock it for sharing.	صور الأقراص لا تحتوي على كلمات مرور. لإبقاء إحداها خاصة، اقفلها للمشاركة.
+A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not.	يوجد ملف حجمه 4 غيغابايت أو أكثر، أو أسماء أو مجلدات أعمق مما تسمح به الأقراص القديمة، لذا أُنشئت صورة القرص بتنسيق الأقراص الأحدث (UDF) فقط. تفتحها أنظمة Windows 10 و11 وMac وLinux والأجهزة الافتراضية؛ وقد لا تفتحها الأنظمة القديمة جدًا وبعض أجهزة التلفاز ومشغلات السيارات.

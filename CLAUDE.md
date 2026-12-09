@@ -1,6 +1,6 @@
 # KUDUPACK
 
-A lightweight archive tool for Windows: open, extract and create ZIP, 7Z, RAR, TAR.GZ and more.
+A lightweight archive tool for Windows: open, extract and create ZIP, 7Z, RAR, TAR.GZ and more, and make ISO disc images.
 Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
 
 ## Working with Azeem (the owner)
@@ -82,6 +82,14 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   (zstd, VHDX, VMDK, QCOW, ext), added by 7-Zip's own numbers and found by their first bytes. `tools/get-helpers.ps1`
   fetches GnuPG and age (pinned SHA-256) into `helpers\` (not in git), and with `-SourceTo` GnuPG's source, which the
   workflow publishes beside each release (GPL). `LockedTests.cs` runs real gpg and age.
+
+- ISO disc images (1.9): `Core/IsoMaker.cs` (Windows' own IMAPI2 through late-bound calls, so nothing extra is shipped;
+  ISO 9660 + Joliet + UDF, data only, never bootable; `NeedsUdfOnly`: a file over 4 GB, folders deeper than 7 or a name
+  over 64 characters, and any refusal from Windows' maker, make it again in UDF only (`CreateOptions.UdfOnly`, told to
+  the person); `DiscName`: A-Z a-z 0-9 _ . only, 15 at most; written as "name.iso.unfinished" first). `CreateFormat.Iso`
+  in `ArchiveCreator` (no level, password or parts; "Lock it for sharing" still works). `CompressWindow`: the ISO chip and
+  the "Disc name" box, filled from the archive name until typed. `--create x.iso [--disc-name]`. `IsoTests.cs`; the
+  workflow also mounts one made by the app and reads its name and a file.
 
 ```
 ./tools/get-helpers.ps1        (GnuPG and age into helpers\, once; needs 7-Zip)

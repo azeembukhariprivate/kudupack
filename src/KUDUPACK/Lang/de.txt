@@ -382,3 +382,16 @@ People's public keys, one on each line (age1… or ssh-ed25519 …)	Öffentliche
 Also for my own key, so I can open it too	Auch für meinen eigenen Schlüssel, damit ich es auch öffnen kann
 Choose…	Wählen…
 Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	Geben Sie das Kennwort zweimal ein. Wer es öffnet, braucht es, und dazu KUDUPACK oder age.
+ISO	ISO
+Disc image	Datenträgerabbild
+Disc name	Name des Datenträgers
+Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _.	Wird beim Öffnen des Abbilds angezeigt. Bis zu 15 Buchstaben (A bis Z) und Ziffern; andere Zeichen werden zu _.
+A data disc image, opened by Windows, Mac and Linux. It can't start a PC.	Ein Datenträgerabbild mit Daten, das Windows, Mac und Linux öffnen. Es kann keinen PC starten.
+Windows couldn't make the disc image: {0}	Windows konnte das Datenträgerabbild nicht erstellen: {0}
+Windows' disc image maker isn't on this PC, so ISO files can't be made here.	Die Abbild-Funktion von Windows fehlt auf diesem PC, daher können hier keine ISO-Dateien erstellt werden.
+Making the disc image…	Datenträgerabbild wird erstellt…
+it's too big.	es ist zu groß.
+there are too many folders.	es sind zu viele Ordner.
+a name inside can't go on a disc.	ein Name darin kann nicht auf einen Datenträger.
+Disc images don't have passwords. To keep one private, lock it for sharing.	Datenträgerabbilder haben keine Kennwörter. Um eines privat zu halten, sperren Sie es zum Teilen.
+A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not.	Eine Datei darin ist 4 GB oder größer, oder Namen oder Ordner reichen tiefer, als ältere Datenträger erlauben, daher wurde das Abbild nur im neueren Datenträgerformat (UDF) erstellt. Windows 10 und 11, Mac, Linux und virtuelle Maschinen öffnen es; sehr alte Systeme, manche Fernseher und Autoradios vielleicht nicht.

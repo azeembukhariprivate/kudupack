@@ -382,3 +382,16 @@ People's public keys, one on each line (age1… or ssh-ed25519 …)	लोगो
 Also for my own key, so I can open it too	मेरी अपनी की के लिए भी, ताकि मैं भी इसे खोल सकूँ
 Choose…	चुनें…
 Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	पासवर्ड दो बार टाइप करें। इसे खोलने वाले को यह पासवर्ड चाहिए, और KUDUPACK या age भी।
+ISO	ISO
+Disc image	डिस्क इमेज
+Disc name	डिस्क का नाम
+Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _.	डिस्क इमेज खोलने पर दिखता है। ज़्यादा से ज़्यादा 15 अक्षर (A से Z) और अंक; बाकी चिह्न _ बन जाते हैं।
+A data disc image, opened by Windows, Mac and Linux. It can't start a PC.	डेटा वाली डिस्क इमेज, जिसे Windows, Mac और Linux खोलते हैं। इससे पीसी स्टार्ट नहीं हो सकता।
+Windows couldn't make the disc image: {0}	Windows डिस्क इमेज नहीं बना सका: {0}
+Windows' disc image maker isn't on this PC, so ISO files can't be made here.	इस पीसी पर Windows का डिस्क इमेज बनाने वाला हिस्सा नहीं है, इसलिए यहाँ ISO फ़ाइलें नहीं बन सकतीं।
+Making the disc image…	डिस्क इमेज बन रही है…
+it's too big.	यह बहुत बड़ी है।
+there are too many folders.	फ़ोल्डर बहुत ज़्यादा हैं।
+a name inside can't go on a disc.	अंदर का एक नाम डिस्क पर नहीं जा सकता।
+Disc images don't have passwords. To keep one private, lock it for sharing.	डिस्क इमेज में पासवर्ड नहीं होता। इसे निजी रखने के लिए, शेयर करने के लिए लॉक करें।
+A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not.	इसमें एक फ़ाइल 4 GB या उससे बड़ी है, या नाम या फ़ोल्डर पुरानी डिस्कों की सीमा से ज़्यादा गहरे हैं, इसलिए डिस्क इमेज सिर्फ़ नए डिस्क फ़ॉर्मैट (UDF) में बनी। Windows 10 और 11, Mac, Linux और वर्चुअल मशीनें इसे खोलती हैं; बहुत पुराने सिस्टम, कुछ टीवी और कार स्टीरियो शायद न खोलें।

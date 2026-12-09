@@ -1,5 +1,5 @@
 // Making new archives (ZIP, 7Z, TAR and the compressed TARs) from files and folders, with a level, a password and parts
-// of a set size.
+// of a set size; and ISO disc images (IsoMaker.cs).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +9,7 @@ using SevenZip;
 namespace Kudupack.Core
 {
     /// <summary>The kinds of archive KUDUPACK can make.</summary>
-    public enum CreateFormat { Zip, SevenZip, Tar, TarGz, TarBz2, TarXz }
+    public enum CreateFormat { Zip, SevenZip, Tar, TarGz, TarBz2, TarXz, Iso }
 
     public sealed class CreateOptions
     {
@@ -30,6 +30,11 @@ namespace Kudupack.Core
 
         /// <summary>Split size in bytes, or 0 for a single file.</summary>
         public long VolumeSize { get; set; }
+
+        /// <summary>ISO only: the disc's name (made to fit by IsoMaker.DiscName).</summary>
+        public string DiscName { get; set; }
+        /// <summary>ISO only, set when made: true when the image has UDF only (too big or too deep for older readers).</summary>
+        public bool UdfOnly { get; set; }
     }
 
     public static class ArchiveCreator
@@ -44,6 +49,7 @@ namespace Kudupack.Core
                 case CreateFormat.TarGz: return ".tar.gz";
                 case CreateFormat.TarBz2: return ".tar.bz2";
                 case CreateFormat.TarXz: return ".tar.xz";
+                case CreateFormat.Iso: return ".iso";
                 default: return ".zip";
             }
         }
@@ -55,7 +61,7 @@ namespace Kudupack.Core
         /// <summary>
         /// True for the kinds that can be packed more or less tightly (a plain TAR isn't packed at all).
         /// </summary>
-        public static bool SupportsLevel(CreateFormat f) => f != CreateFormat.Tar;
+        public static bool SupportsLevel(CreateFormat f) => f != CreateFormat.Tar && f != CreateFormat.Iso;
 
         /// <summary>The packing level chosen (0 to 4) as 7-Zip's own levels.</summary>
         private static CompressionLevel ToLevel(int level)
@@ -106,6 +112,10 @@ namespace Kudupack.Core
                         c.CompressFileDictionary(map, o.OutputPath, password);
                         break;
                     }
+
+                    case CreateFormat.Iso:
+                        o.UdfOnly = IsoMaker.Make(map, o.OutputPath, o.DiscName ?? Path.GetFileNameWithoutExtension(o.OutputPath), r);
+                        break;
 
                     case CreateFormat.Tar:
                     {

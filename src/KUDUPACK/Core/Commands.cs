@@ -33,8 +33,10 @@ namespace Kudupack.Core
   --test <archive>...                  checks every file can be unpacked and is whole
   --create <new archive> <files or folders>...
                                        packs them; the kind comes from the ending: .zip, .7z,
-                                       .tar, .tar.gz, .tar.bz2, .tar.xz (never replaces a file)
+                                       .tar, .tar.gz, .tar.bz2, .tar.xz, or .iso for a disc
+                                       image (never replaces a file)
         [--level 0-4]                  0 just stores, 2 the usual, 4 the tightest
+        [--disc-name <name>]           .iso only: the disc's name (else from the file name)
   --find <name or pattern> --in <folder> [--subfolders] [--csv]
                                        which archives in the folder hold files with that name
                                        (a part of it, or * and ?; several apart with ;)
@@ -194,8 +196,10 @@ archive couldn't be read; --repair 1 when some files were lost.";
             if (LockedFiles.IsLocked(output))
                 throw new ScriptUsageException("Locked archives (.gpg, .age) are made in the window: passwords and keys aren't taken on a command line.");
             var format = FormatOf(output) ?? throw new ScriptUsageException(
-                "The new archive's name must end in .zip, .7z, .tar, .tar.gz, .tar.bz2 or .tar.xz.");
+                "The new archive's name must end in .zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz or .iso.");
             var level = a.Number("level", 2, 0, 4);
+            var discName = a.Value("disc-name");
+            if (discName != null && format != CreateFormat.Iso) throw new ScriptUsageException("--disc-name is only for .iso disc images.");
             a.NothingElse();
             var inputs = plain.Skip(1).Select(p => Path.GetFullPath(p)).ToList();
             foreach (var i in inputs)
@@ -206,11 +210,14 @@ archive couldn't be read; --repair 1 when some files were lost.";
                 if (string.Equals(i, output, StringComparison.OrdinalIgnoreCase) || (Directory.Exists(i) && Paths.IsInside(output, i)))
                     throw new InvalidOperationException("The new archive can't go inside what's being packed: " + i);
 
-            var options = new CreateOptions { OutputPath = output, Format = format, Level = level };
+            var options = new CreateOptions { OutputPath = output, Format = format, Level = level, DiscName = discName };
             options.Inputs.AddRange(inputs);
             ArchiveCreator.Create(options, Reporter(null));
             var size = new FileInfo(output).Length;
             ScriptOutput.Line($"Made {output} ({Paths.FormatSize(size)}).");
+            if (format == CreateFormat.Iso)
+                ScriptOutput.Line($"Disc name: {IsoMaker.DiscName(discName ?? Path.GetFileNameWithoutExtension(output))}" +
+                    (options.UdfOnly ? " (UDF only: a file is 4 GB or bigger, or names or folders go too deep, so very old systems may not read it)" : ""));
             return ScriptExit.Done;
         }
 
@@ -269,6 +276,7 @@ archive couldn't be read; --repair 1 when some files were lost.";
             if (n.EndsWith(".tar")) return CreateFormat.Tar;
             if (n.EndsWith(".7z")) return CreateFormat.SevenZip;
             if (n.EndsWith(".zip")) return CreateFormat.Zip;
+            if (n.EndsWith(".iso")) return CreateFormat.Iso;
             return null;
         }
 

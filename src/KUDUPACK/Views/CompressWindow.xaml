@@ -63,8 +63,20 @@
                     <RadioButton x:Name="FormatTxz" GroupName="Format" Style="{StaticResource ChipRadio}" Checked="Format_Checked">
                         <StackPanel><TextBlock Text="TAR.XZ" FontFamily="Consolas" FontWeight="SemiBold"/><TextBlock Text="Smallest for Linux" Style="{StaticResource Subtle}" FontSize="11"/></StackPanel>
                     </RadioButton>
+                    <RadioButton x:Name="FormatIso" GroupName="Format" Style="{StaticResource ChipRadio}" Checked="Format_Checked">
+                        <StackPanel><TextBlock Text="ISO" FontFamily="Consolas" FontWeight="SemiBold"/><TextBlock Text="Disc image" Style="{StaticResource Subtle}" FontSize="11"/></StackPanel>
+                    </RadioButton>
                 </UniformGrid>
                 <TextBlock Text="RAR archives can be opened and extracted, but not created." Style="{StaticResource Subtle}"/>
+
+                <!-- Disc name (ISO only, 1.9): filled in from the archive name until the person changes it -->
+                <StackPanel x:Name="DiscNamePanel" Margin="0,18,0,0" Visibility="Collapsed">
+                    <TextBlock Text="Disc name" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="DiscNameBox" MaxLength="15" FontFamily="Consolas" AutomationProperties.Name="Disc name"
+                             TextChanged="DiscNameBox_TextChanged" LostFocus="DiscNameBox_LostFocus"/>
+                    <TextBlock Text="Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _." Style="{StaticResource Subtle}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                    <TextBlock Text="A data disc image, opened by Windows, Mac and Linux. It can't start a PC." Style="{StaticResource Subtle}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
 
                 <!-- Level -->
                 <StackPanel x:Name="LevelPanel" Margin="0,18,0,0">

@@ -20,6 +20,7 @@
 - **Look inside more kinds of file**: Windows installers (`.msi`, `.msix`, `.appx`), Windows setup images (`.esd`, `.swm`), virtual machine disks (`.vhdx`, `.vmdk`, `.qcow2`), disk images (`.img`), Mac packages (`.pkg`, `.xar`), NuGet packages, Windows help files (`.chm`), SquashFS and `.zipx`.
 - **Locked files (OpenPGP and age)**: open `.gpg`, `.pgp`, `.asc` and `.age` files. KUDUPACK unlocks them into a temporary folder that is emptied when you close them. A locked archive then opens like any other; a locked single file can be saved. OpenPGP passwords are typed only in GnuPG's own window, and when a file is signed, KUDUPACK says whether the signature matches. When making an archive, *Lock it for sharing* locks it for the people you choose (from your GnuPG keys, or age public keys you paste) or with a password. KUDUPACK uses GnuPG when it's already on your PC (Gpg4win, Kleopatra), with the same keys, and brings its own copy of GnuPG and age otherwise.
 - **Create** ZIP, 7Z, TAR, TAR.GZ, TAR.BZ2 and TAR.XZ archives, with five compression levels.
+- **Make ISO disc images** from files and folders, with a disc name of your choice, made by Windows' own disc image maker. They open in Windows, Mac and Linux, mount as a drive with a double-click, and work in virtual machines and for burning to a disc (data discs only; they can't start a PC). A file of 4 GB or bigger goes in too: the image is then made in the newer disc format (UDF) only, and KUDUPACK tells you that very old systems, some TVs and car stereos may not read it.
 - **Passwords**: AES-256 for ZIP and 7Z, with the option to hide file names in 7Z.
 - **Split archives** into 100 MB, 700 MB or 4 GB parts.
 - **Browse before extracting**: folder tree, search, sorting, and quick preview of images and text files.
@@ -78,6 +79,7 @@ kudupack --list "archive.7z" [--csv]
 kudupack --extract "a.zip" "b.rar" [--to "folder"] [--existing keep-both|skip|replace]
 kudupack --test "a.zip" "b.7z"
 kudupack --create "new.zip" "file" "folder" [--level 0-4]
+kudupack --create "backup.iso" "folder" [--disc-name "Backup"]
 kudupack --find "*.pdf" --in "folder" [--subfolders] [--csv]
 kudupack --repair "damaged.zip" [--to "new.zip"]
 kudupack --help
@@ -86,7 +88,7 @@ kudupack --help
 Without `--to`, each archive goes into a new folder named after it, beside it. Files already there are never replaced
 unless you say `--existing replace`: the usual is to keep them and give the new ones a number. Names that would land
 outside the folder are never written, as in the window. `--create` never replaces a file, and takes its kind from the
-new name's ending (.zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz). Password-protected archives, and files locked with
+new name's ending (.zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz, or .iso for a disc image). Password-protected archives, and files locked with
 OpenPGP or age (.gpg, .age), are left to the window: passwords and keys aren't taken on a command line, where other
 programs could see them.
 

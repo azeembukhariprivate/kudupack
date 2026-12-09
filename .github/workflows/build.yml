@@ -100,6 +100,19 @@ jobs:
           Expect 3 "an archive already there"
           & $com --list 2>$null
           Expect 2 "a wrong command line"
+          # An ISO disc image, made by Windows' own disc image maker from the app itself (not only the tests).
+          $out = & $com --create "$d/stuff.iso" "$d/stuff" --disc-name "Stuff"
+          Expect 0 "making an ISO"
+          if (($out -join " ") -notmatch "Disc name: Stuff") { Write-Host "::error::ISO output: $out"; exit 1 }
+          $out = & $com --list "$d/stuff.iso"
+          Expect 0 "listing the ISO"
+          if (-not ($out -match "inner\\b.txt")) { Write-Host "::error::unexpected ISO list: $out"; exit 1 }
+          $image = Mount-DiskImage -ImagePath (Resolve-Path "$d/stuff.iso").Path -PassThru
+          for ($i = 0; $i -lt 20; $i++) { $vol = $image | Get-Volume; if ($vol.DriveLetter) { break }; Start-Sleep -Milliseconds 500 }
+          $label = $vol.FileSystemLabel
+          $inside = Get-Content "$($vol.DriveLetter):\stuff\inner\b.txt"
+          Dismount-DiskImage -ImagePath (Resolve-Path "$d/stuff.iso").Path | Out-Null
+          if ($label -ne "Stuff" -or $inside -ne "two") { Write-Host "::error::Windows mounted the ISO as '$label' with '$inside'"; exit 1 }
           # Locked files are left to the window (no passwords or keys on a command line).
           Copy-Item "$d/stuff.7z" "$d/stuff.7z.gpg"
           $out = & $com --list "$d/stuff.7z.gpg" 2>&1

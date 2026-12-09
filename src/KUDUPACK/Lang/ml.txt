@@ -382,3 +382,16 @@ People's public keys, one on each line (age1… or ssh-ed25519 …)	ആളുക
 Also for my own key, so I can open it too	എന്റെ സ്വന്തം കീയ്ക്കും, എനിക്കും തുറക്കാനായി
 Choose…	തിരഞ്ഞെടുക്കുക…
 Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	പാസ്‌വേഡ് രണ്ടു തവണ ടൈപ്പ് ചെയ്യുക. ഇത് തുറക്കുന്നവർക്ക് അത് വേണം, ഒപ്പം KUDUPACK അല്ലെങ്കിൽ age-ഉം.
+ISO	ISO
+Disc image	ഡിസ്ക് ഇമേജ്
+Disc name	ഡിസ്കിന്റെ പേര്
+Shown when the disc image is opened. Up to 15 letters (A to Z) and digits; other characters become _.	ഡിസ്ക് ഇമേജ് തുറക്കുമ്പോൾ കാണിക്കും. A മുതൽ Z വരെയുള്ള അക്ഷരങ്ങളും അക്കങ്ങളുമായി 15 എണ്ണം വരെ; മറ്റ് ചിഹ്നങ്ങൾ _ ആയി മാറും.
+A data disc image, opened by Windows, Mac and Linux. It can't start a PC.	Windows, Mac, Linux എന്നിവ തുറക്കുന്ന ഒരു ഡാറ്റ ഡിസ്ക് ഇമേജ്. ഇതുകൊണ്ട് പിസി സ്റ്റാർട്ട് ചെയ്യാനാകില്ല.
+Windows couldn't make the disc image: {0}	Windows-ന് ഡിസ്ക് ഇമേജ് ഉണ്ടാക്കാനായില്ല: {0}
+Windows' disc image maker isn't on this PC, so ISO files can't be made here.	Windows-ന്റെ ഡിസ്ക് ഇമേജ് ഉണ്ടാക്കുന്ന ഭാഗം ഈ പിസിയിൽ ഇല്ല, അതിനാൽ ഇവിടെ ISO ഫയലുകൾ ഉണ്ടാക്കാനാകില്ല.
+Making the disc image…	ഡിസ്ക് ഇമേജ് ഉണ്ടാക്കുന്നു…
+it's too big.	അത് വളരെ വലുതാണ്.
+there are too many folders.	ഫോൾഡറുകൾ വളരെ കൂടുതലാണ്.
+a name inside can't go on a disc.	ഉള്ളിലെ ഒരു പേര് ഡിസ്കിൽ ചേർക്കാനാകില്ല.
+Disc images don't have passwords. To keep one private, lock it for sharing.	ഡിസ്ക് ഇമേജുകൾക്ക് പാസ്‌വേഡ് ഇല്ല. സ്വകാര്യമായി സൂക്ഷിക്കാൻ, പങ്കിടാനായി പൂട്ടുക.
+A file in it is 4 GB or bigger, or names or folders go deeper than older discs allow, so the disc image was made in the newer disc format (UDF) only. Windows 10 and 11, Mac, Linux and virtual machines open it; very old systems, some TVs and car stereos may not.	ഇതിലെ ഒരു ഫയൽ 4 GB-യോ അതിൽ കൂടുതലോ ആണ്, അല്ലെങ്കിൽ പേരുകളോ ഫോൾഡറുകളോ പഴയ ഡിസ്കുകൾ അനുവദിക്കുന്നതിലും ആഴത്തിലാണ്, അതിനാൽ ഡിസ്ക് ഇമേജ് പുതിയ ഡിസ്ക് രീതിയിൽ (UDF) മാത്രം ഉണ്ടാക്കി. Windows 10, 11, Mac, Linux, വെർച്വൽ മെഷീനുകൾ എന്നിവ ഇത് തുറക്കും; വളരെ പഴയ സിസ്റ്റങ്ങളും ചില ടിവികളും കാർ സ്റ്റീരിയോകളും തുറന്നേക്കില്ല.
