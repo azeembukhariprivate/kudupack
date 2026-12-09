@@ -26,7 +26,7 @@ namespace Kudupack.Core
         /// <summary>Endings made of two parts, which belong together (".tar.gz").</summary>
         private static readonly string[] DoubleExtensions =
         {
-            ".tar.gz", ".tar.bz2", ".tar.xz", ".tar.lzma", ".tar.z"
+            ".tar.gz", ".tar.bz2", ".tar.xz", ".tar.lzma", ".tar.z", ".tar.zst"
         };
 
         /// <summary>KUDUPACK's own folder for temporary files.</summary>

@@ -119,6 +119,8 @@ namespace Kudupack.Core
         /// </summary>
         public static ArchiveSession Open(string path, ProgressReporter reporter, string knownPassword = null)
         {
+            // A locked file (.gpg, .age) is unlocked first, by the window only (OpenUnlocked).
+            if (LockedFiles.IsLocked(path)) throw new InvalidOperationException(LockedFiles.OpenInWindow(path));
             ArchiveEngine.Init();
             var session = new ArchiveSession(Path.GetFullPath(path)) { Password = knownPassword };
             try
@@ -132,6 +134,35 @@ namespace Kudupack.Core
                 throw;
             }
         }
+
+        /// <summary>
+        /// Opens the archive unlocked from a locked file (photos.zip from photos.zip.gpg). The unlocked copy's folder is
+        /// removed when it's closed. Throws when it isn't an archive (the unlocked copy is then left to the caller).
+        /// </summary>
+        public static ArchiveSession OpenUnlocked(UnlockedFile unlocked, ProgressReporter r)
+        {
+            ArchiveEngine.Init();
+            var session = new ArchiveSession(unlocked.FilePath);
+            try
+            {
+                session.Load(r);
+            }
+            catch
+            {
+                session.Dispose();
+                throw;
+            }
+            session.InsideOf = Path.GetFileName(unlocked.LockedPath);
+            session.Unlocked = unlocked;
+            session._takenOutTo = unlocked.Folder;
+            return session;
+        }
+
+        /// <summary>For an archive unlocked from a locked file: that file, how it was locked and its signature; else null.</summary>
+        public UnlockedFile Unlocked { get; private set; }
+
+        /// <summary>The file the person opened: the locked file for an unlocked archive, else the archive itself.</summary>
+        public string OutsidePath => Unlocked?.LockedPath ?? SourcePath;
 
         /// <summary>
         /// Opens an archive kept inside this one (a ZIP in a ZIP) in one step: it's taken out into a temporary folder,
@@ -546,8 +577,14 @@ namespace Kudupack.Core
         }
 
         /// <summary>7-Zip's reader for a file, with the password when there is one.</summary>
-        private SevenZipExtractor NewExtractor(string path) =>
-            string.IsNullOrEmpty(Password) ? new SevenZipExtractor(path) : new SevenZipExtractor(path, Password);
+        private SevenZipExtractor NewExtractor(string path)
+        {
+            // Kinds the library's own check misses (Zstandard, virtual disks...) are named to it.
+            var kind = MoreFormats.Detect(path);
+            if (kind != null)
+                return string.IsNullOrEmpty(Password) ? new SevenZipExtractor(path, kind.Value) : new SevenZipExtractor(path, Password, kind.Value);
+            return string.IsNullOrEmpty(Password) ? new SevenZipExtractor(path) : new SevenZipExtractor(path, Password);
+        }
 
         /// <summary>
         /// Connects the reader's progress to the progress bar, stops it on Cancel, and leaves out the entries in
@@ -567,7 +604,7 @@ namespace Kudupack.Core
         /// <summary>True for the kinds that hold just one packed file (GZ, BZ2, XZ...), often a TAR.</summary>
         private static bool IsSingleFileWrapper(InArchiveFormat f) =>
             f == InArchiveFormat.GZip || f == InArchiveFormat.BZip2 || f == InArchiveFormat.XZ ||
-            f == InArchiveFormat.Lzma || f == InArchiveFormat.Lzw;
+            f == InArchiveFormat.Lzma || f == InArchiveFormat.Lzw || f == MoreFormats.Zstd;
 
         /// <summary>True when the file inside looks like a TAR (by its name).</summary>
         private bool InnerLooksLikeTar(string innerName)
@@ -575,7 +612,7 @@ namespace Kudupack.Core
             if (Normalize(innerName).EndsWith(".tar", StringComparison.OrdinalIgnoreCase)) return true;
             var src = SourcePath.ToLowerInvariant();
             return src.EndsWith(".tgz") || src.EndsWith(".tbz") || src.EndsWith(".tbz2") ||
-                   src.EndsWith(".txz") || src.EndsWith(".taz") || src.Contains(".tar.");
+                   src.EndsWith(".txz") || src.EndsWith(".taz") || src.EndsWith(".tzst") || src.Contains(".tar.");
         }
 
         /// <summary>
@@ -603,7 +640,7 @@ namespace Kudupack.Core
                 case InArchiveFormat.XZ: return "XZ";
                 case InArchiveFormat.Iso: return "ISO";
                 case InArchiveFormat.Cab: return "CAB";
-                default: return f.ToString().ToUpperInvariant();
+                default: return MoreFormats.Label(f) ?? f.ToString().ToUpperInvariant();
             }
         }
 

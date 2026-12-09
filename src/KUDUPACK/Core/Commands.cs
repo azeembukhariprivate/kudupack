@@ -18,7 +18,8 @@ namespace Kudupack.Core
 
         /// <summary>The help shown by --help.</summary>
         public const string HelpText =
-@"Commands for scripts (password-protected archives are left to the window):
+@"Commands for scripts (password-protected archives, and files locked with OpenPGP or age
+(.gpg, .age), are left to the window):
 
   --list <archive>                     every file in it: size, date and path
         [--csv]                        as CSV instead
@@ -190,6 +191,8 @@ archive couldn't be read; --repair 1 when some files were lost.";
             var plain = a.Plain;
             if (plain.Count < 2) throw new ScriptUsageException("--create needs the new archive's name, then the files or folders to put in it.");
             var output = Path.GetFullPath(plain[0]);
+            if (LockedFiles.IsLocked(output))
+                throw new ScriptUsageException("Locked archives (.gpg, .age) are made in the window: passwords and keys aren't taken on a command line.");
             var format = FormatOf(output) ?? throw new ScriptUsageException(
                 "The new archive's name must end in .zip, .7z, .tar, .tar.gz, .tar.bz2 or .tar.xz.");
             var level = a.Number("level", 2, 0, 4);

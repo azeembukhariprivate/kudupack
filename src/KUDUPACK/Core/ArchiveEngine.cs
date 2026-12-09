@@ -86,13 +86,17 @@ namespace Kudupack.Core
         {
             ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".tbz", ".tbz2", ".xz", ".txz",
             ".lzma", ".z", ".taz", ".iso", ".cab", ".arj", ".lzh", ".lha", ".wim", ".cpio", ".rpm",
-            ".deb", ".001", ".jar", ".apk", ".vhd", ".dmg"
+            ".deb", ".001", ".jar", ".apk", ".vhd", ".dmg",
+            // 1.8: kinds the bundled 7-Zip reads that weren't offered before (MoreFormats.cs).
+            ".zst", ".tzst", ".esd", ".swm", ".vhdx", ".vmdk", ".qcow", ".qcow2", ".img", ".msi", ".msp", ".pkg", ".xar",
+            ".msix", ".appx", ".nupkg", ".chm", ".zipx", ".squashfs"
         };
 
         /// <summary>The names of the kinds of archive KUDUPACK opens, for the file dialog.</summary>
         public static readonly string[] OpenFormatLabels =
         {
-            "ZIP", "7Z", "RAR", "TAR", "GZ", "TGZ", "BZ2", "XZ", "ISO", "CAB", "ARJ", "LZH", "WIM", "CPIO", "DEB", "RPM"
+            "ZIP", "7Z", "RAR", "TAR", "GZ", "TGZ", "BZ2", "XZ", "ZST", "ISO", "CAB", "ARJ", "LZH", "WIM", "CPIO", "DEB", "RPM",
+            "VHDX", "VMDK", "MSI", "GPG", "AGE"
         };
 
         /// <summary>The names of the kinds of archive KUDUPACK makes.</summary>
@@ -105,7 +109,7 @@ namespace Kudupack.Core
         {
             get
             {
-                var patterns = string.Join(";", OpenExtensions.Select(e => "*" + e));
+                var patterns = string.Join(";", OpenExtensions.Concat(LockedFiles.Extensions).Select(e => "*" + e));
                 return $"Archives|{patterns}|All files|*.*";
             }
         }
@@ -122,6 +126,7 @@ namespace Kudupack.Core
                 if (!File.Exists(lib))
                     throw new FileNotFoundException("The archive engine (7z.dll) is missing. Please reinstall KUDUPACK.", lib);
                 SevenZipBase.SetLibraryPath(lib);
+                MoreFormats.Register();
                 _initialized = true;
             }
         }
@@ -129,6 +134,10 @@ namespace Kudupack.Core
         /// <summary>True for a file whose name ends like an archive KUDUPACK opens.</summary>
         public static bool LooksLikeArchive(string path) =>
             !string.IsNullOrEmpty(path) && File.Exists(path) && LooksLikeArchiveName(path);
+
+        /// <summary>True for a file KUDUPACK opens in its window: an archive, or a locked file (.gpg, .age).</summary>
+        public static bool CanOpen(string path) =>
+            !string.IsNullOrEmpty(path) && File.Exists(path) && (LooksLikeArchiveName(path) || LockedFiles.IsLocked(path));
 
         /// <summary>True when a name ends like an archive's (the file need not exist, as for one inside an archive).</summary>
         public static bool LooksLikeArchiveName(string path)

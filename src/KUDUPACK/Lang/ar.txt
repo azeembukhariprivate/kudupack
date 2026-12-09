@@ -306,3 +306,79 @@ Taking {0} out of {1}…	جارٍ إخراج {0} من {1}…
 Back to {0}	العودة إلى {0}
 {0} is inside {1}. Go back to {1}.	{0} موجود داخل {1}. العودة إلى {1}.
 {0} couldn't be opened as an archive.	تعذّر فتح {0} كأرشيف.
+age is needed for .age files, and it wasn't found. Reinstall KUDUPACK.	ملفات .age تحتاج إلى age، ولم يُعثر عليه. أعد تثبيت KUDUPACK.
+age files need 64-bit Windows.	ملفات age تحتاج إلى Windows بنظام 64 بت.
+The key file {0} isn't there any more.	ملف المفتاح {0} لم يعد موجودًا.
+This key file is itself locked with a password, which KUDUPACK can't type into age. Use a key file that isn't locked.	ملف المفتاح هذا مقفل هو نفسه بكلمة مرور لا يستطيع KUDUPACK كتابتها في age. استخدم ملف مفتاح غير مقفل.
+This SSH key is locked with a passphrase, which KUDUPACK can't type into age. Use a key that isn't locked.	مفتاح SSH هذا مقفل بعبارة مرور لا يستطيع KUDUPACK كتابتها في age. استخدم مفتاحًا غير مقفل.
+That password didn't unlock {0}.	كلمة المرور هذه لم تفتح قفل {0}.
+That key doesn't unlock {0}: it was locked for someone else.	هذا المفتاح لا يفتح قفل {0}: لقد قُفل لشخص آخر.
+{0} doesn't look like an age file.	لا يبدو {0} ملف age.
+age couldn't unlock {0}: it may be damaged, or changed after it was locked.	تعذّر على age فتح قفل {0}: ربما هو تالف، أو تغيّر بعد قفله.
+This isn't an age or SSH public key: {0}	هذا ليس مفتاحًا عامًا لـ age أو SSH: {0}
+Add at least one person's public key, or choose your key file.	أضف المفتاح العام لشخص واحد على الأقل، أو اختر ملف مفتاحك.
+age couldn't lock {0}.	تعذّر على age قفل {0}.
+GnuPG is needed for OpenPGP files, and it wasn't found. Reinstall KUDUPACK, or install Gpg4win.	ملفات OpenPGP تحتاج إلى GnuPG، ولم يُعثر عليه. أعد تثبيت KUDUPACK، أو ثبّت Gpg4win.
+No key was found in {0}.	لم يُعثر على أي مفتاح في {0}.
+{0} was locked for someone else's key. None of the keys on this PC can unlock it.	قُفل {0} لمفتاح شخص آخر. لا يستطيع أي مفتاح على هذا الكمبيوتر فتح قفله.
+{0} is a key, not a locked file. To lock files for its owner, add it in Create archive.	{0} مفتاح، وليس ملفًا مقفلًا. لقفل ملفات لصاحبه، أضفه في إنشاء أرشيف.
+{0} is a signature for another file, not a locked file.	{0} توقيع لملف آخر، وليس ملفًا مقفلًا.
+{0} doesn't look like an OpenPGP file.	لا يبدو {0} ملف OpenPGP.
+{0} couldn't be unlocked: it may be damaged, or changed after it was locked.	تعذّر فتح قفل {0}: ربما هو تالف، أو تغيّر بعد قفله.
+GnuPG couldn't unlock {0}.	تعذّر على GnuPG فتح قفل {0}.
+One of the keys chosen can't be used for locking (it may have run out).	أحد المفاتيح المختارة لا يصلح للقفل (ربما انتهت صلاحيته).
+GnuPG couldn't lock {0}.	تعذّر على GnuPG قفل {0}.
+Signed by {0}: the signature matches	موقّع من {0}: التوقيع مطابق
+Signed by {0}: the signature matches, but their key has run out	موقّع من {0}: التوقيع مطابق، لكن صلاحية مفتاحه انتهت
+Signed by {0}, whose key was withdrawn by its owner	موقّع من {0}، وقد سحب صاحب المفتاح مفتاحه
+The signature doesn't match: the file was changed after it was signed, or is damaged	التوقيع غير مطابق: تغيّر الملف بعد توقيعه، أو أنه تالف
+Signed with key {0}, which isn't on this PC, so the signature can't be checked	موقّع بالمفتاح {0}، وهو غير موجود على هذا الكمبيوتر، لذا لا يمكن فحص التوقيع
+Signature matches	التوقيع مطابق
+Signature matches (key ran out)	التوقيع مطابق (انتهت صلاحية المفتاح)
+Signed with a withdrawn key	موقّع بمفتاح مسحوب
+Signature doesn't match	التوقيع غير مطابق
+Signer unknown	الموقّع غير معروف
+{0} is locked with age. Open it in KUDUPACK's window to unlock it.	{0} مقفل بـ age. افتحه في نافذة KUDUPACK لفتح قفله.
+{0} is locked with OpenPGP. Open it in KUDUPACK's window to unlock it.	{0} مقفل بـ OpenPGP. افتحه في نافذة KUDUPACK لفتح قفله.
+{0} didn't finish handing over the file.	لم يُكمل {0} تسليم الملف.
+Your key	مفتاحك
+runs out {0}	تنتهي صلاحيته {0}
+Only the people ticked can open it, each with their own key. Your own keys are ticked so that you can open it too.	لا يستطيع فتحه إلا الأشخاص المؤشَّر عليهم، كلٌّ بمفتاحه. مفاتيحك مؤشَّر عليها حتى تستطيع فتحه أيضًا.
+GnuPG asks for the password in its own window when you click Create.	يطلب GnuPG كلمة المرور في نافذته الخاصة عندما تنقر على إنشاء.
+Only the people whose keys are listed can open it.	لا يستطيع فتحه إلا الأشخاص المدرجة مفاتيحهم.
+Reading GnuPG's list of keys…	جارٍ قراءة قائمة مفاتيح GnuPG…
+No keys yet. Add someone's key from a file (they can send you theirs), or choose With a password.	لا توجد مفاتيح بعد. أضف مفتاح شخص من ملف (يمكنه أن يرسل لك مفتاحه)، أو اختر بكلمة مرور.
+Choose a file with someone's key	اختر ملفًا فيه مفتاح شخص ما
+Keys	المفاتيح
+That key is already in the list, or it can't be used for locking files.	هذا المفتاح موجود في القائمة بالفعل، أو لا يصلح لقفل الملفات.
+No key file chosen	لم يُختر ملف مفتاح
+Choose your age key file	اختر ملف مفتاح age الخاص بك
+Tick at least one person to lock it for, or choose With a password.	أشّر على شخص واحد على الأقل لتقفله له، أو اختر بكلمة مرور.
+Type a password to lock it with.	اكتب كلمة مرور لقفله بها.
+Choose your key file, or untick "Also for my own key".	اختر ملف مفتاحك، أو أزل التأشير عن "لمفتاحي أيضًا".
+Locking… Type the password in GnuPG's window.	جارٍ القفل… اكتب كلمة المرور في نافذة GnuPG.
+Locking…	جارٍ القفل…
+{0} is locked with a password. Type it to unlock it.	{0} مقفل بكلمة مرور. اكتبها لفتح قفله.
+That password didn't unlock {0}. Try again.	كلمة المرور هذه لم تفتح قفل {0}. حاول مرة أخرى.
+Unlocking {0}… If GnuPG asks for a password, type it in its window.	جارٍ فتح قفل {0}… إذا طلب GnuPG كلمة مرور، فاكتبها في نافذته.
+Unlocking {0}…	جارٍ فتح قفل {0}…
+That password didn't unlock {0}. Try again?	كلمة المرور هذه لم تفتح قفل {0}. هل تحاول مرة أخرى؟
+Choose your age key file to unlock {0}	اختر ملف مفتاح age الخاص بك لفتح قفل {0}
+Open {0} anyway?	هل تفتح {0} على أي حال؟
+The signature doesn't match	التوقيع غير مطابق
+{0} is unlocked. It holds {1}, which isn't an archive. Save it?	تم فتح قفل {0}. يحتوي على {1}، وهو ليس أرشيفًا. هل تحفظه؟
+Unlocked	تم فتح القفل
+Save the unlocked file	حفظ الملف المفتوح قفله
+Choose another name: the locked file itself can't be saved over.	اختر اسمًا آخر: لا يمكن الحفظ فوق الملف المقفل نفسه.
+Unlocked (age)	مفتوح القفل (age)
+Unlocked (OpenPGP)	مفتوح القفل (OpenPGP)
+Lock it for sharing	قفله للمشاركة
+OpenPGP (.gpg)	OpenPGP (.gpg)
+age (.age)	age (.age)
+For people's keys	لمفاتيح أشخاص
+With a password	بكلمة مرور
++ Add someone's key from a file…	+ إضافة مفتاح شخص من ملف…
+People's public keys, one on each line (age1… or ssh-ed25519 …)	المفاتيح العامة للأشخاص، واحد في كل سطر (age1… أو ssh-ed25519 …)
+Also for my own key, so I can open it too	لمفتاحي أيضًا، حتى أستطيع فتحه أنا أيضًا
+Choose…	اختيار…
+Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	اكتب كلمة المرور مرتين. يحتاجها من يفتحه، ويحتاج أيضًا KUDUPACK أو age.

@@ -56,7 +56,11 @@ jobs:
           Write-Host "New release: $new"
           $global:LASTEXITCODE = 0
 
-      - name: Test extraction safety (harmful names, existing files) and the commands for scripts
+      - name: Get GnuPG and age (each checked by its SHA-256), which come with KUDUPACK for locked files
+        shell: pwsh
+        run: ./tools/get-helpers.ps1
+
+      - name: Test extraction safety (harmful names, existing files), locked files and the commands for scripts
         shell: pwsh
         run: dotnet run --project tests/KUDUPACK.Tests -c Release
 
@@ -96,6 +100,15 @@ jobs:
           Expect 3 "an archive already there"
           & $com --list 2>$null
           Expect 2 "a wrong command line"
+          # Locked files are left to the window (no passwords or keys on a command line).
+          Copy-Item "$d/stuff.7z" "$d/stuff.7z.gpg"
+          $out = & $com --list "$d/stuff.7z.gpg" 2>&1
+          Expect 3 "a locked file"
+          if (($out -join " ") -notmatch "window") { Write-Host "::error::locked file output: $out"; exit 1 }
+          # GnuPG and age came along.
+          foreach ($f in "gnupg/bin/gpg.exe", "gnupg/bin/gpg-agent.exe", "gnupg/bin/pinentry-basic.exe", "age/age.exe", "age/age-plugin-batchpass.exe") {
+            if (-not (Test-Path "out/KUDUPACK/$f")) { Write-Host "::error::$f isn't next to KUDUPACK.exe"; exit 1 }
+          }
           $out = & $com --help
           Expect 0 "help"
           if ($out[0] -notmatch "^KUDUPACK \d") { Write-Host "::error::help starts with: $($out[0])"; exit 1 }
@@ -159,6 +172,10 @@ jobs:
           }
           & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" "/DSourceDir=$PWD\out\KUDUPACK" "/O$PWD\artifacts" installer\KUDUPACK.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Add GnuPG's source code (it comes with KUDUPACK, and its licence asks for its source beside it)
+        shell: pwsh
+        run: ./tools/get-helpers.ps1 -SourceTo artifacts
 
       - name: Upload build files
         uses: actions/upload-artifact@v6

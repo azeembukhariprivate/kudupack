@@ -1,5 +1,6 @@
 // The right-click menu in File Explorer and opening archives by double-click, set up for this Windows user only.
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
@@ -26,8 +27,15 @@ namespace Kudupack.Core
         private static readonly string[] ArchiveExtensions =
         {
             ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".tbz2", ".xz", ".txz",
-            ".iso", ".cab", ".arj", ".lzh", ".wim", ".cpio", ".001"
+            ".iso", ".cab", ".arj", ".lzh", ".wim", ".cpio", ".001", ".zst", ".tzst"
         };
+
+        /// <summary>
+        /// Locked files (1.8): KUDUPACK is offered in "Open with" for them, and opens them by double-click only when no
+        /// other program (such as Kleopatra) has them; .asc is never taken, as it's also used for keys and signatures.
+        /// They get no Extract menu items: they're unlocked in the window.
+        /// </summary>
+        private static readonly string[] LockedExtensions = { ".gpg", ".pgp", ".age", ".asc" };
 
         /// <summary>The KUDUPACK program the menu items run.</summary>
         private static string Exe => AppInfo.ExePath;
@@ -98,7 +106,7 @@ namespace Kudupack.Core
                         using (var cmd = app?.CreateSubKey(@"shell\open\command")) cmd?.SetValue(string.Empty, $"\"{Exe}\" \"%1\"");
                         using (var types = app?.CreateSubKey("SupportedTypes"))
                         {
-                            foreach (var ext in ArchiveExtensions) types?.SetValue(ext, string.Empty);
+                            foreach (var ext in ArchiveExtensions.Concat(LockedExtensions)) types?.SetValue(ext, string.Empty);
                         }
                     }
 
@@ -113,10 +121,22 @@ namespace Kudupack.Core
                                 key.SetValue(string.Empty, ProgId);
                         }
                     }
+
+                    foreach (var ext in LockedExtensions)
+                    {
+                        var claimed = ClaimedByOther(ext);
+                        using (var key = classes.CreateSubKey(ext))
+                        {
+                            if (key == null) continue;
+                            using (var owp = key.CreateSubKey("OpenWithProgids")) owp?.SetValue(ProgId, string.Empty);
+                            if (ext != ".asc" && !claimed && string.IsNullOrEmpty(key.GetValue(string.Empty) as string))
+                                key.SetValue(string.Empty, ProgId);
+                        }
+                    }
                 }
                 else
                 {
-                    foreach (var ext in ArchiveExtensions)
+                    foreach (var ext in ArchiveExtensions.Concat(LockedExtensions))
                     {
                         using (var key = classes.OpenSubKey(ext, true))
                         {
@@ -132,6 +152,25 @@ namespace Kudupack.Core
             }
 
             NotifyShell();
+        }
+
+        /// <summary>
+        /// True when a program other than KUDUPACK opens this kind of file, for this user or for every user on the PC.
+        /// </summary>
+        private static bool ClaimedByOther(string ext)
+        {
+            try
+            {
+                using (var key = Registry.ClassesRoot.OpenSubKey(ext))
+                {
+                    var prog = key?.GetValue(string.Empty) as string;
+                    return !string.IsNullOrEmpty(prog) && !string.Equals(prog, ProgId, StringComparison.OrdinalIgnoreCase);
+                }
+            }
+            catch
+            {
+                return true; // can't tell: leave it alone
+            }
         }
 
         /// <summary>Re-points existing registrations at this copy of the app (e.g. after it was moved).</summary>

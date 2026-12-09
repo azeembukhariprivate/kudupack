@@ -306,3 +306,79 @@ Taking {0} out of {1}…	{1}-இலிருந்து {0} வெளியே 
 Back to {0}	{0}-க்குத் திரும்பு
 {0} is inside {1}. Go back to {1}.	{0}, {1}-இன் உள்ளே உள்ளது. {1}-க்குத் திரும்பு.
 {0} couldn't be opened as an archive.	{0}-ஐக் காப்பகமாகத் திறக்க முடியவில்லை.
+age is needed for .age files, and it wasn't found. Reinstall KUDUPACK.	.age கோப்புகளுக்கு age தேவை, அது கிடைக்கவில்லை. KUDUPACK-ஐ மீண்டும் நிறுவுங்கள்.
+age files need 64-bit Windows.	age கோப்புகளுக்கு 64-பிட் Windows தேவை.
+The key file {0} isn't there any more.	சாவிக் கோப்பு {0} இப்போது அங்கு இல்லை.
+This key file is itself locked with a password, which KUDUPACK can't type into age. Use a key file that isn't locked.	இந்தச் சாவிக் கோப்பே ஒரு கடவுச்சொல்லால் பூட்டப்பட்டுள்ளது, அதை KUDUPACK-ஆல் age-இல் தட்டச்சு செய்ய முடியாது. பூட்டப்படாத சாவிக் கோப்பைப் பயன்படுத்துங்கள்.
+This SSH key is locked with a passphrase, which KUDUPACK can't type into age. Use a key that isn't locked.	இந்த SSH சாவி ஒரு கடவுச்சொற்றொடரால் பூட்டப்பட்டுள்ளது, அதை KUDUPACK-ஆல் age-இல் தட்டச்சு செய்ய முடியாது. பூட்டப்படாத சாவியைப் பயன்படுத்துங்கள்.
+That password didn't unlock {0}.	அந்தக் கடவுச்சொல் {0}-ஐத் திறக்கவில்லை.
+That key doesn't unlock {0}: it was locked for someone else.	அந்தச் சாவி {0}-ஐத் திறக்காது: அது வேறொருவருக்காகப் பூட்டப்பட்டது.
+{0} doesn't look like an age file.	{0} ஒரு age கோப்பு போலத் தெரியவில்லை.
+age couldn't unlock {0}: it may be damaged, or changed after it was locked.	age-ஆல் {0}-ஐத் திறக்க முடியவில்லை: அது சேதமடைந்திருக்கலாம், அல்லது பூட்டிய பின் மாற்றப்பட்டிருக்கலாம்.
+This isn't an age or SSH public key: {0}	இது age அல்லது SSH பொதுச் சாவி அல்ல: {0}
+Add at least one person's public key, or choose your key file.	குறைந்தது ஒருவரின் பொதுச் சாவியைச் சேருங்கள், அல்லது உங்கள் சாவிக் கோப்பைத் தேர்ந்தெடுங்கள்.
+age couldn't lock {0}.	age-ஆல் {0}-ஐப் பூட்ட முடியவில்லை.
+GnuPG is needed for OpenPGP files, and it wasn't found. Reinstall KUDUPACK, or install Gpg4win.	OpenPGP கோப்புகளுக்கு GnuPG தேவை, அது கிடைக்கவில்லை. KUDUPACK-ஐ மீண்டும் நிறுவுங்கள், அல்லது Gpg4win-ஐ நிறுவுங்கள்.
+No key was found in {0}.	{0}-இல் எந்தச் சாவியும் கிடைக்கவில்லை.
+{0} was locked for someone else's key. None of the keys on this PC can unlock it.	{0} வேறொருவரின் சாவிக்காகப் பூட்டப்பட்டது. இந்த PC-யில் உள்ள எந்தச் சாவியாலும் அதைத் திறக்க முடியாது.
+{0} is a key, not a locked file. To lock files for its owner, add it in Create archive.	{0} ஒரு சாவி, பூட்டப்பட்ட கோப்பு அல்ல. அதன் உரிமையாளருக்காகக் கோப்புகளைப் பூட்ட, காப்பகம் உருவாக்கு என்பதில் அதைச் சேருங்கள்.
+{0} is a signature for another file, not a locked file.	{0} வேறொரு கோப்புக்கான கையொப்பம், பூட்டப்பட்ட கோப்பு அல்ல.
+{0} doesn't look like an OpenPGP file.	{0} ஒரு OpenPGP கோப்பு போலத் தெரியவில்லை.
+{0} couldn't be unlocked: it may be damaged, or changed after it was locked.	{0}-ஐத் திறக்க முடியவில்லை: அது சேதமடைந்திருக்கலாம், அல்லது பூட்டிய பின் மாற்றப்பட்டிருக்கலாம்.
+GnuPG couldn't unlock {0}.	GnuPG-ஆல் {0}-ஐத் திறக்க முடியவில்லை.
+One of the keys chosen can't be used for locking (it may have run out).	தேர்ந்தெடுத்த சாவிகளில் ஒன்றைப் பூட்டப் பயன்படுத்த முடியாது (அதன் காலம் முடிந்திருக்கலாம்).
+GnuPG couldn't lock {0}.	GnuPG-ஆல் {0}-ஐப் பூட்ட முடியவில்லை.
+Signed by {0}: the signature matches	{0} கையொப்பமிட்டது: கையொப்பம் பொருந்துகிறது
+Signed by {0}: the signature matches, but their key has run out	{0} கையொப்பமிட்டது: கையொப்பம் பொருந்துகிறது, ஆனால் அவர்களின் சாவியின் காலம் முடிந்துவிட்டது
+Signed by {0}, whose key was withdrawn by its owner	{0} கையொப்பமிட்டது, அவர்களின் சாவியை அதன் உரிமையாளரே திரும்பப் பெற்றுவிட்டார்
+The signature doesn't match: the file was changed after it was signed, or is damaged	கையொப்பம் பொருந்தவில்லை: கையொப்பமிட்ட பின் கோப்பு மாற்றப்பட்டது, அல்லது சேதமடைந்துள்ளது
+Signed with key {0}, which isn't on this PC, so the signature can't be checked	{0} என்ற சாவியால் கையொப்பமிடப்பட்டது, அது இந்த PC-யில் இல்லை, எனவே கையொப்பத்தைச் சரிபார்க்க முடியாது
+Signature matches	கையொப்பம் பொருந்துகிறது
+Signature matches (key ran out)	கையொப்பம் பொருந்துகிறது (சாவியின் காலம் முடிந்தது)
+Signed with a withdrawn key	திரும்பப் பெற்ற சாவியால் கையொப்பமிடப்பட்டது
+Signature doesn't match	கையொப்பம் பொருந்தவில்லை
+Signer unknown	கையொப்பமிட்டவர் தெரியவில்லை
+{0} is locked with age. Open it in KUDUPACK's window to unlock it.	{0} age-ஆல் பூட்டப்பட்டுள்ளது. அதைத் திறக்க KUDUPACK-இன் சாளரத்தில் திறங்கள்.
+{0} is locked with OpenPGP. Open it in KUDUPACK's window to unlock it.	{0} OpenPGP-ஆல் பூட்டப்பட்டுள்ளது. அதைத் திறக்க KUDUPACK-இன் சாளரத்தில் திறங்கள்.
+{0} didn't finish handing over the file.	{0} கோப்பை முழுமையாக ஒப்படைக்கவில்லை.
+Your key	உங்கள் சாவி
+runs out {0}	{0} அன்று காலம் முடியும்
+Only the people ticked can open it, each with their own key. Your own keys are ticked so that you can open it too.	டிக் செய்யப்பட்டவர்கள் மட்டுமே, ஒவ்வொருவரும் தங்கள் சொந்தச் சாவியால், இதைத் திறக்க முடியும். நீங்களும் திறக்க உங்கள் சொந்தச் சாவிகள் டிக் செய்யப்பட்டுள்ளன.
+GnuPG asks for the password in its own window when you click Create.	உருவாக்கு என்பதைக் கிளிக் செய்யும்போது GnuPG தன் சொந்தச் சாளரத்தில் கடவுச்சொல்லைக் கேட்கும்.
+Only the people whose keys are listed can open it.	சாவிகள் பட்டியலில் உள்ளவர்கள் மட்டுமே இதைத் திறக்க முடியும்.
+Reading GnuPG's list of keys…	GnuPG-இன் சாவிப் பட்டியல் படிக்கப்படுகிறது…
+No keys yet. Add someone's key from a file (they can send you theirs), or choose With a password.	இன்னும் சாவிகள் இல்லை. ஒரு கோப்பிலிருந்து ஒருவரின் சாவியைச் சேருங்கள் (அவர்கள் தங்களுடையதை அனுப்பலாம்), அல்லது கடவுச்சொல்லுடன் என்பதைத் தேர்ந்தெடுங்கள்.
+Choose a file with someone's key	ஒருவரின் சாவி உள்ள கோப்பைத் தேர்ந்தெடுங்கள்
+Keys	சாவிகள்
+That key is already in the list, or it can't be used for locking files.	அந்தச் சாவி ஏற்கெனவே பட்டியலில் உள்ளது, அல்லது கோப்புகளைப் பூட்ட அதைப் பயன்படுத்த முடியாது.
+No key file chosen	சாவிக் கோப்பு தேர்ந்தெடுக்கப்படவில்லை
+Choose your age key file	உங்கள் age சாவிக் கோப்பைத் தேர்ந்தெடுங்கள்
+Tick at least one person to lock it for, or choose With a password.	யாருக்காகப் பூட்ட வேண்டுமோ குறைந்தது ஒருவரை டிக் செய்யுங்கள், அல்லது கடவுச்சொல்லுடன் என்பதைத் தேர்ந்தெடுங்கள்.
+Type a password to lock it with.	பூட்டுவதற்கு ஒரு கடவுச்சொல்லைத் தட்டச்சு செய்யுங்கள்.
+Choose your key file, or untick "Also for my own key".	உங்கள் சாவிக் கோப்பைத் தேர்ந்தெடுங்கள், அல்லது "என் சொந்தச் சாவிக்கும்" என்பதின் டிக்கை நீக்குங்கள்.
+Locking… Type the password in GnuPG's window.	பூட்டப்படுகிறது… GnuPG-இன் சாளரத்தில் கடவுச்சொல்லைத் தட்டச்சு செய்யுங்கள்.
+Locking…	பூட்டப்படுகிறது…
+{0} is locked with a password. Type it to unlock it.	{0} ஒரு கடவுச்சொல்லால் பூட்டப்பட்டுள்ளது. திறக்க அதைத் தட்டச்சு செய்யுங்கள்.
+That password didn't unlock {0}. Try again.	அந்தக் கடவுச்சொல் {0}-ஐத் திறக்கவில்லை. மீண்டும் முயலுங்கள்.
+Unlocking {0}… If GnuPG asks for a password, type it in its window.	{0} திறக்கப்படுகிறது… GnuPG கடவுச்சொல் கேட்டால், அதன் சாளரத்தில் தட்டச்சு செய்யுங்கள்.
+Unlocking {0}…	{0} திறக்கப்படுகிறது…
+That password didn't unlock {0}. Try again?	அந்தக் கடவுச்சொல் {0}-ஐத் திறக்கவில்லை. மீண்டும் முயலவா?
+Choose your age key file to unlock {0}	{0}-ஐத் திறக்க உங்கள் age சாவிக் கோப்பைத் தேர்ந்தெடுங்கள்
+Open {0} anyway?	எப்படியும் {0}-ஐத் திறக்கவா?
+The signature doesn't match	கையொப்பம் பொருந்தவில்லை
+{0} is unlocked. It holds {1}, which isn't an archive. Save it?	{0} திறக்கப்பட்டது. அதில் {1} உள்ளது, அது காப்பகம் அல்ல. அதைச் சேமிக்கவா?
+Unlocked	திறக்கப்பட்டது
+Save the unlocked file	திறக்கப்பட்ட கோப்பைச் சேமி
+Choose another name: the locked file itself can't be saved over.	வேறு பெயரைத் தேர்ந்தெடுங்கள்: பூட்டப்பட்ட கோப்பின் மேலேயே சேமிக்க முடியாது.
+Unlocked (age)	திறக்கப்பட்டது (age)
+Unlocked (OpenPGP)	திறக்கப்பட்டது (OpenPGP)
+Lock it for sharing	பகிர்வதற்காகப் பூட்டு
+OpenPGP (.gpg)	OpenPGP (.gpg)
+age (.age)	age (.age)
+For people's keys	நபர்களின் சாவிகளுக்காக
+With a password	கடவுச்சொல்லுடன்
++ Add someone's key from a file…	+ ஒரு கோப்பிலிருந்து ஒருவரின் சாவியைச் சேர்…
+People's public keys, one on each line (age1… or ssh-ed25519 …)	நபர்களின் பொதுச் சாவிகள், ஒவ்வொரு வரியிலும் ஒன்று (age1… அல்லது ssh-ed25519 …)
+Also for my own key, so I can open it too	என் சொந்தச் சாவிக்கும், நானும் திறக்க முடியும்படி
+Choose…	தேர்ந்தெடு…
+Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	கடவுச்சொல்லை இரண்டு முறை தட்டச்சு செய்யுங்கள். இதைத் திறப்பவருக்கு அது தேவை, கூடவே KUDUPACK அல்லது age-உம்.

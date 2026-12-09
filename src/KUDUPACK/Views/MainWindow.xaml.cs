@@ -116,13 +116,17 @@ namespace Kudupack.Views
             {
                 if (!string.IsNullOrEmpty(startPath))
                 {
-                    if (ArchiveEngine.LooksLikeArchive(startPath)) await OpenArchiveAsync(startPath);
+                    if (ArchiveEngine.CanOpen(startPath)) await OpenArchiveAsync(startPath);
                     else if (File.Exists(startPath) || Directory.Exists(startPath)) ShowCompress(new List<string> { startPath });
                 }
                 await CheckUpdatesAsync();
             };
 
-            Closed += (s, e) => CloseAllSessions();
+            Closed += (s, e) =>
+            {
+                CloseAllSessions();
+                Gpg.StopBundled();
+            };
         }
 
         // ================= Home =================
@@ -271,6 +275,11 @@ namespace Kudupack.Views
                 LoadRecent();
                 return;
             }
+            if (LockedFiles.IsLocked(path))
+            {
+                await OpenLockedAsync(path);
+                return;
+            }
 
             ShowBusy("Opening " + Path.GetFileName(path) + "…");
             var percent = new Progress<int>(p =>
@@ -310,6 +319,191 @@ namespace Kudupack.Views
             else Dialogs.Error(this, Dialogs.Describe(failed));
         }
 
+        /// <summary>
+        /// Unlocks a file locked with OpenPGP (GnuPG asks for its password in its own window) or age (a password asked
+        /// here, or the person's key file), into a temporary folder. An archive is then opened like one inside another;
+        /// any other file can be saved.
+        /// </summary>
+        private async Task OpenLockedAsync(string path)
+        {
+            var kind = LockedFiles.KindOf(path);
+            var name = Path.GetFileName(path);
+            for (var attempt = 0; ; attempt++)
+            {
+                string password = null, keyFile = null;
+                if (kind == LockKind.Age)
+                {
+                    AgeLock how;
+                    try
+                    {
+                        how = AgeTool.Kind(path);
+                    }
+                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                    {
+                        Dialogs.Error(this, Dialogs.Describe(ex));
+                        return;
+                    }
+                    if (how == AgeLock.NotAge)
+                    {
+                        Dialogs.Error(this, Lang.T("{0} doesn't look like an age file.", name));
+                        return;
+                    }
+                    if (how == AgeLock.Password)
+                    {
+                        password = PasswordWindow.Ask(this, attempt == 0
+                            ? Lang.T("{0} is locked with a password. Type it to unlock it.", name)
+                            : Lang.T("That password didn't unlock {0}. Try again.", name));
+                        if (password == null) return;
+                    }
+                    else
+                    {
+                        keyFile = PickAgeKey(name, askAgain: attempt > 0);
+                        if (keyFile == null) return;
+                    }
+                }
+
+                ShowBusy(kind == LockKind.OpenPgp
+                    ? Lang.T("Unlocking {0}… If GnuPG asks for a password, type it in its window.", name)
+                    : Lang.T("Unlocking {0}…", name));
+                UnlockedFile unlocked = null;
+                Exception failed = null;
+                try
+                {
+                    unlocked = await Task.Run(() => kind == LockKind.Age ? AgeTool.Decrypt(path, password, keyFile) : Gpg.Decrypt(path));
+                }
+                catch (OperationCanceledException)
+                {
+                    return; // the person closed GnuPG's password window
+                }
+                catch (Exception ex)
+                {
+                    failed = ex;
+                }
+                finally
+                {
+                    HideBusy();
+                }
+
+                if (failed is UnlockException wrong && wrong.WrongPassword && attempt < 2)
+                {
+                    // age asks again here; GnuPG's own window is opened again once the person says so.
+                    if (kind == LockKind.Age) continue;
+                    if (Dialogs.Confirm(this, Lang.T("That password didn't unlock {0}. Try again?", name))) continue;
+                    return;
+                }
+                if (failed != null)
+                {
+                    Dialogs.Error(this, Dialogs.Describe(failed));
+                    return;
+                }
+                await ShowUnlockedAsync(path, unlocked);
+                return;
+            }
+        }
+
+        /// <summary>
+        /// The age key file to unlock with: the one used last time, else one the person picks (remembered as a path).
+        /// </summary>
+        private string PickAgeKey(string lockedName, bool askAgain)
+        {
+            var remembered = Settings.AgeKeyFile;
+            if (!askAgain && !string.IsNullOrEmpty(remembered) && File.Exists(remembered)) return remembered;
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = Lang.T("Choose your age key file to unlock {0}", lockedName),
+                Filter = Lang.T("All files") + "|*.*"
+            };
+            if (!string.IsNullOrEmpty(remembered) && Directory.Exists(Path.GetDirectoryName(remembered)))
+                dialog.InitialDirectory = Path.GetDirectoryName(remembered);
+            if (dialog.ShowDialog(this) != true) return null;
+            Settings.AgeKeyFile = dialog.FileName;
+            return dialog.FileName;
+        }
+
+        /// <summary>Shows what came out of a locked file: an archive opened in the window, else a file to save.</summary>
+        private async Task ShowUnlockedAsync(string lockedPath, UnlockedFile unlocked)
+        {
+            // What was downloaded stays marked as downloaded, for the files taken out of it too.
+            ZoneMark.Apply(new[] { unlocked.FilePath }, ZoneMark.Read(lockedPath));
+            var lockedName = Path.GetFileName(lockedPath);
+            var signature = unlocked.Signature;
+            if (signature.State == SignatureState.Bad &&
+                !Dialogs.Confirm(this, signature.Describe() + ".\n\n" + Lang.T("Open {0} anyway?", lockedName), Lang.T("The signature doesn't match")))
+            {
+                unlocked.Forget();
+                return;
+            }
+
+            if (ArchiveEngine.LooksLikeArchiveName(unlocked.FilePath))
+            {
+                ShowBusy(Lang.T("Opening {0}…", Path.GetFileName(unlocked.FilePath)));
+                ArchiveSession session = null;
+                try
+                {
+                    session = await Task.Run(() => ArchiveSession.OpenUnlocked(unlocked, new ProgressReporter(null, null, CancellationToken.None,
+                        message => Dispatcher.Invoke(() => PasswordWindow.Ask(this, message)))));
+                }
+                catch (OperationCanceledException)
+                {
+                    unlocked.Forget();
+                    return;
+                }
+                catch (Exception)
+                {
+                    // Not an archive after all: offered to be saved below.
+                }
+                finally
+                {
+                    HideBusy();
+                }
+                if (session != null)
+                {
+                    CloseAllSessions();
+                    _session = session;
+                    Settings.AddRecent(lockedPath);
+                    ShowArchive(null);
+                    return;
+                }
+            }
+
+            try
+            {
+                var shownName = Path.GetFileName(unlocked.FilePath);
+                var text = Lang.T("{0} is unlocked. It holds {1}, which isn't an archive. Save it?", lockedName, shownName);
+                var said = signature.Describe();
+                if (said != null) text += "\n\n" + said + ".";
+                if (!Dialogs.Confirm(this, text, Lang.T("Unlocked"))) return;
+                var dialog = new Microsoft.Win32.SaveFileDialog
+                {
+                    Title = Lang.T("Save the unlocked file"),
+                    FileName = shownName,
+                    InitialDirectory = Path.GetDirectoryName(lockedPath),
+                    Filter = Lang.T("All files") + "|*.*",
+                    OverwritePrompt = true
+                };
+                if (dialog.ShowDialog(this) != true) return;
+                var target = dialog.FileName;
+                if (string.Equals(Path.GetFullPath(target), Path.GetFullPath(lockedPath), StringComparison.OrdinalIgnoreCase))
+                {
+                    Dialogs.Error(this, Lang.T("Choose another name: the locked file itself can't be saved over."));
+                    return;
+                }
+                File.Copy(unlocked.FilePath, target, overwrite: true);
+                ZoneMark.Apply(new[] { target }, ZoneMark.Read(lockedPath));
+                Settings.AddRecent(lockedPath);
+                LoadRecent();
+                Operations.ShowInFolder(target);
+            }
+            catch (Exception ex)
+            {
+                Dialogs.Error(this, Dialogs.Describe(ex));
+            }
+            finally
+            {
+                unlocked.Forget();
+            }
+        }
+
         /// <summary>Reads the open archive again (after adding or deleting), staying in the same folder.</summary>
         private Task ReloadAsync()
         {
@@ -346,6 +540,18 @@ namespace Kudupack.Views
             _suppressSearch = false;
 
             StatusRight.Text = _session.FormatName + (_session.HasEncrypted ? "  ·  " + Lang.T("Password protected") : string.Empty);
+            StatusRight.ToolTip = null;
+            var unlocked = (_outer.Count > 0 ? _outer.Last().Session : _session).Unlocked;
+            if (unlocked != null)
+            {
+                StatusRight.Text += "  ·  " + Lang.T(unlocked.Kind == LockKind.Age ? "Unlocked (age)" : "Unlocked (OpenPGP)");
+                var sign = unlocked.Signature.Short();
+                if (sign != null)
+                {
+                    StatusRight.Text += "  ·  " + sign;
+                    StatusRight.ToolTip = unlocked.Signature.Describe();
+                }
+            }
             Navigate(FindFolder(folderToShow) ?? _session.Root);
             FileList.Focus();
         }
@@ -373,7 +579,7 @@ namespace Kudupack.Views
         /// The folder of the archive opened (for one inside others, the outermost one's): where extracting goes by itself,
         /// never the temporary folder an inner archive was taken out to.
         /// </summary>
-        private string OutsideFolder => Path.GetDirectoryName(_outer.Count > 0 ? _outer.Last().Session.SourcePath : _session.SourcePath);
+        private string OutsideFolder => Path.GetDirectoryName(_outer.Count > 0 ? _outer.Last().Session.OutsidePath : _session.OutsidePath);
 
         /// <summary>Closes the archive shown and every archive it was opened from.</summary>
         private void CloseAllSessions()
@@ -1075,7 +1281,7 @@ namespace Kudupack.Views
         {
             if (_dragging || !(e.Data.GetData(DataFormats.FileDrop) is string[] dropped) || dropped.Length == 0) return;
             var paths = dropped.ToList();
-            var singleArchive = paths.Count == 1 && ArchiveEngine.LooksLikeArchive(paths[0]);
+            var singleArchive = paths.Count == 1 && ArchiveEngine.CanOpen(paths[0]);
 
             if (_session != null && !singleArchive)
             {

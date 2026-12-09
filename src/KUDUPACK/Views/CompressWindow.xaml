@@ -94,6 +94,83 @@
                 </StackPanel>
                 <TextBlock x:Name="NoPasswordText" Text="TAR formats don't support passwords." Style="{StaticResource Subtle}" Margin="0,18,0,0"/>
 
+                <!-- Lock for sharing (1.8): the archive is made, then locked with OpenPGP or age -->
+                <StackPanel Margin="0,18,0,0">
+                    <TextBlock Text="Lock it for sharing" Style="{StaticResource FieldLabel}" Margin="0,0,0,8"/>
+                    <WrapPanel>
+                        <RadioButton x:Name="LockNone" GroupName="Lock" Content="No" Style="{StaticResource ChipRadio}" IsChecked="True" Checked="Lock_Checked"/>
+                        <RadioButton x:Name="LockPgp" GroupName="Lock" Content="OpenPGP (.gpg)" Style="{StaticResource ChipRadio}" Checked="Lock_Checked"/>
+                        <RadioButton x:Name="LockAge" GroupName="Lock" Content="age (.age)" Style="{StaticResource ChipRadio}" Checked="Lock_Checked"/>
+                    </WrapPanel>
+                    <StackPanel x:Name="LockOptions" Margin="0,8,0,0" Visibility="Collapsed">
+                        <WrapPanel>
+                            <RadioButton x:Name="LockForPeople" GroupName="LockHow" Content="For people's keys" Style="{StaticResource ChipRadio}" IsChecked="True" Checked="Lock_Checked"/>
+                            <RadioButton x:Name="LockWithPassword" GroupName="LockHow" Content="With a password" Style="{StaticResource ChipRadio}" Checked="Lock_Checked"/>
+                        </WrapPanel>
+
+                        <!-- OpenPGP: people from GnuPG's list of keys -->
+                        <StackPanel x:Name="PgpKeysPanel" Margin="0,8,0,0">
+                            <Border Background="{DynamicResource SurfaceBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="6" MinHeight="60" MaxHeight="160">
+                                <Grid>
+                                    <ListBox x:Name="KeyList" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="People to lock it for">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <Border Padding="10,4"><ContentPresenter/></Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Chosen, Mode=TwoWay}" ToolTip="{Binding Fingerprint}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Subtle}" FontSize="11"/>
+                                                    </StackPanel>
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock x:Name="NoKeysText" Style="{StaticResource Subtle}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               TextAlignment="Center" Margin="12"/>
+                                </Grid>
+                            </Border>
+                            <Button Content="+ Add someone's key from a file…" Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                                    Margin="0,6,0,0" Click="AddKey_Click"/>
+                        </StackPanel>
+
+                        <!-- age: people's public keys, and the person's own key file -->
+                        <StackPanel x:Name="AgeKeysPanel" Margin="0,8,0,0">
+                            <TextBlock Text="People's public keys, one on each line (age1… or ssh-ed25519 …)" Style="{StaticResource Subtle}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="AgeRecipients" AcceptsReturn="True" MinHeight="64" MaxHeight="140" FontFamily="Consolas"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"
+                                     AutomationProperties.Name="People's public keys"/>
+                            <CheckBox x:Name="AgeAlsoMe" Content="Also for my own key, so I can open it too" Margin="0,8,0,0"
+                                      Checked="AgeAlsoMe_Changed" Unchecked="AgeAlsoMe_Changed"/>
+                            <DockPanel x:Name="AgeMyKeyRow" Margin="24,4,0,0">
+                                <Button DockPanel.Dock="Right" Content="Choose…" Style="{StaticResource LinkButton}" Click="ChooseAgeKey_Click" Margin="8,0,0,0"/>
+                                <TextBlock x:Name="AgeMyKeyText" Style="{StaticResource Subtle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <!-- age: a password typed here (handed to age privately) -->
+                        <StackPanel x:Name="AgePasswordPanel" Margin="0,8,0,0">
+                            <PasswordBox x:Name="AgePassword" AutomationProperties.Name="Password"/>
+                            <PasswordBox x:Name="AgePasswordRepeat" Margin="0,8,0,0" AutomationProperties.Name="Repeat password"/>
+                            <TextBlock Text="Type the password twice. Whoever opens it needs it, and KUDUPACK or age." Style="{StaticResource Subtle}" Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="LockNote" Style="{StaticResource Subtle}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
                 <!-- Split -->
                 <StackPanel x:Name="SplitPanel" Margin="0,18,0,0">
                     <TextBlock Text="Split into parts" Style="{StaticResource FieldLabel}" Margin="0,0,0,8"/>

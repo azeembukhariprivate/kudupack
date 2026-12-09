@@ -30,3 +30,6 @@ Thumbs.db
 # Editors
 .vscode/
 screenshots/
+
+# GnuPG and age, fetched by tools/get-helpers.ps1
+helpers/

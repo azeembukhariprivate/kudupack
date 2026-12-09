@@ -47,6 +47,18 @@ namespace Kudupack.Tests
             Equal(2, Command("--test", "a.zip", "--quick").Code, "a name it doesn't know");
             Equal(3, Command("--list", Path.Combine(_root, "not-there.zip")).Code, "a missing archive");
 
+            // Locked files (1.8) are left to the window: no passwords or keys on a command line.
+            var lockedFile = Path.Combine(Folder("cmd-locked"), "photos.zip.gpg");
+            File.WriteAllText(lockedFile, "-----BEGIN PGP MESSAGE-----");
+            var refused = Command("--list", lockedFile);
+            Equal(3, refused.Code, "a locked file isn't listed");
+            Check(refused.Output.Contains("Open it in KUDUPACK's window"), "it says where to open it: " + refused.Output);
+            Equal(3, Command("--extract", Path.ChangeExtension(lockedFile, ".age")).Code, "nor an age file extracted (missing)");
+            File.WriteAllText(Path.ChangeExtension(lockedFile, ".age"), "age-encryption.org/v1");
+            Equal(3, Command("--extract", Path.ChangeExtension(lockedFile, ".age")).Code, "nor an age file extracted");
+            Equal(2, Command("--create", Path.Combine(_root, "new.zip.gpg"), lockedFile).Code, "nor made");
+            Equal(2, Command("--create", Path.Combine(_root, "new.7z.age"), lockedFile).Code, "with age either");
+
             Equal(CreateFormat.TarGz, Commands.FormatOf("a.TAR.GZ"), ".tar.gz");
             Equal(CreateFormat.TarGz, Commands.FormatOf("a.tgz"), ".tgz");
             Equal(CreateFormat.TarXz, Commands.FormatOf("a.tar.xz"), ".tar.xz");

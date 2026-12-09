@@ -306,3 +306,79 @@ Taking {0} out of {1}…	{1}-ൽ നിന്ന് {0} പുറത്തെട
 Back to {0}	{0}-ലേക്ക് തിരികെ
 {0} is inside {1}. Go back to {1}.	{0}, {1}-ന്റെ ഉള്ളിലാണ്. {1}-ലേക്ക് തിരികെ പോകുക.
 {0} couldn't be opened as an archive.	{0} ആർക്കൈവ് ആയി തുറക്കാനായില്ല.
+age is needed for .age files, and it wasn't found. Reinstall KUDUPACK.	.age ഫയലുകൾക്ക് age വേണം, അത് കണ്ടെത്തിയില്ല. KUDUPACK വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക.
+age files need 64-bit Windows.	age ഫയലുകൾക്ക് 64-ബിറ്റ് Windows വേണം.
+The key file {0} isn't there any more.	{0} എന്ന കീ ഫയൽ ഇപ്പോൾ അവിടെയില്ല.
+This key file is itself locked with a password, which KUDUPACK can't type into age. Use a key file that isn't locked.	ഈ കീ ഫയൽ തന്നെ ഒരു പാസ്‌വേഡ് കൊണ്ട് പൂട്ടിയതാണ്, അത് KUDUPACK-ന് age-ൽ ടൈപ്പ് ചെയ്യാനാവില്ല. പൂട്ടാത്ത ഒരു കീ ഫയൽ ഉപയോഗിക്കുക.
+This SSH key is locked with a passphrase, which KUDUPACK can't type into age. Use a key that isn't locked.	ഈ SSH കീ ഒരു പാസ്‌ഫ്രേസ് കൊണ്ട് പൂട്ടിയതാണ്, അത് KUDUPACK-ന് age-ൽ ടൈപ്പ് ചെയ്യാനാവില്ല. പൂട്ടാത്ത ഒരു കീ ഉപയോഗിക്കുക.
+That password didn't unlock {0}.	ആ പാസ്‌വേഡ് കൊണ്ട് {0} തുറന്നില്ല.
+That key doesn't unlock {0}: it was locked for someone else.	ആ കീ കൊണ്ട് {0} തുറക്കില്ല: അത് മറ്റൊരാൾക്കായി പൂട്ടിയതാണ്.
+{0} doesn't look like an age file.	{0} ഒരു age ഫയൽ പോലെ തോന്നുന്നില്ല.
+age couldn't unlock {0}: it may be damaged, or changed after it was locked.	age-ന് {0} തുറക്കാനായില്ല: അത് കേടായതാകാം, അല്ലെങ്കിൽ പൂട്ടിയ ശേഷം മാറ്റം വരുത്തിയതാകാം.
+This isn't an age or SSH public key: {0}	ഇതൊരു age അല്ലെങ്കിൽ SSH പബ്ലിക് കീ അല്ല: {0}
+Add at least one person's public key, or choose your key file.	കുറഞ്ഞത് ഒരാളുടെ പബ്ലിക് കീ ചേർക്കുക, അല്ലെങ്കിൽ നിങ്ങളുടെ കീ ഫയൽ തിരഞ്ഞെടുക്കുക.
+age couldn't lock {0}.	age-ന് {0} പൂട്ടാനായില്ല.
+GnuPG is needed for OpenPGP files, and it wasn't found. Reinstall KUDUPACK, or install Gpg4win.	OpenPGP ഫയലുകൾക്ക് GnuPG വേണം, അത് കണ്ടെത്തിയില്ല. KUDUPACK വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക, അല്ലെങ്കിൽ Gpg4win ഇൻസ്റ്റാൾ ചെയ്യുക.
+No key was found in {0}.	{0}-ൽ ഒരു കീയും കണ്ടെത്തിയില്ല.
+{0} was locked for someone else's key. None of the keys on this PC can unlock it.	{0} മറ്റൊരാളുടെ കീയ്ക്കായി പൂട്ടിയതാണ്. ഈ PC-യിലെ ഒരു കീ കൊണ്ടും അത് തുറക്കാനാവില്ല.
+{0} is a key, not a locked file. To lock files for its owner, add it in Create archive.	{0} ഒരു കീ ആണ്, പൂട്ടിയ ഫയൽ അല്ല. അതിന്റെ ഉടമയ്ക്കായി ഫയലുകൾ പൂട്ടാൻ, ആർക്കൈവ് ഉണ്ടാക്കുക എന്നതിൽ അത് ചേർക്കുക.
+{0} is a signature for another file, not a locked file.	{0} മറ്റൊരു ഫയലിനുള്ള ഒപ്പാണ്, പൂട്ടിയ ഫയൽ അല്ല.
+{0} doesn't look like an OpenPGP file.	{0} ഒരു OpenPGP ഫയൽ പോലെ തോന്നുന്നില്ല.
+{0} couldn't be unlocked: it may be damaged, or changed after it was locked.	{0} തുറക്കാനായില്ല: അത് കേടായതാകാം, അല്ലെങ്കിൽ പൂട്ടിയ ശേഷം മാറ്റം വരുത്തിയതാകാം.
+GnuPG couldn't unlock {0}.	GnuPG-ക്ക് {0} തുറക്കാനായില്ല.
+One of the keys chosen can't be used for locking (it may have run out).	തിരഞ്ഞെടുത്ത കീകളിൽ ഒന്ന് പൂട്ടാൻ ഉപയോഗിക്കാനാവില്ല (അതിന്റെ കാലാവധി കഴിഞ്ഞിരിക്കാം).
+GnuPG couldn't lock {0}.	GnuPG-ക്ക് {0} പൂട്ടാനായില്ല.
+Signed by {0}: the signature matches	{0} ഒപ്പിട്ടത്: ഒപ്പ് ശരിയാണ്
+Signed by {0}: the signature matches, but their key has run out	{0} ഒപ്പിട്ടത്: ഒപ്പ് ശരിയാണ്, പക്ഷേ അവരുടെ കീയുടെ കാലാവധി കഴിഞ്ഞു
+Signed by {0}, whose key was withdrawn by its owner	{0} ഒപ്പിട്ടത്, അവരുടെ കീ ഉടമ തന്നെ പിൻവലിച്ചതാണ്
+The signature doesn't match: the file was changed after it was signed, or is damaged	ഒപ്പ് ശരിയല്ല: ഒപ്പിട്ട ശേഷം ഫയലിൽ മാറ്റം വരുത്തി, അല്ലെങ്കിൽ അത് കേടായി
+Signed with key {0}, which isn't on this PC, so the signature can't be checked	{0} എന്ന കീ കൊണ്ട് ഒപ്പിട്ടത്, അത് ഈ PC-യിൽ ഇല്ല, അതിനാൽ ഒപ്പ് പരിശോധിക്കാനാവില്ല
+Signature matches	ഒപ്പ് ശരിയാണ്
+Signature matches (key ran out)	ഒപ്പ് ശരിയാണ് (കീയുടെ കാലാവധി കഴിഞ്ഞു)
+Signed with a withdrawn key	പിൻവലിച്ച കീ കൊണ്ട് ഒപ്പിട്ടത്
+Signature doesn't match	ഒപ്പ് ശരിയല്ല
+Signer unknown	ഒപ്പിട്ടയാൾ അറിയില്ല
+{0} is locked with age. Open it in KUDUPACK's window to unlock it.	{0} age കൊണ്ട് പൂട്ടിയതാണ്. തുറക്കാൻ അത് KUDUPACK-ന്റെ വിൻഡോയിൽ തുറക്കുക.
+{0} is locked with OpenPGP. Open it in KUDUPACK's window to unlock it.	{0} OpenPGP കൊണ്ട് പൂട്ടിയതാണ്. തുറക്കാൻ അത് KUDUPACK-ന്റെ വിൻഡോയിൽ തുറക്കുക.
+{0} didn't finish handing over the file.	{0} ഫയൽ മുഴുവനായി കൈമാറിയില്ല.
+Your key	നിങ്ങളുടെ കീ
+runs out {0}	{0}-ന് കാലാവധി തീരും
+Only the people ticked can open it, each with their own key. Your own keys are ticked so that you can open it too.	ടിക്ക് ചെയ്തവർക്ക് മാത്രമേ, ഓരോരുത്തരുടെയും സ്വന്തം കീ കൊണ്ട്, ഇത് തുറക്കാനാകൂ. നിങ്ങൾക്കും തുറക്കാനായി നിങ്ങളുടെ സ്വന്തം കീകൾ ടിക്ക് ചെയ്തിട്ടുണ്ട്.
+GnuPG asks for the password in its own window when you click Create.	ഉണ്ടാക്കുക ക്ലിക്ക് ചെയ്യുമ്പോൾ GnuPG സ്വന്തം വിൻഡോയിൽ പാസ്‌വേഡ് ചോദിക്കും.
+Only the people whose keys are listed can open it.	കീകൾ പട്ടികയിലുള്ളവർക്ക് മാത്രമേ ഇത് തുറക്കാനാകൂ.
+Reading GnuPG's list of keys…	GnuPG-യുടെ കീകളുടെ പട്ടിക വായിക്കുന്നു…
+No keys yet. Add someone's key from a file (they can send you theirs), or choose With a password.	ഇതുവരെ കീകളൊന്നുമില്ല. ഒരു ഫയലിൽ നിന്ന് ഒരാളുടെ കീ ചേർക്കുക (അവർക്ക് അവരുടേത് അയച്ചുതരാം), അല്ലെങ്കിൽ പാസ്‌വേഡ് കൊണ്ട് എന്നത് തിരഞ്ഞെടുക്കുക.
+Choose a file with someone's key	ഒരാളുടെ കീ ഉള്ള ഫയൽ തിരഞ്ഞെടുക്കുക
+Keys	കീകൾ
+That key is already in the list, or it can't be used for locking files.	ആ കീ ഇതിനകം പട്ടികയിലുണ്ട്, അല്ലെങ്കിൽ ഫയലുകൾ പൂട്ടാൻ അത് ഉപയോഗിക്കാനാവില്ല.
+No key file chosen	കീ ഫയൽ തിരഞ്ഞെടുത്തിട്ടില്ല
+Choose your age key file	നിങ്ങളുടെ age കീ ഫയൽ തിരഞ്ഞെടുക്കുക
+Tick at least one person to lock it for, or choose With a password.	പൂട്ടാനായി കുറഞ്ഞത് ഒരാളെ ടിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ പാസ്‌വേഡ് കൊണ്ട് എന്നത് തിരഞ്ഞെടുക്കുക.
+Type a password to lock it with.	പൂട്ടാനുള്ള ഒരു പാസ്‌വേഡ് ടൈപ്പ് ചെയ്യുക.
+Choose your key file, or untick "Also for my own key".	നിങ്ങളുടെ കീ ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ "എന്റെ സ്വന്തം കീയ്ക്കും" എന്നതിലെ ടിക്ക് മാറ്റുക.
+Locking… Type the password in GnuPG's window.	പൂട്ടുന്നു… GnuPG-യുടെ വിൻഡോയിൽ പാസ്‌വേഡ് ടൈപ്പ് ചെയ്യുക.
+Locking…	പൂട്ടുന്നു…
+{0} is locked with a password. Type it to unlock it.	{0} ഒരു പാസ്‌വേഡ് കൊണ്ട് പൂട്ടിയതാണ്. തുറക്കാൻ അത് ടൈപ്പ് ചെയ്യുക.
+That password didn't unlock {0}. Try again.	ആ പാസ്‌വേഡ് കൊണ്ട് {0} തുറന്നില്ല. വീണ്ടും ശ്രമിക്കുക.
+Unlocking {0}… If GnuPG asks for a password, type it in its window.	{0} തുറക്കുന്നു… GnuPG പാസ്‌വേഡ് ചോദിച്ചാൽ, അതിന്റെ വിൻഡോയിൽ ടൈപ്പ് ചെയ്യുക.
+Unlocking {0}…	{0} തുറക്കുന്നു…
+That password didn't unlock {0}. Try again?	ആ പാസ്‌വേഡ് കൊണ്ട് {0} തുറന്നില്ല. വീണ്ടും ശ്രമിക്കണോ?
+Choose your age key file to unlock {0}	{0} തുറക്കാൻ നിങ്ങളുടെ age കീ ഫയൽ തിരഞ്ഞെടുക്കുക
+Open {0} anyway?	എന്തായാലും {0} തുറക്കണോ?
+The signature doesn't match	ഒപ്പ് ശരിയല്ല
+{0} is unlocked. It holds {1}, which isn't an archive. Save it?	{0} തുറന്നു. അതിൽ {1} ആണ്, അതൊരു ആർക്കൈവ് അല്ല. അത് സേവ് ചെയ്യണോ?
+Unlocked	തുറന്നു
+Save the unlocked file	തുറന്ന ഫയൽ സേവ് ചെയ്യുക
+Choose another name: the locked file itself can't be saved over.	മറ്റൊരു പേര് തിരഞ്ഞെടുക്കുക: പൂട്ടിയ ഫയലിന് മുകളിൽ തന്നെ സേവ് ചെയ്യാനാവില്ല.
+Unlocked (age)	തുറന്നു (age)
+Unlocked (OpenPGP)	തുറന്നു (OpenPGP)
+Lock it for sharing	പങ്കിടാനായി പൂട്ടുക
+OpenPGP (.gpg)	OpenPGP (.gpg)
+age (.age)	age (.age)
+For people's keys	ആളുകളുടെ കീകൾക്കായി
+With a password	പാസ്‌വേഡ് കൊണ്ട്
++ Add someone's key from a file…	+ ഒരു ഫയലിൽ നിന്ന് ഒരാളുടെ കീ ചേർക്കുക…
+People's public keys, one on each line (age1… or ssh-ed25519 …)	ആളുകളുടെ പബ്ലിക് കീകൾ, ഓരോ വരിയിലും ഒന്ന് (age1… അല്ലെങ്കിൽ ssh-ed25519 …)
+Also for my own key, so I can open it too	എന്റെ സ്വന്തം കീയ്ക്കും, എനിക്കും തുറക്കാനായി
+Choose…	തിരഞ്ഞെടുക്കുക…
+Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	പാസ്‌വേഡ് രണ്ടു തവണ ടൈപ്പ് ചെയ്യുക. ഇത് തുറക്കുന്നവർക്ക് അത് വേണം, ഒപ്പം KUDUPACK അല്ലെങ്കിൽ age-ഉം.

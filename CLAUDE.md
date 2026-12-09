@@ -67,7 +67,24 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   (`StartupObject`) runs the commands before the app starts; `cli/` is built in the workflow as `KUDUPACK.com` and tried
   from PowerShell and a batch file. Output stays in English. `CommandTests.cs` (`TestWindowsCommands` on Windows).
 
+- Locked files and more kinds (1.8): `Core/LockedFiles.cs` (`KindOf`: .gpg/.pgp/.asc OpenPGP, .age age; `NameBefore`/`SafeName`:
+  the name inside never climbs out; `ToolRun`: the file goes through the program's input and output, so no file name or
+  password is on its command line). `Core/Gpg.cs`: GnuPG installed on the PC first (registry `Software\GnuPG`), else
+  `gnupg\bin` next to the exe (the usual key list, also when portable; its agent is stopped when KUDUPACK closes, and by
+  the installer); passwords only in GnuPG's own window; `Decrypt` into `Paths.NewTempFolder("unlocked")`, the signature
+  read from the status lines (`SignatureCheck`, check only); `Encrypt` for chosen keys or a password; `Keys`, `Import`.
+  `Core/AgeTool.cs`: `age\age.exe` (64-bit); a password through age-plugin-batchpass and AGE_PASSPHRASE for that run;
+  key files remembered as a path (`Settings.AgeKeyFile`). `ArchiveSession.Open` refuses locked files (so commands do);
+  `MainWindow.OpenLockedAsync` unlocks, then `ArchiveSession.OpenUnlocked` (like an archive inside another;
+  `OutsidePath` is the locked file) or offers to save a single file. `CompressWindow`: "Lock it for sharing" makes the
+  archive in a temporary folder, then locks it into place. Explorer: "Open with" for the locked kinds, the default only
+  when no other program has the kind (never .asc). `Core/MoreFormats.cs`: kinds 7-Zip reads that SevenZipSharp doesn't name
+  (zstd, VHDX, VMDK, QCOW, ext), added by 7-Zip's own numbers and found by their first bytes. `tools/get-helpers.ps1`
+  fetches GnuPG and age (pinned SHA-256) into `helpers\` (not in git), and with `-SourceTo` GnuPG's source, which the
+  workflow publishes beside each release (GPL). `LockedTests.cs` runs real gpg and age.
+
 ```
+./tools/get-helpers.ps1        (GnuPG and age into helpers\, once; needs 7-Zip)
 dotnet run --project tests/KUDUPACK.Tests -c Release
 dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release -o out/KUDUPACK
 ```

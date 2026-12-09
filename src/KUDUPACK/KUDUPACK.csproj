@@ -16,7 +16,7 @@
     <Prefer32Bit>false</Prefer32Bit>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 
-    <Version>1.7.0</Version>
+    <Version>1.8.0</Version>
     <Product>KUDUPACK</Product>
     <Company>Azeem</Company>
     <Authors>Azeem</Authors>
@@ -50,7 +50,15 @@
     <None Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- GnuPG (OpenPGP files) and age (.age files) come with KUDUPACK; tools\get-helpers.ps1 fetches and checks them. -->
+    <None Include="..\..\helpers\gnupg\**\*" Link="gnupg\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\..\helpers\age\*" Link="age\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
+
+  <Target Name="CheckHelpers" BeforeTargets="Build" Condition="'$(Configuration)' == 'Release' And '$(OS)' == 'Windows_NT'">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\..\helpers\gnupg\bin\gpg.exe') Or !Exists('$(MSBuildProjectDirectory)\..\..\helpers\age\age.exe')"
+           Text="GnuPG and age weren't found in helpers\. Run tools\get-helpers.ps1 first." />
+  </Target>
 
   <Target Name="Check7zLibs" BeforeTargets="Build">
     <Error Condition="!Exists('$(Pkg7z_Libs)\bin\x64\7z.dll')" Text="7z.dll was not found in the 7z.Libs package (looked in '$(Pkg7z_Libs)\bin\x64')." />

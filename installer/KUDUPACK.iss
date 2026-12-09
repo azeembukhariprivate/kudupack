@@ -2,7 +2,7 @@
 ; Installs for the current Windows user only, so it never asks for administrator rights.
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.7.0"
+  #define MyAppVersion "1.8.0"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\out\KUDUPACK"
@@ -59,7 +59,23 @@ Filename: "{app}\{#MyAppExe}"; Description: "Open KUDUPACK now"; Flags: nowait p
 
 [UninstallRun]
 Filename: "{app}\{#MyAppExe}"; Parameters: "--unregister"; Flags: runhidden waituntilterminated; RunOnceId: "KUDUPACKUnregister"
+; The GnuPG that comes with KUDUPACK may still have its helper running, which would keep its files in use.
+Filename: "{app}\gnupg\bin\gpgconf.exe"; Parameters: "--kill all"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "KUDUPACKStopGnuPG"
 
 [Registry]
 ; Remove saved settings when uninstalling.
 Root: HKCU; Subkey: "Software\KUDUPACK"; Flags: uninsdeletekey dontcreatekey
+
+[Code]
+// Before an update replaces its files, the helper of the GnuPG that comes with KUDUPACK is stopped (it can outlive
+// KUDUPACK's window, and would keep its files in use).
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  GpgConf: String;
+  Code: Integer;
+begin
+  Result := '';
+  GpgConf := ExpandConstant('{app}\gnupg\bin\gpgconf.exe');
+  if FileExists(GpgConf) then
+    Exec(GpgConf, '--kill all', '', SW_HIDE, ewWaitUntilTerminated, Code);
+end;

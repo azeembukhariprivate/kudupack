@@ -1,10 +1,11 @@
-// The "Create archive" window: what goes in, the kind of archive, how tightly it's packed, a password and where it's
-// saved.
+// The "Create archive" window: what goes in, the kind of archive, how tightly it's packed, a password, locking it for
+// sharing (OpenPGP or age) and where it's saved.
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Kudupack.Core;
@@ -42,8 +43,31 @@ namespace Kudupack.Views
         public long Size { get; }
     }
 
+    /// <summary>A key in GnuPG's list, ticked when the archive is locked for its owner.</summary>
+    public sealed class KeyItem
+    {
+        public KeyItem(GpgKey key, bool chosen)
+        {
+            Fingerprint = key.Fingerprint;
+            Name = string.IsNullOrEmpty(key.UserId) ? key.ShortId : key.UserId;
+            Detail = (key.Mine ? Lang.T("Your key") + "  ·  " : string.Empty) + key.ShortId +
+                     (key.Expires.HasValue ? "  ·  " + Lang.T("runs out {0}", key.Expires.Value.ToLocalTime().ToShortDateString()) : string.Empty);
+            Chosen = chosen;
+        }
+
+        public string Fingerprint { get; }
+        public string Name { get; }
+        public string Detail { get; }
+        /// <summary>Ticked: the archive is locked for this key.</summary>
+        public bool Chosen { get; set; }
+    }
+
     public partial class CompressWindow : Window
     {
+        /// <summary>The keys in GnuPG's list, for OpenPGP.</summary>
+        private readonly ObservableCollection<KeyItem> _keys = new ObservableCollection<KeyItem>();
+        /// <summary>True once GnuPG's list of keys has been read.</summary>
+        private bool _keysRead;
         /// <summary>The names of the packing levels, from none to the tightest.</summary>
         private static readonly string[] LevelNames = { "Store", "Fast", "Normal", "Maximum", "Ultra" };
         /// <summary>What goes in the archive.</summary>
@@ -61,6 +85,17 @@ namespace Kudupack.Views
 
             InputList.ItemsSource = _inputs;
             foreach (var path in inputs ?? Enumerable.Empty<string>()) AddInput(path);
+
+            KeyList.ItemsSource = _keys;
+            ShowAgeKey();
+            AgeAlsoMe.IsChecked = File.Exists(Settings.AgeKeyFile);
+            (Settings.LastLockWithPassword ? LockWithPassword : LockForPeople).IsChecked = true;
+            switch (Settings.LastLock)
+            {
+                case LockKind.OpenPgp: LockPgp.IsChecked = true; break;
+                case LockKind.Age: LockAge.IsChecked = true; break;
+                default: LockNone.IsChecked = true; break;
+            }
 
             LevelSlider.Value = Settings.LastLevel;
             SelectFormat(Settings.LastFormat);
@@ -107,19 +142,138 @@ namespace Kudupack.Views
         /// <summary>Another kind of archive chosen: the options change to suit it.</summary>
         private void Format_Checked(object sender, RoutedEventArgs e) => UpdateFormatOptions();
 
+        /// <summary>How the archive is locked for sharing, if it is.</summary>
+        private LockKind SelectedLock => LockPgp.IsChecked == true ? LockKind.OpenPgp : LockAge.IsChecked == true ? LockKind.Age : LockKind.None;
+
+        /// <summary>The ending a locked archive gets after its own (".gpg", ".age").</summary>
+        private static string LockedExtension(LockKind kind) =>
+            kind == LockKind.None ? string.Empty : LockedFiles.Extensions.First(e => LockedFiles.KindOf("x" + e) == kind);
+
+        /// <summary>Locking for sharing changed: its options follow.</summary>
+        private void Lock_Checked(object sender, RoutedEventArgs e) => UpdateFormatOptions();
+
         /// <summary>
         /// Shows the options the chosen kind of archive has (level, password, parts) and its file ending.
         /// </summary>
         private void UpdateFormatOptions()
         {
-            if (ExtensionText == null) return; // Still loading.
+            if (ExtensionText == null || SplitPanel == null || NameBox == null) return; // Still loading.
             var format = SelectedFormat;
-            ExtensionText.Text = ArchiveCreator.Extension(format);
+            var lockKind = SelectedLock;
+            var locked = lockKind != LockKind.None;
+            ExtensionText.Text = ArchiveCreator.Extension(format) + LockedExtension(lockKind);
             LevelPanel.Visibility = ArchiveCreator.SupportsLevel(format) ? Visibility.Visible : Visibility.Collapsed;
-            PasswordPanel.Visibility = ArchiveCreator.SupportsPassword(format) ? Visibility.Visible : Visibility.Collapsed;
-            NoPasswordText.Visibility = ArchiveCreator.SupportsPassword(format) ? Visibility.Collapsed : Visibility.Visible;
+            // A locked archive is locked as a whole, so it needs no password of its own, and isn't split into parts.
+            PasswordPanel.Visibility = !locked && ArchiveCreator.SupportsPassword(format) ? Visibility.Visible : Visibility.Collapsed;
+            NoPasswordText.Visibility = !locked && !ArchiveCreator.SupportsPassword(format) ? Visibility.Visible : Visibility.Collapsed;
             EncryptNames.Visibility = format == CreateFormat.SevenZip ? Visibility.Visible : Visibility.Collapsed;
-            SplitPanel.Visibility = ArchiveCreator.SupportsVolumes(format) ? Visibility.Visible : Visibility.Collapsed;
+            SplitPanel.Visibility = !locked && ArchiveCreator.SupportsVolumes(format) ? Visibility.Visible : Visibility.Collapsed;
+
+            LockOptions.Visibility = locked ? Visibility.Visible : Visibility.Collapsed;
+            var forPeople = LockForPeople.IsChecked == true;
+            PgpKeysPanel.Visibility = lockKind == LockKind.OpenPgp && forPeople ? Visibility.Visible : Visibility.Collapsed;
+            AgeKeysPanel.Visibility = lockKind == LockKind.Age && forPeople ? Visibility.Visible : Visibility.Collapsed;
+            AgePasswordPanel.Visibility = lockKind == LockKind.Age && !forPeople ? Visibility.Visible : Visibility.Collapsed;
+            AgeMyKeyRow.Visibility = AgeAlsoMe.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+
+            string note = null;
+            if (lockKind == LockKind.OpenPgp && !Gpg.Available) note = Lang.T("GnuPG is needed for OpenPGP files, and it wasn't found. Reinstall KUDUPACK, or install Gpg4win.");
+            else if (lockKind == LockKind.Age && !AgeTool.Available) note = Lang.T("age is needed for .age files, and it wasn't found. Reinstall KUDUPACK.");
+            else if (lockKind == LockKind.OpenPgp && forPeople) note = Lang.T("Only the people ticked can open it, each with their own key. Your own keys are ticked so that you can open it too.");
+            else if (lockKind == LockKind.OpenPgp) note = Lang.T("GnuPG asks for the password in its own window when you click Create.");
+            else if (lockKind == LockKind.Age && forPeople) note = Lang.T("Only the people whose keys are listed can open it.");
+            LockNote.Text = note ?? string.Empty;
+            LockNote.Visibility = note == null ? Visibility.Collapsed : Visibility.Visible;
+
+            if (lockKind == LockKind.OpenPgp && forPeople && Gpg.Available) _ = ReadKeysAsync();
+        }
+
+        /// <summary>
+        /// Fills the list of people from GnuPG's list of keys (the person's own ticked), once; again after a key was added,
+        /// keeping what was ticked and ticking the keys in `tick`.
+        /// </summary>
+        private async Task ReadKeysAsync(bool again = false, ICollection<string> tick = null)
+        {
+            if (_keysRead && !again) return;
+            _keysRead = true;
+            NoKeysText.Text = Lang.T("Reading GnuPG's list of keys…");
+            NoKeysText.Visibility = Visibility.Visible;
+            List<GpgKey> keys;
+            string problem = null;
+            try
+            {
+                keys = await Task.Run(() => Gpg.Keys());
+            }
+            catch (Exception ex)
+            {
+                keys = new List<GpgKey>();
+                problem = Dialogs.Describe(ex);
+            }
+            var ticked = new HashSet<string>(_keys.Where(k => k.Chosen).Select(k => k.Fingerprint));
+            _keys.Clear();
+            foreach (var key in keys)
+            {
+                var chosen = again ? ticked.Contains(key.Fingerprint) || (tick?.Contains(key.Fingerprint) ?? false) : key.Mine;
+                _keys.Add(new KeyItem(key, chosen));
+            }
+            NoKeysText.Text = problem ?? Lang.T("No keys yet. Add someone's key from a file (they can send you theirs), or choose With a password.");
+            NoKeysText.Visibility = _keys.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        /// <summary>Adds someone's key from a file to GnuPG's list, ticked.</summary>
+        private async void AddKey_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = Lang.T("Choose a file with someone's key"),
+                Filter = Lang.T("Keys") + " (*.asc;*.gpg;*.pgp;*.key;*.pub)|*.asc;*.gpg;*.pgp;*.key;*.pub|" + Lang.T("All files") + "|*.*"
+            };
+            if (dialog.ShowDialog(this) != true) return;
+            var before = new HashSet<string>(_keys.Select(k => k.Fingerprint));
+            try
+            {
+                var file = dialog.FileName;
+                await Task.Run(() => Gpg.Import(file));
+                var added = (await Task.Run(() => Gpg.Keys())).Select(k => k.Fingerprint).Where(f => !before.Contains(f)).ToList();
+                await ReadKeysAsync(again: true, tick: added);
+                if (added.Count == 0) Dialogs.Info(this, Lang.T("That key is already in the list, or it can't be used for locking files."));
+            }
+            catch (Exception ex)
+            {
+                Dialogs.Error(this, Dialogs.Describe(ex));
+            }
+        }
+
+        /// <summary>Shows the age key file used for "also for my own key".</summary>
+        private void ShowAgeKey()
+        {
+            var key = Settings.AgeKeyFile;
+            AgeMyKeyText.Text = File.Exists(key) ? key : Lang.T("No key file chosen");
+            AgeMyKeyText.ToolTip = File.Exists(key) ? key : null;
+        }
+
+        /// <summary>Chooses the person's own age key file (remembered as a path, never copied).</summary>
+        private bool ChooseAgeKey()
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = Lang.T("Choose your age key file"),
+                Filter = Lang.T("All files") + "|*.*"
+            };
+            if (dialog.ShowDialog(this) != true) return false;
+            Settings.AgeKeyFile = dialog.FileName;
+            ShowAgeKey();
+            return true;
+        }
+
+        private void ChooseAgeKey_Click(object sender, RoutedEventArgs e) => ChooseAgeKey();
+
+        /// <summary>"Also for my own key": a key file is needed for it.</summary>
+        private void AgeAlsoMe_Changed(object sender, RoutedEventArgs e)
+        {
+            if (!IsLoaded) return;
+            if (AgeAlsoMe.IsChecked == true && !File.Exists(Settings.AgeKeyFile) && !ChooseAgeKey()) AgeAlsoMe.IsChecked = false;
+            UpdateFormatOptions();
         }
 
         /// <summary>Shows the name of the packing level chosen.</summary>
@@ -263,6 +417,9 @@ namespace Kudupack.Views
             var name = (NameBox.Text ?? string.Empty).Trim();
             var format = SelectedFormat;
             var extension = ArchiveCreator.Extension(format);
+            var lockKind = SelectedLock;
+            var lockExtension = LockedExtension(lockKind);
+            if (lockExtension.Length > 0 && name.EndsWith(lockExtension, StringComparison.OrdinalIgnoreCase)) name = name.Substring(0, name.Length - lockExtension.Length);
             if (name.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) name = name.Substring(0, name.Length - extension.Length);
             if (name.Length == 0 || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             {
@@ -290,8 +447,82 @@ namespace Kudupack.Views
                 password = PasswordInput.Password;
             }
 
-            var output = Path.Combine(folder, name + extension);
-            var volumeSize = ArchiveCreator.SupportsVolumes(format) ? SelectedVolumeSize : 0;
+            // Locking for sharing: who (or which password) it's locked for.
+            var withPassword = LockWithPassword.IsChecked == true;
+            List<string> fingerprints = null, ageRecipients = null;
+            string agePassword = null, ageMyKey = null;
+            if (lockKind == LockKind.OpenPgp)
+            {
+                if (!Gpg.Available)
+                {
+                    Dialogs.Info(this, Lang.T("GnuPG is needed for OpenPGP files, and it wasn't found. Reinstall KUDUPACK, or install Gpg4win."));
+                    return;
+                }
+                if (!withPassword)
+                {
+                    fingerprints = _keys.Where(k => k.Chosen).Select(k => k.Fingerprint).ToList();
+                    if (fingerprints.Count == 0)
+                    {
+                        Dialogs.Info(this, Lang.T("Tick at least one person to lock it for, or choose With a password."));
+                        return;
+                    }
+                }
+            }
+            else if (lockKind == LockKind.Age)
+            {
+                if (!AgeTool.Available)
+                {
+                    Dialogs.Info(this, Lang.T("age is needed for .age files, and it wasn't found. Reinstall KUDUPACK."));
+                    return;
+                }
+                if (withPassword)
+                {
+                    if (AgePassword.Password.Length == 0)
+                    {
+                        Dialogs.Info(this, Lang.T("Type a password to lock it with."));
+                        AgePassword.Focus();
+                        return;
+                    }
+                    if (AgePassword.Password != AgePasswordRepeat.Password)
+                    {
+                        Dialogs.Info(this, "The two passwords don't match.");
+                        AgePasswordRepeat.Focus();
+                        return;
+                    }
+                    agePassword = AgePassword.Password;
+                }
+                else
+                {
+                    try
+                    {
+                        ageRecipients = AgeTool.Recipients(AgeRecipients.Text);
+                    }
+                    catch (UnlockException ex)
+                    {
+                        Dialogs.Info(this, ex.Message);
+                        AgeRecipients.Focus();
+                        return;
+                    }
+                    if (AgeAlsoMe.IsChecked == true)
+                    {
+                        ageMyKey = Settings.AgeKeyFile;
+                        if (!File.Exists(ageMyKey))
+                        {
+                            Dialogs.Info(this, Lang.T("Choose your key file, or untick \"Also for my own key\"."));
+                            return;
+                        }
+                    }
+                    if (ageRecipients.Count == 0 && ageMyKey == null)
+                    {
+                        Dialogs.Info(this, Lang.T("Add at least one person's public key, or choose your key file."));
+                        AgeRecipients.Focus();
+                        return;
+                    }
+                }
+            }
+
+            var output = Path.Combine(folder, name + extension + lockExtension);
+            var volumeSize = lockKind == LockKind.None && ArchiveCreator.SupportsVolumes(format) ? SelectedVolumeSize : 0;
 
             if (_inputs.Any(i => string.Equals(i.Path, output, StringComparison.OrdinalIgnoreCase)))
             {
@@ -314,12 +545,14 @@ namespace Kudupack.Views
                 }
             }
 
+            // A locked archive is made in a temporary folder first, then locked into its place (the plain copy removed).
+            var temp = lockKind == LockKind.None ? null : Paths.NewTempFolder("locking");
             var options = new CreateOptions
             {
-                OutputPath = output,
+                OutputPath = temp == null ? output : Path.Combine(temp, name + extension),
                 Format = format,
                 Level = (int)Math.Round(LevelSlider.Value),
-                Password = password,
+                Password = temp == null ? password : string.Empty,
                 EncryptNames = format == CreateFormat.SevenZip && EncryptNames.IsChecked == true,
                 VolumeSize = volumeSize
             };
@@ -327,9 +560,30 @@ namespace Kudupack.Views
 
             Settings.LastFormat = format;
             Settings.LastLevel = options.Level;
+            Settings.LastLock = lockKind;
+            if (lockKind != LockKind.None) Settings.LastLockWithPassword = withPassword;
 
-            var result = ProgressWindow.Run(this, "Creating " + Path.GetFileName(output), "Collecting files…",
-                r => ArchiveCreator.Create(options, r));
+            OperationResult result;
+            try
+            {
+                result = ProgressWindow.Run(this, "Creating " + Path.GetFileName(output), "Collecting files…", r =>
+                {
+                    ArchiveCreator.Create(options, r);
+                    if (lockKind == LockKind.None) return;
+                    r.Token.ThrowIfCancellationRequested();
+                    r.Status(lockKind == LockKind.OpenPgp && withPassword
+                        ? Lang.T("Locking… Type the password in GnuPG's window.")
+                        : Lang.T("Locking…"));
+                    if (lockKind == LockKind.OpenPgp)
+                        Gpg.Encrypt(options.OutputPath, output, fingerprints, alreadyPacked: format != CreateFormat.Tar, r.Token);
+                    else
+                        AgeTool.Encrypt(options.OutputPath, output, agePassword, ageRecipients, ageMyKey, r.Token);
+                });
+            }
+            finally
+            {
+                if (temp != null) Paths.TryDeleteFolder(temp);
+            }
 
             if (result.Outcome == OperationOutcome.Failed)
             {

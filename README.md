@@ -16,7 +16,9 @@
 
 ## Features
 
-- **Open and extract** ZIP, 7Z, RAR, TAR, GZ, TGZ, BZ2, XZ, ISO, CAB, ARJ, LZH, WIM, CPIO, DEB, RPM and split archives (`.001`, `.part1.rar`).
+- **Open and extract** ZIP, 7Z, RAR, TAR, GZ, TGZ, BZ2, XZ, ZST (and `.tar.zst`), ISO, CAB, ARJ, LZH, WIM, CPIO, DEB, RPM and split archives (`.001`, `.part1.rar`).
+- **Look inside more kinds of file**: Windows installers (`.msi`, `.msix`, `.appx`), Windows setup images (`.esd`, `.swm`), virtual machine disks (`.vhdx`, `.vmdk`, `.qcow2`), disk images (`.img`), Mac packages (`.pkg`, `.xar`), NuGet packages, Windows help files (`.chm`), SquashFS and `.zipx`.
+- **Locked files (OpenPGP and age)**: open `.gpg`, `.pgp`, `.asc` and `.age` files. KUDUPACK unlocks them into a temporary folder that is emptied when you close them. A locked archive then opens like any other; a locked single file can be saved. OpenPGP passwords are typed only in GnuPG's own window, and when a file is signed, KUDUPACK says whether the signature matches. When making an archive, *Lock it for sharing* locks it for the people you choose (from your GnuPG keys, or age public keys you paste) or with a password. KUDUPACK uses GnuPG when it's already on your PC (Gpg4win, Kleopatra), with the same keys, and brings its own copy of GnuPG and age otherwise.
 - **Create** ZIP, 7Z, TAR, TAR.GZ, TAR.BZ2 and TAR.XZ archives, with five compression levels.
 - **Passwords**: AES-256 for ZIP and 7Z, with the option to hide file names in 7Z.
 - **Split archives** into 100 MB, 700 MB or 4 GB parts.
@@ -26,7 +28,7 @@
 - **Extract many archives at once**, each into its own folder.
 - **Find in archives**: which archive holds a file? Choose a folder, type part of a name or a pattern like `*.pdf`, and KUDUPACK looks inside every archive there (and in its subfolders) without extracting anything. Double-click a file found to open its archive at that spot.
 - **Repair damaged ZIP files**: a ZIP that won't open, or a download that stopped part-way, can still hold whole files. *Repair a ZIP…* checks every file in it and saves each one that's still whole into a new ZIP beside it, `name (repaired).zip`, and tells you which files couldn't be saved and why. The damaged file is never changed. KUDUPACK also offers this when a ZIP won't open or its test finds errors.
-- **File Explorer integration**: *Extract here*, *Extract to folder* and *Add to archive* in the right-click menu, and double-click to open archives.
+- **File Explorer integration**: *Extract here*, *Extract to folder* and *Add to archive* in the right-click menu, and double-click to open archives. Locked files get KUDUPACK in *Open with*, without taking them away from another program (like Kleopatra) that already opens them.
 - **Safe extraction**: files never land outside the folder you chose, even from archives with names like `..\..\Startup\evil.exe` made to trick extractors; KUDUPACK leaves those out and tells you.
 - **Keeps Windows' download warning**: files extracted from an archive you downloaded keep the "downloaded from the internet" mark, so Windows SmartScreen and Office's Protected View still warn before opening them, as with File Explorer.
 - **Never overwrites silently**: when files with the same names are already there, choose to replace them, keep both (the new copy gets a number, like `report (2).pdf`) or skip them.
@@ -84,21 +86,25 @@ kudupack --help
 Without `--to`, each archive goes into a new folder named after it, beside it. Files already there are never replaced
 unless you say `--existing replace`: the usual is to keep them and give the new ones a number. Names that would land
 outside the folder are never written, as in the window. `--create` never replaces a file, and takes its kind from the
-new name's ending (.zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz). Password-protected archives are left to the window:
-passwords aren't taken on a command line, where other programs could see them.
+new name's ending (.zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz). Password-protected archives, and files locked with
+OpenPGP or age (.gpg, .age), are left to the window: passwords and keys aren't taken on a command line, where other
+programs could see them.
 
 ## Build from source
 
-You need Windows with the [.NET SDK](https://dotnet.microsoft.com/download) (8 or later) installed.
+You need Windows with the [.NET SDK](https://dotnet.microsoft.com/download) (8 or later) and [7-Zip](https://www.7-zip.org)
+installed. `tools/get-helpers.ps1` fetches GnuPG and age (each checked against its known SHA-256) into `helpers\`, which
+the build puts next to KUDUPACK.exe.
 
 ```
 git clone https://github.com/azeembukhariprivate/kudupack.git
 cd kudupack
+./tools/get-helpers.ps1
 dotnet run --project tests/KUDUPACK.Tests
 dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release -o out/KUDUPACK
 ```
 
-The tests check that extracting never writes outside the chosen folder (archives with names like `..\..\evil.exe` or `\Windows\…`) and that files already there are replaced, kept or skipped as chosen. They build real harmful ZIP files and extract them, which needs Windows; on other systems only the name checks run.
+The tests check that extracting never writes outside the chosen folder (archives with names like `..\..\evil.exe` or `\Windows\…`) and that files already there are replaced, kept or skipped as chosen. They also lock and unlock real files with GnuPG and age (keys, passwords, wrong passwords, signatures, changed files). They build real harmful ZIP files and extract them, which needs Windows; on other systems only the name checks run.
 
 The app is in `out/KUDUPACK`. To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) and compile `installer/KUDUPACK.iss`.
 
@@ -112,6 +118,6 @@ The app is in `out/KUDUPACK`. To build the installer, install [Inno Setup 6](htt
 
 KUDUPACK is released under the [MIT License](LICENSE).
 
-It uses the 7-Zip engine (GNU LGPL, with the unRAR restriction) and SevenZipSharp (GNU LGPL 3.0). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+It uses the 7-Zip engine (GNU LGPL, with the unRAR restriction) and SevenZipSharp (GNU LGPL 3.0), and brings GnuPG (GNU GPL 3; its source code is published beside each release) and age (BSD 3-clause). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 The names and logos aren't part of the licence: a changed copy needs a name and logo of its own. See [TRADEMARKS.md](TRADEMARKS.md).

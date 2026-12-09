@@ -83,6 +83,27 @@ namespace Kudupack.Core
             set => Set("LastLevel", value.ToString());
         }
 
+        /// <summary>The person's age key file (its place only, never what's in it), for unlocking and "also for me".</summary>
+        public static string AgeKeyFile
+        {
+            get => Get("AgeKeyFile", string.Empty);
+            set => Set("AgeKeyFile", value ?? string.Empty);
+        }
+
+        /// <summary>How the last archive made was locked for sharing (None, OpenPgp or Age).</summary>
+        public static LockKind LastLock
+        {
+            get => Enum.TryParse(Get("LastLock", nameof(LockKind.None)), out LockKind k) ? k : LockKind.None;
+            set => Set("LastLock", value.ToString());
+        }
+
+        /// <summary>True when the last locked archive was locked with a password rather than people's keys.</summary>
+        public static bool LastLockWithPassword
+        {
+            get => GetBool("LastLockWithPassword", false);
+            set => SetBool("LastLockWithPassword", value);
+        }
+
         public static string SkippedVersion
         {
             get => Get("SkippedVersion", string.Empty);

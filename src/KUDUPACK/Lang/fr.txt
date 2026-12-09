@@ -306,3 +306,79 @@ Taking {0} out of {1}…	Extraction de {0} hors de {1}…
 Back to {0}	Retour à {0}
 {0} is inside {1}. Go back to {1}.	{0} se trouve dans {1}. Revenir à {1}.
 {0} couldn't be opened as an archive.	{0} n'a pas pu être ouvert comme archive.
+age is needed for .age files, and it wasn't found. Reinstall KUDUPACK.	age est nécessaire pour les fichiers .age, et il est introuvable. Réinstallez KUDUPACK.
+age files need 64-bit Windows.	Les fichiers age nécessitent Windows 64 bits.
+The key file {0} isn't there any more.	Le fichier de clé {0} n'est plus là.
+This key file is itself locked with a password, which KUDUPACK can't type into age. Use a key file that isn't locked.	Ce fichier de clé est lui-même verrouillé par un mot de passe, que KUDUPACK ne peut pas saisir dans age. Utilisez un fichier de clé non verrouillé.
+This SSH key is locked with a passphrase, which KUDUPACK can't type into age. Use a key that isn't locked.	Cette clé SSH est verrouillée par une phrase secrète, que KUDUPACK ne peut pas saisir dans age. Utilisez une clé non verrouillée.
+That password didn't unlock {0}.	Ce mot de passe n'a pas déverrouillé {0}.
+That key doesn't unlock {0}: it was locked for someone else.	Cette clé ne déverrouille pas {0} : il a été verrouillé pour quelqu'un d'autre.
+{0} doesn't look like an age file.	{0} ne ressemble pas à un fichier age.
+age couldn't unlock {0}: it may be damaged, or changed after it was locked.	age n'a pas pu déverrouiller {0} : il est peut-être abîmé, ou a été modifié après avoir été verrouillé.
+This isn't an age or SSH public key: {0}	Ce n'est pas une clé publique age ou SSH : {0}
+Add at least one person's public key, or choose your key file.	Ajoutez la clé publique d'au moins une personne, ou choisissez votre fichier de clé.
+age couldn't lock {0}.	age n'a pas pu verrouiller {0}.
+GnuPG is needed for OpenPGP files, and it wasn't found. Reinstall KUDUPACK, or install Gpg4win.	GnuPG est nécessaire pour les fichiers OpenPGP, et il est introuvable. Réinstallez KUDUPACK, ou installez Gpg4win.
+No key was found in {0}.	Aucune clé n'a été trouvée dans {0}.
+{0} was locked for someone else's key. None of the keys on this PC can unlock it.	{0} a été verrouillé pour la clé de quelqu'un d'autre. Aucune des clés de ce PC ne peut le déverrouiller.
+{0} is a key, not a locked file. To lock files for its owner, add it in Create archive.	{0} est une clé, pas un fichier verrouillé. Pour verrouiller des fichiers pour son propriétaire, ajoutez-la dans Créer une archive.
+{0} is a signature for another file, not a locked file.	{0} est la signature d'un autre fichier, pas un fichier verrouillé.
+{0} doesn't look like an OpenPGP file.	{0} ne ressemble pas à un fichier OpenPGP.
+{0} couldn't be unlocked: it may be damaged, or changed after it was locked.	{0} n'a pas pu être déverrouillé : il est peut-être abîmé, ou a été modifié après avoir été verrouillé.
+GnuPG couldn't unlock {0}.	GnuPG n'a pas pu déverrouiller {0}.
+One of the keys chosen can't be used for locking (it may have run out).	Une des clés choisies ne peut pas servir à verrouiller (elle a peut-être expiré).
+GnuPG couldn't lock {0}.	GnuPG n'a pas pu verrouiller {0}.
+Signed by {0}: the signature matches	Signé par {0} : la signature correspond
+Signed by {0}: the signature matches, but their key has run out	Signé par {0} : la signature correspond, mais sa clé a expiré
+Signed by {0}, whose key was withdrawn by its owner	Signé par {0}, dont la clé a été retirée par son propriétaire
+The signature doesn't match: the file was changed after it was signed, or is damaged	La signature ne correspond pas : le fichier a été modifié après la signature, ou il est abîmé
+Signed with key {0}, which isn't on this PC, so the signature can't be checked	Signé avec la clé {0}, qui n'est pas sur ce PC, donc la signature ne peut pas être vérifiée
+Signature matches	La signature correspond
+Signature matches (key ran out)	La signature correspond (clé expirée)
+Signed with a withdrawn key	Signé avec une clé retirée
+Signature doesn't match	La signature ne correspond pas
+Signer unknown	Signataire inconnu
+{0} is locked with age. Open it in KUDUPACK's window to unlock it.	{0} est verrouillé avec age. Ouvrez-le dans la fenêtre de KUDUPACK pour le déverrouiller.
+{0} is locked with OpenPGP. Open it in KUDUPACK's window to unlock it.	{0} est verrouillé avec OpenPGP. Ouvrez-le dans la fenêtre de KUDUPACK pour le déverrouiller.
+{0} didn't finish handing over the file.	{0} n'a pas fini de transmettre le fichier.
+Your key	Votre clé
+runs out {0}	expire le {0}
+Only the people ticked can open it, each with their own key. Your own keys are ticked so that you can open it too.	Seules les personnes cochées peuvent l'ouvrir, chacune avec sa propre clé. Vos propres clés sont cochées pour que vous puissiez l'ouvrir aussi.
+GnuPG asks for the password in its own window when you click Create.	GnuPG demande le mot de passe dans sa propre fenêtre quand vous cliquez sur Créer.
+Only the people whose keys are listed can open it.	Seules les personnes dont les clés sont listées peuvent l'ouvrir.
+Reading GnuPG's list of keys…	Lecture de la liste de clés de GnuPG…
+No keys yet. Add someone's key from a file (they can send you theirs), or choose With a password.	Aucune clé pour l'instant. Ajoutez la clé de quelqu'un depuis un fichier (il peut vous envoyer la sienne), ou choisissez Avec un mot de passe.
+Choose a file with someone's key	Choisissez un fichier contenant la clé de quelqu'un
+Keys	Clés
+That key is already in the list, or it can't be used for locking files.	Cette clé est déjà dans la liste, ou elle ne peut pas servir à verrouiller des fichiers.
+No key file chosen	Aucun fichier de clé choisi
+Choose your age key file	Choisissez votre fichier de clé age
+Tick at least one person to lock it for, or choose With a password.	Cochez au moins une personne pour qui le verrouiller, ou choisissez Avec un mot de passe.
+Type a password to lock it with.	Tapez un mot de passe pour le verrouiller.
+Choose your key file, or untick "Also for my own key".	Choisissez votre fichier de clé, ou décochez « Aussi pour ma propre clé ».
+Locking… Type the password in GnuPG's window.	Verrouillage… Tapez le mot de passe dans la fenêtre de GnuPG.
+Locking…	Verrouillage…
+{0} is locked with a password. Type it to unlock it.	{0} est verrouillé par un mot de passe. Tapez-le pour le déverrouiller.
+That password didn't unlock {0}. Try again.	Ce mot de passe n'a pas déverrouillé {0}. Réessayez.
+Unlocking {0}… If GnuPG asks for a password, type it in its window.	Déverrouillage de {0}… Si GnuPG demande un mot de passe, tapez-le dans sa fenêtre.
+Unlocking {0}…	Déverrouillage de {0}…
+That password didn't unlock {0}. Try again?	Ce mot de passe n'a pas déverrouillé {0}. Réessayer ?
+Choose your age key file to unlock {0}	Choisissez votre fichier de clé age pour déverrouiller {0}
+Open {0} anyway?	Ouvrir {0} quand même ?
+The signature doesn't match	La signature ne correspond pas
+{0} is unlocked. It holds {1}, which isn't an archive. Save it?	{0} est déverrouillé. Il contient {1}, qui n'est pas une archive. L'enregistrer ?
+Unlocked	Déverrouillé
+Save the unlocked file	Enregistrer le fichier déverrouillé
+Choose another name: the locked file itself can't be saved over.	Choisissez un autre nom : le fichier verrouillé lui-même ne peut pas être remplacé.
+Unlocked (age)	Déverrouillé (age)
+Unlocked (OpenPGP)	Déverrouillé (OpenPGP)
+Lock it for sharing	Le verrouiller pour le partager
+OpenPGP (.gpg)	OpenPGP (.gpg)
+age (.age)	age (.age)
+For people's keys	Pour les clés de personnes
+With a password	Avec un mot de passe
++ Add someone's key from a file…	+ Ajouter la clé de quelqu'un depuis un fichier…
+People's public keys, one on each line (age1… or ssh-ed25519 …)	Clés publiques des personnes, une par ligne (age1… ou ssh-ed25519 …)
+Also for my own key, so I can open it too	Aussi pour ma propre clé, pour que je puisse l'ouvrir aussi
+Choose…	Choisir…
+Type the password twice. Whoever opens it needs it, and KUDUPACK or age.	Tapez le mot de passe deux fois. Celui qui l'ouvre en aura besoin, ainsi que de KUDUPACK ou age.
