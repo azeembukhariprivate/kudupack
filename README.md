@@ -113,3 +113,5 @@ The app is in `out/KUDUPACK`. To build the installer, install [Inno Setup 6](htt
 KUDUPACK is released under the [MIT License](LICENSE).
 
 It uses the 7-Zip engine (GNU LGPL, with the unRAR restriction) and SevenZipSharp (GNU LGPL 3.0). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+The names and logos aren't part of the licence: a changed copy needs a name and logo of its own. See [TRADEMARKS.md](TRADEMARKS.md).
