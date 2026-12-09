@@ -91,7 +91,7 @@ jobs:
           Set-Content "$d/try.cmd" "@cd /d `"$((Resolve-Path out/KUDUPACK).Path)`"`r`n@kudupack --test `"$d\stuff.7z`"`r`n@exit /b %errorlevel%"
           $out = cmd /c "$d/try.cmd"
           Expect 0 "from a batch file"
-          if ($out -notmatch "1 archive whole") { Write-Host "::error::batch file output: $out"; exit 1 }
+          if (($out -join " ") -notmatch "1 archive whole") { Write-Host "::error::batch file output: $out"; exit 1 }
           Write-Host "The command line works: $out"
           exit 0
 
