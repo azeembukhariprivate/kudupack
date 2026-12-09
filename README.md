@@ -31,6 +31,7 @@
 - **Keeps Windows' download warning**: files extracted from an archive you downloaded keep the "downloaded from the internet" mark, so Windows SmartScreen and Office's Protected View still warn before opening them, as with File Explorer.
 - **Never overwrites silently**: when files with the same names are already there, choose to replace them, keep both (the new copy gets a number, like `report (2).pdf`) or skip them.
 - **Optional clean-up**: move the archive to the Recycle Bin after a successful extract.
+- **Commands for scripts**: list, extract, test, create, find in and repair archives from a console or a batch file, without a window (see *Command line* below).
 - **Light and dark mode**, following your Windows setting.
 - **In your language:** English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUPACK starts in the same language as Windows when it has it; choose another in Settings.
 - **Update check** against this repository's releases. Nothing is downloaded without asking.
@@ -62,6 +63,29 @@ KUDUPACK.exe --extract-here "archive.zip"     extract next to the archive
 KUDUPACK.exe --extract-folder "archive.zip"   extract into a new folder named after the archive
 KUDUPACK.exe --add "file or folder"           open the Create archive window
 ```
+
+### Commands for scripts
+
+Typed in a console or a batch file as `kudupack` (from KUDUPACK's folder), these run without a window, wait until
+they're done, write plain lines a script can read and end with an exit code: 0 done, 1 done and something was found
+(an empty archive, files left out, damage, nothing found, files lost), 2 the command line was wrong, 3 it couldn't be
+done.
+
+```
+kudupack --list "archive.7z" [--csv]
+kudupack --extract "a.zip" "b.rar" [--to "folder"] [--existing keep-both|skip|replace]
+kudupack --test "a.zip" "b.7z"
+kudupack --create "new.zip" "file" "folder" [--level 0-4]
+kudupack --find "*.pdf" --in "folder" [--subfolders] [--csv]
+kudupack --repair "damaged.zip" [--to "new.zip"]
+kudupack --help
+```
+
+Without `--to`, each archive goes into a new folder named after it, beside it. Files already there are never replaced
+unless you say `--existing replace`: the usual is to keep them and give the new ones a number. Names that would land
+outside the folder are never written, as in the window. `--create` never replaces a file, and takes its kind from the
+new name's ending (.zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz). Password-protected archives are left to the window:
+passwords aren't taken on a command line, where other programs could see them.
 
 ## Build from source
 

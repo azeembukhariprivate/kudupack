@@ -10,11 +10,13 @@
     <RootNamespace>Kudupack</RootNamespace>
     <ApplicationIcon>Assets\KUDUPACK.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Program.Main runs the commands for scripts before the app (and its window) starts. -->
+    <StartupObject>Kudupack.Program</StartupObject>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 
-    <Version>1.6.0</Version>
+    <Version>1.7.0</Version>
     <Product>KUDUPACK</Product>
     <Company>Azeem</Company>
     <Authors>Azeem</Authors>

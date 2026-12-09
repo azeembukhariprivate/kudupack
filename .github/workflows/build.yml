@@ -42,13 +42,58 @@ jobs:
           Write-Host "New release: $new"
           $global:LASTEXITCODE = 0
 
-      - name: Test extraction safety (harmful names, existing files)
+      - name: Test extraction safety (harmful names, existing files) and the commands for scripts
         shell: pwsh
         run: dotnet run --project tests/KUDUPACK.Tests -c Release
 
       - name: Build
         shell: pwsh
         run: dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release "-p:Version=${{ steps.ver.outputs.version }}" -o out/KUDUPACK
+
+      - name: Build the console helper (KUDUPACK.com, for the command line)
+        shell: pwsh
+        run: |
+          dotnet build cli/KuduCli.csproj -c Release -o "$env:RUNNER_TEMP/cli"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item "$env:RUNNER_TEMP/cli/KuduCli.exe" out/KUDUPACK/KUDUPACK.com
+
+      - name: Try the command line (making, listing, testing and extracting archives from a script)
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP/cmdline"
+          New-Item -ItemType Directory -Force "$d/stuff/inner" | Out-Null
+          Set-Content "$d/stuff/a.txt" "one"
+          Set-Content "$d/stuff/inner/b.txt" "two"
+          $com = (Resolve-Path out/KUDUPACK/KUDUPACK.com).Path
+          function Expect($code, $what) { if ($LASTEXITCODE -ne $code) { Write-Host "::error::$what (exit code $LASTEXITCODE, expected $code)"; exit 1 } }
+          $out = & $com --create "$d/stuff.7z" "$d/stuff"
+          Expect 0 "making a 7z"
+          $out = & $com --list "$d/stuff.7z"
+          Expect 0 "listing it"
+          if (-not ($out -match "inner\\b.txt")) { Write-Host "::error::unexpected list: $out"; exit 1 }
+          $out = & $com --test "$d/stuff.7z"
+          Expect 0 "testing it"
+          $out = & $com --extract "$d/stuff.7z" --to "$d/out"
+          Expect 0 "extracting it"
+          if ((Get-Content "$d/out/stuff/inner/b.txt") -ne "two") { Write-Host "::error::not extracted: $out"; exit 1 }
+          $out = & $com --find "b.txt" --in "$d"
+          Expect 0 "finding a file"
+          & $com --create "$d/stuff.7z" "$d/stuff" 2>$null
+          Expect 3 "an archive already there"
+          & $com --list 2>$null
+          Expect 2 "a wrong command line"
+          $out = & $com --help
+          Expect 0 "help"
+          if ($out[0] -notmatch "^KUDUPACK \d") { Write-Host "::error::help starts with: $($out[0])"; exit 1 }
+          # A script that reads only the first line doesn't leave it waiting.
+          & $com --help | Select-Object -First 1
+          # Typed as "kudupack" in a console or a batch file, the .com is found before the .exe and waits.
+          Set-Content "$d/try.cmd" "@cd /d `"$((Resolve-Path out/KUDUPACK).Path)`"`r`n@kudupack --test `"$d\stuff.7z`"`r`n@exit /b %errorlevel%"
+          $out = cmd /c "$d/try.cmd"
+          Expect 0 "from a batch file"
+          if ($out -notmatch "1 archive whole") { Write-Host "::error::batch file output: $out"; exit 1 }
+          Write-Host "The command line works: $out"
+          exit 0
 
       - name: Show build output
         shell: pwsh

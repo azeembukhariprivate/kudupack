@@ -58,6 +58,15 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   is empty). The Explorer menu and file types still go into the registry. `TestPortable`, and on Windows
   `TestWindowsPortableBringsSettings` (a test key of its own, removed afterwards).
 
+- Commands for scripts (1.7): `Core/Commands.cs` (`--list` (`--csv`), `--extract` (`--to`; else `Paths.UniqueFolder` beside
+  each; `--existing` keep-both (the usual)/skip/replace through `ProgressReporter`'s question), `--test`, `--create`
+  (`FormatOf` the ending, `--level`; never replaces a file, never inside what's packed), `--find` (`ArchiveSearch`, `--in`,
+  `--subfolders`), `--repair` (`ZipRepair`); exit 0 done, 1 empty/left out/damaged/none found/lost, 2 wrong command
+  line, 3 couldn't). Nobody is asked anything: password-protected archives are refused (no password on a command line).
+  `Core/Scripting.cs` and `cli/` are copies of kudu-common's (change both when one changes). `Program.Main`
+  (`StartupObject`) runs the commands before the app starts; `cli/` is built in the workflow as `KUDUPACK.com` and tried
+  from PowerShell and a batch file. Output stays in English. `CommandTests.cs` (`TestWindowsCommands` on Windows).
+
 ```
 dotnet run --project tests/KUDUPACK.Tests -c Release
 dotnet build src/KUDUPACK/KUDUPACK.csproj -c Release -o out/KUDUPACK
